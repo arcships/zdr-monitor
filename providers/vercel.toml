@@ -10,25 +10,25 @@ url = "https://security.vercel.com"
 fetch = "jina"
 channel = "contract"
 tier = "core"
-note = "Vercel Trust Center 首页，该页是 DPA §7.2 明文指定的 subprocessor 清单落点（「including their functions and locations, is available at https://security.vercel.com」），因此按并入的合同文件对待。该页的 Subprocessors 区已改成客户端渲染的搜索式 UI：页面上只剩「Search by subprocessor name or information」一句，公司/职能/所在地三列按需在浏览器里加载；jina 抓回的正文本轮只剩「## Subprocessors」标题、没有表格行，所以 subprocessor 所在地本轮不可复核（2026-09-27 的上一轮快照曾抓到该三列表格：AI 服务行与云/托管行所在地均记 United States，非美国条目只有 Tinybird（Spain，analytics）与 Plain（United Kingdom，customer support））。要让清单重新进入快照，需要重新校准 fetch（该页客户端渲染，可能得改用 browser）。快照内本轮可逐字引用的是 2026-08-21「Subprocessor Update」公告：新增 SpaceXAI LLC (fka xAI)「to provide Generative AI services」；Baseten Labs Inc / Cerebras Systems Inc / Fireworks AI / Groq LLC 更新描述为「to provide Generative AI services and AI model inference services」；另有 v0 侧新增 Cerebras Systems Inc. / Baseten Labs Inc. / Invisible Tools Inc. (dba Raindrop.ai) 与 Groq, Inc.。"
+note = "Vercel Trust Center 首页，该页是 DPA §7.2 明文指定的 subprocessor 清单落点（「including their functions and locations, is available at https://security.vercel.com」），因此按并入的合同文件对待。该页的 Subprocessors 区是客户端渲染的搜索式 UI：2026-11-22 抓回的正文本轮只剩「## Subprocessors」标题，公司/职能/所在地三列都没有进入快照，早先的 2026-08-21「Subprocessor Update」公告也已不在正文，所以 subprocessor 所在地与职能本轮均不可复核，文件里不再引用该页表格或 update 公告。2026-09-27 的上一轮快照曾抓到三列表格：AI 服务行与云/托管行所在地均记 United States，非美国条目只有 Tinybird（Spain，analytics）与 Plain（United Kingdom，customer support）。要让清单重新进入快照，需要重新校准 fetch（该页客户端渲染，可能得改用 browser）。"
 
 [[source]]
 url = "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training"
 channel = "developer_data"
 tier = "core"
-note = "Disallow Prompt Training 页。Vercel 自己的承诺在「Vercel」小节；上游 provider 是否训练取决于是否开启 disallowPromptTraining（非默认），未知 provider 一律按「会训练」处理；BYOK 请求不受该过滤约束，但回落到 AI Gateway 系统凭据的 failover 请求仍遵守该过滤。是 training 维度的开发者文档层主来源。"
+note = "Disallow Prompt Training 页。Vercel 自己的承诺在「Vercel」小节；上游 provider 是否训练取决于是否开启 disallowPromptTraining，页面未声明该控制默认开启，且默认路由不看 provider 的训练政策。开启方式有两条：team-wide（Pro/Enterprise 团队及已购买 AI Gateway credits 的团队，在 Dashboard 打开）或 per-request（providerOptions），两者按 OR 生效且都免费。未知 provider 一律按「会训练」处理并在开启过滤时被排除；BYOK 请求不受该过滤约束，但回落到 Vercel 自己的 provider keys 的 failover 请求仍遵守该过滤。页面明确 disallow prompt training 与 ZDR 是两个独立控制（不再声称 ZDR 蕴含不训练）。是 training 维度的开发者文档层主来源。"
 
 [[source]]
 url = "https://vercel.com/docs/ai-gateway/security-and-compliance/regional-inference"
 channel = "developer_data"
 tier = "core"
-note = "Regional Inference 页。给出网关档处理地的实际行为：默认 global（不钉区域、可能落在用户司法辖区之外）、可按请求 pin 到 us/eu、网关自身的终止与处理不受 pin 约束、钉不住就失败不回退；并明确上游 provider 的保留期由各家条款决定，以及 abuse/safety 标记请求会绕过所有保留设置。是 processing_region 与 retention（上游跳）的关键来源。"
+note = "Regional Inference 页。给出网关档处理地的实际行为：默认 global（不钉区域、可能落在用户司法辖区之外）、可按请求或 team-wide 钉到 us/eu/au/jp、钉不住就 400 失败不回退；regional hosting（beta）另可把 EU/US 的区域端点作为网关接收与解密请求的位置，与 inferenceRegion 分离。gateway 自身运行的 search/fetch 工具不受区域 pin 约束；abuse/safety 标记请求可能落在所钉区域之外。并明确上游 provider 的保留期由各家条款决定。是 processing_region 与 retention（上游跳）的关键来源。"
 
 [[source]]
 url = "https://vercel.com/docs/ai-gateway/security-and-compliance/zdr"
 channel = "developer_data"
 tier = "core"
-note = "AI Gateway ZDR 页（旧记录唯一登记的那条来源，本轮复核仍可抓、非渲染壳、是政策正文）。覆盖网关档的 ZDR：可用档位（Pro/Enterprise）、两种开启方式、默认路由行为、未知 provider 的处理、BYOK 排除、provider 白名单表格（24 家，含 Meta），以及两条关键例外（不支持 ZDR 的模型 claude-fable-5；provider 政策可排除某些模型/功能而请求不会失败）。表格里 Meta 行的 No prompt training 列为「—」，与同页「All ZDR-compliant providers also disallow prompt training」冲突，两条并列保留。是 zdr 维度的主来源。"
+note = "AI Gateway ZDR 页。覆盖网关档的 ZDR：可用档位（Pro/Enterprise 团队，以及已购买 AI Gateway credits 的团队；Hobby 与 Pro 试用需先买 credits；Token Pass 有效期内可用 per-request ZDR）、team-wide 与 per-request 两种开启方式、默认路由行为、未知 provider 的处理、BYOK 排除与标记、provider 白名单与 Notes 列（当前含 Anthropic/OpenAI/Meta/xAI 等逐家排除项；Meta 行的 No prompt training 与 ZDR 均为 ✓）。页面明确 provider ZDR 是 self-reported，并允许 team owner 创建带过期时间的 zdr-exempt API key 临时绕过 team-wide ZDR 模型限制。关键口径：ZDR 与 disallow prompt training 是两个独立控制；ZDR 按 model/provider 生效，被排除的模型会让请求跳过或失败、batch/异步视频在提交时拒绝、provider 自己运行的工具不受 ZDR 覆盖、provider 级 prompt cache 最长 24 小时且 Vercel 不计为保留；Claude Fable 系列在任何 provider 上都不支持 ZDR，Anthropic 保留 prompts/completions 30 天用于滥用审查、不用于训练。是 zdr 维度的主来源。"
 
 [[source]]
 url = "https://vercel.com/legal/ai-product-terms"
@@ -46,7 +46,7 @@ note = "《Data Processing Addendum》。适用范围自述为「forms part of V
 url = "https://vercel.com/legal/terms"
 channel = "contract"
 tier = "core"
-note = "《Vercel Terms of Service》(Last Updated June 1, 2026)。平台层主合同，覆盖包括 AI Gateway 在内的全部 Services。§3「Your Content」第 3 段是按套餐分档的 Model Training 条款：Hobby 与 trial Pro 默认授权 Vercel 用 Your Content 训练自己的模型并与第三方共享；付费 Pro 默认关闭、可 opt-in；可随时在 Team 设置里退出或升级 Enterprise。注意：本轮 jina 快照含 §1–§23 与 Schedule I §1–§7 全文，§10.1（角色：按数据类型二分 controller/processor，并并入 DPA 与隐私政策）、§10.4（System Data 归 Vercel 所有、可用于任何商业目的、未设期限）、§18.3（终止后 14 个日历日内销毁/返还 Proprietary Information）都可逐字引用，已用于 platform 档的 role / retention / zdr。Enterprise Terms 未登记、本轮未核，文件里不引它。"
+note = "《Vercel Terms of Service》(Last Updated October 19, 2026)。平台层主合同，覆盖包括 AI Gateway 在内的全部 Services。§3「Your Content」第 3 段是按套餐分档的 Model Training 条款：Hobby 与 trial Pro 默认授权 Vercel 用 Your Content 训练自己的模型并与第三方共享；付费 Pro 默认关闭、可 opt-in；可随时在 Team 设置里退出或升级 Enterprise。平台档证据现在位于 §11.1（角色：按数据类型二分 controller/processor，并并入 DPA 与隐私政策）、§11.4（System Data 归 Vercel 所有、可用于任何商业目的、未设期限）与 §19.3（Effect of Termination：终止后 14 个日历日内销毁/返还 Proprietary Information）；2026-10-19 版把这几个条款重新编号、§11.1 的 DPA 引用加了 vercel.com/legal/dpa 链接，并删除 Schedule I、改由引言里的 Service Terms 指向额外条款。页面 TOC 与正文标题编号有出入，引用一律按正文标题。Enterprise Terms 未登记、本轮未核，文件里不引它。"
 
 [[product]]
 id = "gateway"
@@ -66,15 +66,35 @@ text_zh = "Hobby 与 trial Pro：网关 Customer Content 按 §6.2 并入 ToS §
 text_zh = "付费 Pro：ToS §3「Model Training is not enabled by default and you may opt in」→ 默认 not_permitted，可 opt-in"
 
 [[product.training.point]]
-text_zh = "Enterprise：§8.4.1 明文保证「shall not use AI Gateway Customer Content to train or improve the AI Products and Services」，但措辞不含上游 provider 的模型。上游跳：§8.1 / §14 归第三方条款，Vercel 默认不过滤（disallowPromptTraining 非默认），未知 provider 按「会训练」处理"
+text_zh = "Enterprise：§8.4.1 明文保证「shall not use AI Gateway Customer Content to train or improve the AI Products and Services」，但措辞不含上游 provider 的模型。上游跳：§8.1 / §14 归第三方条款，默认路由不看训练政策，未知 provider 按「会训练」处理"
 
 [[product.training.point]]
 text_zh = "Stealth Models 例外允许上游训练（§8.2.1）。开发者文档另称「AI Gateway does not use your prompts or responses for training purposes」，与合同的按档许可并存，不取平均。"
 
 [[product.training.point]]
-text = "Boundary of disallowPromptTraining: BYOK requests are exempt from the filter, but a failover request that falls back to AI Gateway system credentials is still filtered."
-text_zh = "disallowPromptTraining 的边界：BYOK 请求不受该过滤约束，但回落到 AI Gateway 系统凭据的 failover 请求仍遵守该过滤。"
+text = "Boundary of disallowPromptTraining: BYOK requests are exempt from the filter, but a failover request that falls back to Vercel's provider keys is still filtered."
+text_zh = "disallowPromptTraining 的边界：BYOK 请求不受该过滤约束，但回落到 Vercel 自己的 provider keys 的 failover 请求仍遵守该过滤。"
 anchor = "vercel-gateway-dpt-byok-failover-still-filtered"
+
+[[product.training.point]]
+text = "No training on prompt data is available to all AI Gateway users at no extra charge; there are two ways to enforce it."
+text_zh = "对 prompt 数据不训练的控制对所有 AI Gateway 用户免费开放；有两种开启方式。"
+anchor = "vercel-gateway-dpt-available-to-all-users"
+
+[[product.training.point]]
+text = "It can be enforced team-wide (Pro and Enterprise teams, and teams that have purchased AI Gateway credits) or per request; the two methods work as an OR and neither has an additional cost."
+text_zh = "可 team-wide（Pro/Enterprise 团队，或已购买 AI Gateway credits 的团队）或 per-request 开启；两种方式按 OR 生效，都不额外收费。"
+anchor = "vercel-gateway-dpt-two-ways"
+
+[[product.training.point]]
+text = "ZDR and disallow prompt training are separate controls: enabling one does not enable the other, and ZDR no longer implies that a provider disallows prompt training."
+text_zh = "ZDR 与 disallow prompt training 是两个独立控制：开一个不会开另一个；旧版「ZDR 是 disallow prompt training 的超集 / 所有 ZDR provider 都不训练」的说法已从两页删除，不再作为 training 的依据。"
+anchor = "vercel-gateway-dpt-separate-from-zdr"
+
+[[product.training.point]]
+text = "Default routing ignores the training policy of providers; a provider with no known stance is assumed to train, and is skipped only when disallow prompt training is enabled for the request."
+text_zh = "默认路由不看 provider 的训练政策；stance 未知的 provider 一律按「会训练」处理，只有请求开启 disallowPromptTraining 时才排除。"
+anchor = "vercel-gateway-dpt-not-routed-by-policy-by-default"
 
 [[product.training.point]]
 text = "Scope limit: Input must not contain sensitive personal information, so such content sits outside the assumptions the AI Products and Services make about Customer Content."
@@ -84,35 +104,97 @@ anchor = "vercel-aipt-3-4-no-sensitive-personal-information"
 [product.zdr]
 mark = "yes"
 mode = "opt_in"
-anchor = "vercel-gateway-zdr-availability-pro-enterprise"
+anchor = "vercel-gateway-zdr-availability-paid-teams"
 
 [[product.zdr.point]]
-text_zh = "仅 Pro 与 Enterprise"
+text = "ZDR is available on AI Gateway for Pro and Enterprise teams and for any team that has purchased AI Gateway credits."
+text_zh = "ZDR 在 AI Gateway 上对 Pro/Enterprise 团队，以及已购买 AI Gateway credits 的团队开放。"
+anchor = "vercel-gateway-zdr-availability-paid-teams"
 
 [[product.zdr.point]]
-text_zh = "team-wide（$0.10 / 1,000 请求）或 per-request `zeroDataRetention: true`，二者 OR。只对有 ZDR 协议的 24 家 provider 生效"
+text = "Hobby teams and Pro trials can use ZDR once they purchase credits; free credits don't count. An active Token Pass allows per-request ZDR, while team-wide ZDR still requires a Pro/Enterprise plan or purchased credits."
+text_zh = "Hobby 与 Pro 试用需先购买 credits（免费 credits 不算）；Token Pass 有效期内可用 per-request ZDR，但 team-wide 仍要求 Pro/Enterprise 或已购买 credits。"
+anchor = "vercel-gateway-zdr-availability-hobby-trial-token-pass"
 
 [[product.zdr.point]]
-text_zh = "未知/未签约 provider 在开启 ZDR 时被排除在路由外"
+text = "ZDR can be enforced team-wide or per request; the two methods work as an OR."
+text_zh = "team-wide 与 per-request 两种方式按 OR 生效：任一开启，请求即执行 ZDR。"
+anchor = "vercel-gateway-zdr-two-methods"
 
 [[product.zdr.point]]
-text_zh = "默认不按保留政策路由。BYOK 默认被排除，需手工标记。例外：claude-fable-5 在任何 provider 上都不支持 ZDR"
+text = "Per-request ZDR has no additional cost, while team-wide ZDR is billed at $0.10 per 1,000 requests."
+text_zh = "per-request 不额外收费；team-wide 按 $0.10 / 1,000 请求计费。"
+anchor = "vercel-gateway-zdr-pricing"
 
 [[product.zdr.point]]
-text_zh = "provider 可排除某些模型/功能且请求不会失败"
+text = "Unknown or uncontracted providers are treated as not being ZDR-compliant, and a request with ZDR enabled is not routed through them."
+text_zh = "未知/未签约 provider 一律按不满足 ZDR 处理，开启 ZDR 的请求不会路由到它们。"
+anchor = "vercel-gateway-zdr-unknown-provider-not-routed"
 
 [[product.zdr.point]]
-text_zh = "provider 级 prompt cache 是否 ZDR 合规取决于 provider。索引页「by default」的表述与本页并列保留。"
+text = "Provider ZDR on AI Gateway is self-reported: each provider states its ZDR commitment in its own policy or in its agreement with Vercel, and AI Gateway routes ZDR requests based on that commitment."
+text_zh = "AI Gateway 上的 provider ZDR 是 self-reported：每家 provider 在自己的政策或与 Vercel 的协议中声明 ZDR 承诺，AI Gateway 按该承诺路由。"
+anchor = "vercel-gateway-zdr-self-reported"
 
 [[product.zdr.point]]
-text = "Conflict kept as-is: the Meta row of the ZDR table marks No prompt training as \"—\" while ZDR is ✓."
-text_zh = "厂商文档自相矛盾，两条并列：表内 Meta 一行的 No prompt training 列为「—」，而 ZDR 列为 ✓。"
-anchor = "vercel-gateway-zdr-meta-row-no-prompt-training-blank"
+text = "Team owners can create an API key exempt from the team's ZDR-only model restriction, with an expiration."
+text_zh = "Team owner 可创建一把不受团队 ZDR-only 模型限制约束的 API key，并设置过期时间。"
+anchor = "vercel-gateway-zdr-api-key-exemption"
 
 [[product.zdr.point]]
-text = "The same page also states that all ZDR-compliant providers disallow prompt training, which is the opposite of the Meta row."
-text_zh = "同一页又写「All ZDR-compliant providers also disallow prompt training, since ZDR is a superset of disallowing prompt training」，与 Meta 行相反。两句都保留，不取平均。"
-anchor = "vercel-gateway-zdr-all-zdr-providers-disallow-training"
+text = "By default, AI Gateway does not route based on providers' data retention policy."
+text_zh = "默认不按 provider 的保留政策路由。"
+anchor = "vercel-gateway-zdr-not-routed-by-policy-by-default"
+
+[[product.zdr.point]]
+text = "BYOK keys are skipped by default when ZDR is enabled; a key can be marked ZDR-compliant to join the ZDR routing set."
+text_zh = "开启 ZDR 时 BYOK 默认被跳过；可把单把 key 标记为 ZDR-compliant 以纳入 ZDR 路由集。"
+anchor = "vercel-gateway-zdr-byok-skipped-by-default"
+
+[[product.zdr.point]]
+text = "ZDR applies per model and per provider; a listed provider may still exclude specific models, tools, or request types."
+text_zh = "ZDR 按 model/provider 生效：列在表里的 provider 仍可排除某些模型、工具或请求类型。"
+anchor = "vercel-gateway-zdr-scope-case-table"
+
+[[product.zdr.point]]
+text = "A provider that doesn't offer ZDR for the requested model is skipped; if no provider remains, the request fails with a no_zdr_providers_available error."
+text_zh = "缺少 ZDR 的 provider 被跳过；若没有剩余 provider，请求以 no_zdr_providers_available 错误失败。"
+anchor = "vercel-gateway-zdr-case-provider-missing"
+
+[[product.zdr.point]]
+text = "If the model retains data on every provider, such as the Claude Fable models, AI Gateway fails the request."
+text_zh = "若模型在所有 provider 上都保留数据（例如 Claude Fable 系列），请求失败。"
+anchor = "vercel-gateway-zdr-case-model-retains"
+
+[[product.zdr.point]]
+text = "Batch jobs are rejected at submission, because providers store batch inputs and results for the lifetime of the batch."
+text_zh = "batch 任务在提交时拒绝：provider 会在 batch 生命周期内保存输入与结果。"
+anchor = "vercel-gateway-zdr-case-batch"
+
+[[product.zdr.point]]
+text = "Asynchronous video jobs are rejected at submission because they don't support ZDR yet."
+text_zh = "异步视频任务在提交时拒绝，因为目前不支持 ZDR。"
+anchor = "vercel-gateway-zdr-case-async-video"
+
+[[product.zdr.point]]
+text = "ZDR covers which provider serves the model request; it does not extend to tools that the provider runs, such as web search or grounding. A separate service may run those tools and keep the data under its own retention policy."
+text_zh = "ZDR 只覆盖由哪个 provider 服务模型请求，不延伸到 provider 自己运行的工具（如 web search / grounding）；这些工具可能由独立服务执行并按自己的保留政策保存数据。"
+anchor = "vercel-gateway-zdr-provider-tools-outside"
+
+[[product.zdr.point]]
+text = "When prompt caching is used, the provider holds a representation of the prompt for the cache lifetime, which can be up to 24 hours; AI Gateway does not count this short-lived cache as retaining data."
+text_zh = "provider 级 prompt cache：为命中缓存，provider 会在缓存生命期内保留 prompt 的表示，最长可达 24 小时；Vercel 不把这段短生命期缓存算作保留数据，若采购方的零保留定义排除缓存，需另看 provider 政策。"
+anchor = "vercel-gateway-zdr-prompt-cache-up-to-24-hours"
+
+[[product.zdr.point]]
+text = "ZDR and disallow prompt training are separate controls; a ZDR provider is not automatically a no-training provider."
+text_zh = "ZDR 与 disallow prompt training 是两个独立控制；ZDR provider 不自动等于不训练 provider。"
+anchor = "vercel-gateway-zdr-separate-from-prompt-training"
+
+[[product.zdr.point]]
+text = "Claude Fable models do not support ZDR on any provider; Anthropic retains prompts and completions for 30 days and does not use them to train Claude."
+text_zh = "例外：Claude Fable 系列在任何 provider（含 Anthropic、Google Vertex、Amazon Bedrock）上都不支持 ZDR；Anthropic 会保留 prompts/completions 30 天用于跨请求的滥用审查，不用于训练 Claude。"
+anchor = "vercel-gateway-zdr-claude-fable-30-day-exception"
 
 [product.retention]
 object = "input_output"
@@ -120,9 +202,14 @@ basis = "undisclosed"
 anchor = "vercel-gateway-region-provider-terms-govern-retention"
 
 [[product.retention.point]]
-text = "This verdict covers the whole chain: Vercel's own gateway hop deletes prompts, outputs, and sensitive data immediately after the request is completed when ZDR is on, while the upstream provider hop is governed by each provider's own terms and carries no retention-period commitment. \"Undisclosed\" refers to the upstream hop, not to Vercel's own deletion promise."
-text_zh = "本维度记的是全链：网关跳（Vercel 自己）在开启 ZDR 时于请求完成后立即永久删除 prompts / outputs / sensitive data；上游 provider 跳的保留期由各家条款决定、没有期限承诺——「未公布」指的是上游那一跳，不是 Vercel 自己的删除承诺。"
+text = "Vercel's own gateway hop deletes the prompts and responses in a request immediately after the request is completed when ZDR is on. \"Undisclosed\" in this verdict refers to the upstream hop, not to Vercel's own deletion promise."
+text_zh = "网关跳（Vercel 自己）在开启 ZDR 时于请求完成后立即永久删除请求里的 prompts / responses——「未公布」指的是上游那一跳，不是 Vercel 自己的删除承诺。"
 anchor = "vercel-gateway-zdr-no-retention-of-prompts-outputs"
+
+[[product.retention.point]]
+text = "AI Gateway does record request metadata for billing, observability, and debugging, such as the model, provider, token usage, cost, and duration; this page does not state a retention period for that metadata."
+text_zh = "Vercel 侧另记请求元数据用于计费、可观测性与调试（model、provider、token usage、cost、duration），这些元数据不含正文，但本页没有给保留期限。"
+anchor = "vercel-gateway-zdr-metadata-recorded"
 
 [[product.retention.point]]
 text = "By default AI Gateway does not route based on the data retention policy of providers, so unless ZDR is enabled a request can land on a provider with no retention commitment at all."
@@ -131,15 +218,72 @@ anchor = "vercel-gateway-zdr-not-routed-by-policy-by-default"
 
 [[product.retention.point]]
 text_zh = "对象一：请求正文。Vercel 网关层声明不保留、请求完成后立即永久删除（这一句只覆盖网关自己那一跳，不覆盖上游）"
+anchor = "vercel-gateway-zdr-no-retention-of-prompts-outputs"
 
 [[product.retention.point]]
-text_zh = "上游 provider 侧无期限承诺，由各家条款决定，开启 ZDR 时由 provider 在请求后删除。对象二：Vercel 侧日志/追踪，只含元数据不含正文，观测数据保留期 Hobby 12h / Pro 1d / Enterprise 3d（Plus 30 天）。对象三：provider 级 prompt cache，Anthropic 默认 5 分钟、可请求 1 小时。例外：claude-fable-5 保留 30 天"
+text = "The upstream provider hop has no retention-period commitment from Vercel; each provider's own terms set what it keeps and for how long."
+text_zh = "上游 provider 侧无期限承诺，由各家条款决定。"
+anchor = "vercel-gateway-region-provider-terms-govern-retention"
 
 [[product.retention.point]]
-text_zh = "abuse/safety 标记请求按 provider 政策保留且可能不在所钉区域"
+text = "Anthropic retains prompts and outputs for 30 days and container data for up to 30 days; Claude Fable models are not ZDR."
+text_zh = "表内 Anthropic Notes：Claude Fable 系列不 ZDR；Anthropic 保留 prompts/outputs 30 天，container data 最长 30 天。"
+anchor = "vercel-gateway-zdr-provider-anthropic-notes"
 
 [[product.retention.point]]
-text_zh = "被 provider 排除的模型/功能开启 ZDR 也不报错。合同层：DPA §12.1 终止后 within a commercially reasonable timeframe 删除，§12.2 法律要求时可保留。"
+text = "OpenAI scans image and file inputs for CSAM and retains flagged images for manual review."
+text_zh = "表内 OpenAI Notes：OpenAI 会扫描图片与文件输入中的 CSAM，并保留被标记的图片用于人工审查。"
+anchor = "vercel-gateway-zdr-provider-openai-csam"
+
+[[product.retention.point]]
+text = "Meta may retain content where the law requires it or to address misuse; Muse Spark contributor models are not ZDR."
+text_zh = "表内 Meta Notes：Muse Spark contributor 模型不 ZDR；Meta 在法律要求或处理滥用时可保留内容。"
+anchor = "vercel-gateway-zdr-provider-meta-retention"
+
+[[product.retention.point]]
+text = "Provider-level prompt caching can hold a representation of the prompt for up to 24 hours; AI Gateway does not count this short-lived cache as retaining data."
+text_zh = "对象三：provider 级 prompt cache，最长 24 小时；Vercel 不把这段短生命期缓存算作保留。"
+anchor = "vercel-gateway-zdr-prompt-cache-up-to-24-hours"
+
+[[product.retention.point]]
+text = "Requests flagged for abuse or safety review are retained by the provider under its own policies and can fall outside the pinned region."
+text_zh = "abuse/safety 标记请求按 provider 政策保留且可能不在所钉区域。"
+anchor = "vercel-gateway-region-abuse-safety-retention"
+
+[[product.retention.point]]
+text = "Tools that the provider runs, such as web search or grounding, are outside ZDR and may be retained by a separate service under its own terms."
+text_zh = "provider 自己运行的工具（web search / grounding）按独立服务的条款保留，不受 ZDR 覆盖。"
+anchor = "vercel-gateway-zdr-provider-tools-outside"
+
+[[product.retention.point]]
+text = "A provider without ZDR for the model is skipped; the request fails when no provider remains."
+text_zh = "缺 ZDR 的 provider 被跳过；无 provider 可用时请求失败。"
+anchor = "vercel-gateway-zdr-case-provider-missing"
+
+[[product.retention.point]]
+text = "If the model retains data on every provider, AI Gateway fails the request."
+text_zh = "模型在所有 provider 上都保留数据时，请求失败。"
+anchor = "vercel-gateway-zdr-case-model-retains"
+
+[[product.retention.point]]
+text = "Batch jobs are rejected at submission because providers store batch inputs and results for the lifetime of the batch."
+text_zh = "batch 在提交时拒绝；batch 的输入与结果在 batch 生命周期内由 provider 保存。"
+anchor = "vercel-gateway-zdr-case-batch"
+
+[[product.retention.point]]
+text = "Asynchronous video jobs are rejected at submission because they don't support ZDR yet."
+text_zh = "异步视频任务在提交时拒绝，因为目前不支持 ZDR。"
+anchor = "vercel-gateway-zdr-case-async-video"
+
+[[product.retention.point]]
+text = "Contract layer: DPA §12.1 treats termination as an instruction to delete all Customer Data within a commercially reasonable timeframe."
+text_zh = "合同层：DPA §12.1 终止后 within a commercially reasonable timeframe 删除全部 Customer Data。"
+anchor = "vercel-dpa-12-1-delete-on-termination"
+
+[[product.retention.point]]
+text = "DPA §12.2 allows Vercel to retain Customer Data where required by law."
+text_zh = "DPA §12.2 允许 Vercel 在法律要求时保留 Customer Data。"
+anchor = "vercel-dpa-12-2-may-retain-if-required-by-law"
 
 [[product.retention.point]]
 text = "The AI Gateway contract itself only gives permission, not a period: on termination Vercel may destroy Customer Content, subject to applicable law. That is weaker than the DPA §12.1 deletion triggered by termination."
@@ -152,27 +296,73 @@ text_zh = "适用范围限制：Input 里不得包含敏感个人信息（AIPT �
 anchor = "vercel-aipt-3-4-no-sensitive-personal-information"
 
 [product.processing_region]
-codes = ["GLOBAL", "US", "EU"]
+codes = ["GLOBAL", "US", "EU", "AU", "JP"]
 anchor = "vercel-gateway-region-not-pinned-at-gateway"
 
 [[product.processing_region.point]]
-text_zh = "默认 global，不钉区域，可能落在用户司法辖区之外"
+text = "The default (no inferenceRegion) is global, which means AI Gateway picks whichever region can serve the model, based on availability and latency; it can resolve to a different region on each request, and that region may be outside your users' jurisdiction."
+text_zh = "默认 global：AI Gateway 按可用性与延迟挑能服务该模型的区域，每次请求可能不同，可能落在用户司法辖区之外。"
+anchor = "vercel-gateway-region-default-global"
 
 [[product.processing_region.point]]
-text_zh = "可按请求 pin 到 us 或 eu（仅这两个），钉不住则 400 失败、不回退"
+text = "The selectable inference regions are us, eu, au, and jp, though not every model supports all of them."
+text_zh = "可选推理区域为 us/eu/au/jp，但不是每个模型都支持全部四地。"
+anchor = "vercel-gateway-region-options-us-eu-au-jp"
 
 [[product.processing_region.point]]
-text_zh = "BYOK 同样受 inferenceRegion 约束。网关自身的终止与处理不受 pin 约束（可在任意 Vercel 区域）。合同层声明 AI Products and Services 在美国控制与运营（AI Product Terms §12），DPA §13.1 主要处理设施在美国但允许全球转移"
+text = "A region AI Gateway cannot honor fails the request; team-wide pinning falls back only across the selected regions, in order, but never outside them."
+text_zh = "钉不住区域时请求失败；team-wide pin 只在所选区域内按顺序回退，绝不越出。"
+anchor = "vercel-gateway-region-no-cross-region-fallback"
+
+[[product.processing_region.point]]
+text = "inferenceRegion pins where the provider runs inference and stores data, not where the request reaches AI Gateway."
+text_zh = "inferenceRegion 钉的是 provider 推理与静态存储的位置，不钉请求进入 AI Gateway 的位置。"
+anchor = "vercel-gateway-region-not-pinned-at-gateway"
+
+[[product.processing_region.point]]
+text = "Regional hosting is a separate setting: sending requests to an EU or US regional endpoint has AI Gateway receive and decrypt them in that region, and the two settings can be used alone or together."
+text_zh = "regional hosting 是独立设置：EU/US 区域端点在该区域接收并解密请求，两者可单独或同时使用。"
+anchor = "vercel-gateway-region-regional-hosting-eu-us"
+
+[[product.processing_region.point]]
+text = "Regional endpoints exist for the EU and the US; in Australia and Japan, inference can be pinned but there is no regional endpoint."
+text_zh = "区域端点只有 EU 与 US；AU/JP 只能钉推理，没有区域端点。"
+anchor = "vercel-gateway-region-au-jp-inference-only"
+
+[[product.processing_region.point]]
+text = "BYOK does not opt out of residency: AI Gateway applies inferenceRegion to BYOK credentials the same way it does with Vercel's provider keys."
+text_zh = "BYOK 同样受 inferenceRegion 约束。"
+anchor = "vercel-gateway-region-byok-not-exempt"
+
+[[product.processing_region.point]]
+text = "If no provider can honor the region with BYOK credentials, the request fails with HTTP 400 and AI Gateway does not fall back to an out-of-region endpoint."
+text_zh = "BYOK 凭据下没有 provider 能满足区域时，请求返回 HTTP 400，不会回退到区域外端点。"
+anchor = "vercel-gateway-region-byok-failure-no-fallback"
+
+[[product.processing_region.point]]
+text = "Tools that AI Gateway runs are not pinned: web search queries built from the prompt can leave the pinned region because the tool vendor's API runs wherever the vendor operates."
+text_zh = "AI Gateway 自己运行的工具（Perplexity Search / Exa Search / Parallel Search 等）不受区域 pin 约束，由 prompt 构造的搜索词可能离开所钉区域。"
+anchor = "vercel-gateway-region-tools-not-pinned"
+
+[[product.processing_region.point]]
+text = "Abuse or safety review by a provider is separate from the pinned region and can fall outside it."
+text_zh = "provider 对 abuse/safety 标记请求的处理独立于区域 pin，可能落在所钉区域之外。"
+anchor = "vercel-gateway-region-abuse-safety-retention"
+
+[[product.processing_region.point]]
+text = "The AI Products and Services are controlled and operated from the United States."
+text_zh = "合同层声明 AI Products and Services 在美国控制与运营（AI Product Terms §12）。"
+anchor = "vercel-aipt-12-controlled-operated-from-us"
+
+[[product.processing_region.point]]
+text = "Vercel's primary processing facilities are in the United States, but Vercel may transfer and process Customer Data anywhere else in the world where Vercel or its Subprocessors maintain data processing operations."
+text_zh = "DPA §13.1：主要处理设施在美国，但允许在美国及 Vercel 或其 subprocessor 有数据处理业务的全球任何地方转移与处理 Customer Data。"
+anchor = "vercel-dpa-13-1-primary-processing-in-us"
 
 [[product.processing_region.point]]
 text = "DPA §7.2 points the subprocessor list (with functions and locations) at the trust center. The trust center's Subprocessors section is now a client-side search UI: the current snapshot contains only the heading, not the table rows, so this round does not re-verify individual subprocessor locations."
 text_zh = "DPA §7.2 把 subprocessor 清单（含职能与所在地）指向 trust center；但该页的 Subprocessors 区已改为客户端渲染的搜索式 UI，本轮快照只剩标题、没有表格行，本轮不重新核对各家 subprocessor 的具体所在地。"
 anchor = "vercel-dpa-7-2-subprocessor-list-locations"
-
-[[product.processing_region.point]]
-text = "The 2026-08-21 \"Subprocessor Update\" on the same page adds SpaceXAI LLC (fka xAI) and updates Fireworks AI / Baseten Labs Inc / Cerebras Systems Inc / Groq LLC to \"Generative AI services and AI model inference services\"."
-text_zh = "同一页 2026-08-21 的「Subprocessor Update」新增 SpaceXAI LLC (fka xAI)，并把 Fireworks AI / Baseten Labs Inc / Cerebras Systems Inc / Groq LLC 的职能更新为 generative AI 与 model inference 服务。"
-anchor = "vercel-trust-subprocessor-fireworks-function"
 
 [product.role]
 kind = "processor"
@@ -182,7 +372,7 @@ anchor = "vercel-dpa-4-1-vercel-as-processor"
 text_zh = "Pro/Enterprise：Vercel 对客户内容为 processor（DPA §4.1）"
 
 [[product.role.point]]
-text_zh = "Hobby 无 DPA，Vercel 依隐私政策以 controller 身份处理。服务生成数据/日志为 controller 身份（DPA §4.b）。上游跳：§8.1 / §14 把数据交换归第三方条款、Vercel 不负责，同时 trust center 又把上游列为自己 subprocessor——两层并列，不调和。"
+text_zh = "Hobby 无 DPA，Vercel 依隐私政策以 controller 身份处理。服务生成数据/日志为 controller 身份（DPA §4.b）。上游跳：§8.1 / §14 把数据交换归第三方条款、Vercel 不负责；trust center 的 Subprocessors 清单历史上把上游列为自己 subprocessor，但当前快照只剩标题、无法逐行复核——两层并列，不调和。"
 
 [[product]]
 id = "platform"
@@ -205,20 +395,22 @@ text_zh = "付费 Pro 默认关闭、可 opt-in"
 text_zh = "可随时在 Team 设置退出或升级 Enterprise。隐私政策侧另有两条：使用目的表把「Internal product development and improvement, including AI model training」列为正当利益依据"
 
 [[product.training.point]]
-text_zh = "对 Hobby 与 Pro 用户，可按 Team 设置把去标识化信息（含去标识化 AI Product Information）披露给 AI 商业伙伴用于其训练与改进。Enterprise 档：AI Product Terms §7.3.1 对 v0 有明文不训练保证，ToS Schedule I 第 4 条把 AI Products and Services 整体指向 AI Product Terms（ToS §10.4 的 System Data 另有「any business purposes」的授权）。本页 jina 快照含 §1–§23 与 Schedule I 全文，§3 这一段在快照内、锚点有效。"
+text_zh = "对 Hobby 与 Pro 用户，可按 Team 设置把去标识化信息（含去标识化 AI Product Information）披露给 AI 商业伙伴用于其训练与改进。Enterprise 档：AI Product Terms §7.3.1 对 v0 有明文不训练保证；ToS 引言把需要额外条款的 Services 指向 Service Terms，AI Product Terms 自身开篇也声明其构成 Terms of Service 的一部分（2026-10-19 版已删除原 Schedule I 的全文指向，故不引 Schedule I）。ToS §11.4 的 System Data 另有「any business purposes」的授权。§3 这一段在快照内、锚点有效。"
 
 [product.zdr]
 mark = "no"
-anchor = "vercel-gateway-zdr-availability-pro-enterprise"
+anchor = "vercel-dpa-12-1-delete-on-termination"
 
 [[product.zdr.point]]
-text_zh = "结论：部署平台档没有零保留——ZDR 在 Vercel 是 AI Gateway 的档内功能。(a) 范围界定：官方唯一的 ZDR 文档 /docs/ai-gateway/security-and-compliance/zdr 开篇即写「Zero data retention (ZDR) is available for Pro and Enterprise users on AI Gateway.」，限定语是 on AI Gateway"
+text_zh = "结论：部署平台档没有零保留——ZDR 在 Vercel 是 AI Gateway 的档内功能。(a) 范围界定：官方唯一的 ZDR 文档 /docs/ai-gateway/security-and-compliance/zdr 开篇即写「Zero data retention (ZDR) is available on AI Gateway for Pro and Enterprise teams and for any team that has purchased AI Gateway credits.」，限定语是 on AI Gateway"
+anchor = "vercel-gateway-zdr-availability-paid-teams"
 
 [[product.zdr.point]]
 text_zh = "整页讲的都是网关把请求转给上游模型时的保留策略（上游例外、缓存发生在上游一侧、被判滥用或安全审查的请求按上游政策保留），没有一句把这套机制延伸到部署平台上的构建产物、函数执行或可观测数据。(b) 平台档的实际口径与零保留相反：DPA §12.1「Termination or expiration of the Agreement serves as instruction for Vercel to delete all Customer Data within a commercially reasonable timeframe.」——删除的触发点是协议终止，即客户数据在合同存续期间持续保留"
+anchor = "vercel-dpa-12-1-delete-on-termination"
 
 [[product.zdr.point]]
-text_zh = "§12.2 另允许法律要求时继续保留。可观测数据另有固定窗口（界面保留期 Hobby 12 小时 / Pro 1 天 / Enterprise 3 天，Observability Plus 30 天），ToS §10.4 的 System Data（traffic data、telemetry、logs、usage statistics）归 Vercel 所有、合同期内与终止后都可为任何商业目的使用且未设期限。(c) 为什么记 mark=no 而不是 not_found：这不是查不到，而是官方把 ZDR 的可用范围写死在网关档，同时平台档存在明示的持续保留条款，两件事都是正面事实。(d) 边界：这只说明平台档没有公开的零保留方案与申请入口，不等于 Enterprise 合同谈不出单独安排——Enterprise 合同与 DPA 的可协商条款不公开（Enterprise Terms 未登记、本轮未核，不作为依据）。(e) 本轮查过 /docs/ai-gateway/security-and-compliance/zdr、/legal/dpa、/legal/terms、/legal/enterprise-terms、/legal/ai-product-terms 与 security.vercel.com，除网关页外没有第二处出现 zero data retention。"
+text_zh = "§12.2 另允许法律要求时继续保留。可观测数据另有固定窗口（界面保留期 Hobby 12 小时 / Pro 1 天 / Enterprise 3 天，Observability Plus 30 天），ToS §11.4 的 System Data（traffic data、telemetry、logs、usage statistics）归 Vercel 所有、合同期内与终止后都可为任何商业目的使用且未设期限。(c) 为什么记 mark=no 而不是 not_found：这不是查不到，而是官方把 ZDR 的可用范围写死在网关档，同时平台档存在明示的持续保留条款，两件事都是正面事实。(d) 边界：这只说明平台档没有公开的零保留方案与申请入口，不等于 Enterprise 合同谈不出单独安排——Enterprise 合同与 DPA 的可协商条款不公开（Enterprise Terms 未登记、本轮未核，不作为依据）。(e) 本轮查过 /docs/ai-gateway/security-and-compliance/zdr、/legal/dpa、/legal/terms、/legal/enterprise-terms、/legal/ai-product-terms 与 security.vercel.com，除网关页外没有第二处出现 zero data retention。"
 anchor = "vercel-tos-10-4-system-data-no-term"
 
 [product.retention]
@@ -233,13 +425,13 @@ text_zh = "平台档没有请求级保留期，只有两类：(a) 客户内容�
 text_zh = "Schedule 1 §3 对 Customer Data 的期限未量化"
 
 [[product.retention.point]]
-text = "ToS §18.3 is the only platform-side deletion clause with a concrete number of days: within 14 calendar days of termination each party destroys or returns the other party's Proprietary Information and may keep one archival copy. Its object is confidential Proprietary Information, not Customer Data and not prompt/response content, so it only stands alongside the DPA §12.1 \"commercially reasonable timeframe\" clause."
-text_zh = "(b) ToS §18.3 是平台档唯一带具体天数的删除条款：终止后 14 个日历日内销毁或返还对方的 Proprietary Information，允许保留一份存档副本。对象是双方的保密信息，不是 Customer Data、也不是输入输出正文，所以只能作为合同里的删除期限事实与 DPA §12.1 的「商业上合理期限」并列，不能读成「输入输出 14 天内删除」。"
+text = "ToS §19.3 is the only platform-side deletion clause with a concrete number of days: within 14 calendar days of termination each party destroys or returns the other party's Proprietary Information and may keep one archival copy. Its object is confidential Proprietary Information, not Customer Data and not prompt/response content, so it only stands alongside the DPA §12.1 \"commercially reasonable timeframe\" clause."
+text_zh = "(b) ToS §19.3 是平台档唯一带具体天数的删除条款：终止后 14 个日历日内销毁或返还对方的 Proprietary Information，允许保留一份存档副本。对象是双方的保密信息，不是 Customer Data、也不是输入输出正文，所以只能作为合同里的删除期限事实与 DPA §12.1 的「商业上合理期限」并列，不能读成「输入输出 14 天内删除」。"
 anchor = "vercel-tos-18-3-proprietary-information-14-days"
 
 [[product.retention.point]]
-text = "(c) Service-generated data / telemetry: ToS §10.4 puts System Data (traffic data, telemetry, logs, usage statistics) under Vercel's ownership, usable for any business purposes during and after the term, with no period set."
-text_zh = "(c) 服务生成数据/遥测：ToS §10.4 的 System Data（traffic data、telemetry、logs、usage statistics）归 Vercel 所有，合同期内与终止后都可为任何商业目的使用，未设期限"
+text = "(c) Service-generated data / telemetry: ToS §11.4 puts System Data (traffic data, telemetry, logs, usage statistics) under Vercel's ownership, usable for any business purposes during and after the term, with no period set."
+text_zh = "(c) 服务生成数据/遥测：ToS §11.4 的 System Data（traffic data、telemetry、logs、usage statistics）归 Vercel 所有，合同期内与终止后都可为任何商业目的使用，未设期限"
 anchor = "vercel-tos-10-4-system-data-no-term"
 
 [[product.retention.point]]
@@ -266,8 +458,8 @@ anchor = "vercel-dpa-4-1-vercel-as-processor"
 text_zh = "Pro/Enterprise 档：DPA §4.1 定 Vercel 为 Processor（客户为 Controller/Processor）"
 
 [[product.role.point]]
-text = "ToS §10.1 splits the role by data type: Vercel processes personal information in Your Content, Account Information, and System Data as a controller or a processor, per the DPA (incorporated by reference) and the Privacy Policy. Hobby: no DPA, the Privacy Policy says Vercel acts as a data controller for information collected about you and as a data processor for personal information in Customer Data, and that notice does not apply to data processed as a processor. Service-generated data / contact data: controller (DPA §4.b). Observability System Data belongs to Vercel (ToS §10.4)."
-text_zh = "ToS §10.1 按数据类型二分角色并把 DPA 与隐私政策并入：Your Content / Account Information / System Data 里的个人信息，Vercel 依 DPA 与隐私政策分别以 controller 或 processor 身份处理。Hobby 档：无 DPA，隐私政策自述「Vercel acts as a data controller for personal information that we collect about you… We act as a data processor on behalf of our Customers for the personal information contained in Customer Data.」且明确本通知不适用于其作为 processor 处理的 Customer Data。服务生成数据/账号联系数据为 controller 身份（DPA §4.b）。观测数据的 System Data 归 Vercel 所有（ToS §10.4）。"
+text = "ToS §11.1 splits the role by data type: Vercel processes personal information in Your Content, Account Information, and System Data as a controller or a processor, per the DPA (incorporated by reference) and the Privacy Policy. Hobby: no DPA, the Privacy Policy says Vercel acts as a data controller for information collected about you and as a data processor for personal information in Customer Data, and that notice does not apply to data processed as a processor. Service-generated data / contact data: controller (DPA §4.b). Observability System Data belongs to Vercel (ToS §11.4)."
+text_zh = "ToS §11.1 按数据类型二分角色并把 DPA 与隐私政策并入：Your Content / Account Information / System Data 里的个人信息，Vercel 依 DPA 与隐私政策分别以 controller 或 processor 身份处理。Hobby 档：无 DPA，隐私政策自述「Vercel acts as a data controller for personal information that we collect about you… We act as a data processor on behalf of our Customers for the personal information contained in Customer Data.」且明确本通知不适用于其作为 processor 处理的 Customer Data。服务生成数据/账号联系数据为 controller 身份（DPA §4.b）。观测数据的 System Data 归 Vercel 所有（ToS §11.4）。"
 anchor = "vercel-tos-10-1-controller-or-processor-per-data-type"
 
 [[anchor]]
@@ -412,7 +604,7 @@ topics = ["role"]
 
 [anchor.selector]
 prefix = ""
-exact = "We will process the personal information in Your Content, Account Information, and System Data as a data controller or data processor in accordance with Vercel's Data Processing Addendum (\"**DPA**\"), which is incorporated by reference, and our Privacy Policy as applicable."
+exact = "We will process the personal information in Your Content, Account Information, and System Data as a data controller or data processor in accordance with Vercel's Data Processing Addendum (vercel.com/legal/dpa) (\"**DPA**\"), which is incorporated by reference, and our Privacy Policy as applicable."
 suffix = ""
 
 [[anchor]]
@@ -421,7 +613,7 @@ source_id = "013fc4ddb3a94335"
 topics = ["retention", "role"]
 
 [anchor.selector]
-prefix = "### 10.4 System Data\n\n"
+prefix = "### 11.4 System Data\n\n"
 exact = "Vercel may collect, and retains all right, title and interest in and to, data or information created, analyzed, generated, or derived in connection with the provision, use, and performance of the Services and related systems and technologies, including traffic data, telemetry, logs generated from the Services, and usage statistics (collectively, \"**System Data**,\" which in all cases excludes Account Information). Vercel may (during and after the term of this Agreement) (i) use System Data for any business purposes in its sole discretion, and (ii) disclose such data solely in aggregate or de-identified form in connection with its business."
 suffix = ""
 
@@ -520,37 +712,76 @@ suffix = """
 1.   **Customer Data.** Prior to the termination of the Agreement, Vercel will Process Customer Data in accordance with sections 3 and 12 of this Addendum."""
 
 [[anchor]]
-id = "vercel-trust-subprocessor-fireworks-function"
-source_id = "d3c43d70ccbcc655"
-topics = ["role"]
-
-[anchor.selector]
-prefix = "*   **Fireworks AI** to provide "
-exact = "Generative AI services and AI model inference services"
-suffix = ""
-
-[[anchor]]
-id = "vercel-trust-subprocessor-update-ai-products"
-source_id = "d3c43d70ccbcc655"
-topics = ["processing_region", "role"]
-
-[anchor.selector]
-prefix = """
-list:
-
-*   """
-exact = "**SpaceXAI LLC (fka xAI)** to provide Generative AI services"
-suffix = ""
-
-[[anchor]]
-id = "vercel-gateway-zdr-availability-pro-enterprise"
+id = "vercel-gateway-zdr-availability-paid-teams"
 source_id = "df6994cfbf2725d2"
 topics = ["zdr"]
 
 [anchor.selector]
 prefix = ""
-exact = "Zero data retention (ZDR) is available for Pro and Enterprise users on AI Gateway."
-suffix = " There are two ways to enforce ZDR:"
+exact = "Zero data retention (ZDR) is available on AI Gateway for Pro and Enterprise teams and for any team that has purchased AI Gateway credits."
+suffix = " See Availability for details. There are two ways to enforce ZDR:"
+
+[[anchor]]
+id = "vercel-gateway-zdr-availability-hobby-trial-token-pass"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "Per-request and team-wide ZDR both require a paid account, which means a Pro or Enterprise plan or purchased AI Gateway credits. Hobby teams and teams on a Pro trial can use ZDR once they purchase credits. Free credits don't count. With an active Token Pass, you can also use per-request ZDR for as long as the pass is active, even after you've used its monthly credit. Turning on team-wide ZDR in the dashboard still requires a Pro or Enterprise plan or purchased AI Gateway credits."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-two-methods"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "These two methods work as an OR: if either is enabled, ZDR is enforced for that request."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-pricing"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = """
+| Per-request zero data retention | No additional cost |
+| Team-wide zero data retention | $0.10 per 1,000 requests |"""
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-unknown-provider-not-routed"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "If we do not know a provider's ZDR stance or have not yet established an agreement with them, they are treated as not being ZDR-compliant. If ZDR is enabled for a request, it will not be routed through this provider."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-self-reported"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "Provider ZDR on AI Gateway is self-reported. Each provider states its ZDR commitment in its own policy or in its agreement with Vercel, and AI Gateway routes ZDR requests based on that commitment."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-api-key-exemption"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "Team owners can create an API key that's exempt from the team's ZDR-only model restriction, for work that needs a model without ZDR. Create it with the Vercel CLI, and give it an expiration so the exemption doesn't outlive that work:"
+suffix = ""
 
 [[anchor]]
 id = "vercel-gateway-zdr-no-retention-of-prompts-outputs"
@@ -558,11 +789,8 @@ source_id = "df6994cfbf2725d2"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = """
-Team-wide ZDR is only charged on successful responses that return usage data. Requests that fail or return errors are not charged.
-
-"""
-exact = "AI Gateway has a ZDR policy and does not retain prompts, outputs, or sensitive data. User data is immediately and permanently deleted after requests are completed."
+prefix = ""
+exact = "AI Gateway has a ZDR policy and does not retain the prompts or responses in your requests. That content is immediately and permanently deleted after requests are completed."
 suffix = " No action is needed on the user side."
 
 [[anchor]]
@@ -582,63 +810,144 @@ suffix = """
 If we do not know a provider's ZDR stance or have not yet established an agreement with them, they are treated as not being ZDR-compliant."""
 
 [[anchor]]
-id = "vercel-gateway-zdr-fable5-30-day-exception"
+id = "vercel-gateway-zdr-byok-skipped-by-default"
 source_id = "df6994cfbf2725d2"
-topics = ["retention", "training", "zdr"]
+topics = ["zdr"]
 
 [anchor.selector]
-prefix = "Anthropic has determined this is required because some misuse patterns only become visible across cumulative requests. "
-exact = "Prompts and completions are retained for 30 days and are not used to train Claude."
-suffix = """
-
-
-A [virtual model]"""
+prefix = ""
+exact = "AI Gateway skips your BYOK (Bring Your Own Key) keys by default when ZDR is enabled, since BYOK keys operate under your own agreements with providers. You can mark individual BYOK keys as ZDR-compliant to include them in the ZDR routing set."
+suffix = " See BYOK for details."
 
 [[anchor]]
-id = "vercel-gateway-zdr-model-exclusions-do-not-fail"
+id = "vercel-gateway-zdr-scope-case-table"
 source_id = "df6994cfbf2725d2"
-topics = ["retention", "zdr"]
+topics = ["zdr", "retention"]
 
 [anchor.selector]
-prefix = "All ZDR-compliant providers also disallow prompt training, since ZDR is a superset of [disallowing prompt training](https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training). "
-exact = "In some cases, certain models or functionalities may be excluded from a provider's ZDR policy. AI Gateway will not fail these requests if zero data retention is enabled"
-suffix = ", so review the provider's policy in the table below to understand the nuances of specific tools and how they affect data retention."
-
-[[anchor]]
-id = "vercel-gateway-zdr-meta-row-no-prompt-training-blank"
-source_id = "df6994cfbf2725d2"
-topics = ["zdr", "training"]
-
-[anchor.selector]
-prefix = "| Groq | ✓ | ✓ | ZDR policy |\n"
-exact = "| Meta | — | ✓ | ZDR policy |"
+prefix = ""
+exact = "ZDR applies per model and per provider. A provider in the ZDR providers list can offer ZDR for some of its models and not for others, and some tools and request types fall outside a provider's ZDR policy."
 suffix = ""
 
 [[anchor]]
-id = "vercel-gateway-zdr-all-zdr-providers-disallow-training"
+id = "vercel-gateway-zdr-case-provider-missing"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "A provider doesn't offer ZDR for the model you request | Skips that provider and routes to one that does. If none remain, the request fails with a `no_zdr_providers_available` error."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-case-model-retains"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "The model retains data on every provider, such as the Claude Fable models | Fails the request."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-case-batch"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "Batch jobs | Rejects the batch at submission, because providers store batch inputs and results for the lifetime of the batch. Send synchronous requests instead."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-case-async-video"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "Asynchronous video jobs | Rejects the job at submission. Asynchronous video jobs don't support ZDR yet."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-provider-tools-outside"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "ZDR applies to which provider serves the model request. It doesn't extend to tools that the provider runs, such as web search or grounding. A separate service may run those tools and keep the data you send, under its own retention policy."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-prompt-cache-up-to-24-hours"
+source_id = "df6994cfbf2725d2"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "When you use prompt caching through AI Gateway, caching happens at the provider level. To serve a cache hit, the provider holds a representation of your prompt for the cache lifetime, which can be up to 24 hours. AI Gateway doesn't count this short-lived cache as retaining data, so ZDR requests can use models that cache prompts."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-separate-from-prompt-training"
 source_id = "df6994cfbf2725d2"
 topics = ["zdr", "training"]
 
 [anchor.selector]
 prefix = ""
-exact = "All ZDR-compliant providers also disallow prompt training, since ZDR is a superset of disallowing prompt training."
+exact = "ZDR and disallowing prompt training are separate controls."
 suffix = ""
 
 [[anchor]]
-id = "vercel-gateway-zdr-prompt-caching-provider-level"
+id = "vercel-gateway-zdr-claude-fable-30-day-exception"
+source_id = "df6994cfbf2725d2"
+topics = ["retention", "training", "zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "Claude Fable models do not support ZDR on any provider, including Anthropic, Google Vertex, and Amazon Bedrock. Anthropic has determined this is required because some misuse patterns only become visible across cumulative requests. Prompts and completions are retained for 30 days and are not used to train Claude."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-zdr-metadata-recorded"
+source_id = "df6994cfbf2725d2"
+topics = ["retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "AI Gateway does record request metadata for billing, observability, and debugging, such as the model, provider, token usage, cost, and duration."
+suffix = " For the full list, see what AI Gateway logs about your requests."
+
+[[anchor]]
+id = "vercel-gateway-zdr-provider-anthropic-notes"
 source_id = "df6994cfbf2725d2"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = """
-Team-wide ZDR toggled to enabled overrides request-level `zeroDataRetention: false` since these options work together as an OR. If either option is enabled, ZDR is enforced on the request.
+prefix = ""
+exact = "Claude Fable models are not ZDR. Anthropic retains prompts and outputs for 30 days. Excludes the code execution tool and programmatic tool calling. Container data is kept for up to 30 days."
+suffix = ""
 
-"""
-exact = "When you use [prompt caching](https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching) through AI Gateway, caching happens at the provider level. Whether that caching is ZDR-compliant depends on the provider."
-suffix = """
+[[anchor]]
+id = "vercel-gateway-zdr-provider-openai-csam"
+source_id = "df6994cfbf2725d2"
+topics = ["retention", "zdr"]
 
+[anchor.selector]
+prefix = ""
+exact = "OpenAI scans image and file inputs for CSAM and retains flagged images for manual review."
+suffix = ""
 
-The following providers currently offer ZDR on AI Gateway."""
+[[anchor]]
+id = "vercel-gateway-zdr-provider-meta-retention"
+source_id = "df6994cfbf2725d2"
+topics = ["retention", "zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "Muse Spark contributor models are not ZDR. Meta may retain content where the law requires it or to address misuse."
+suffix = ""
 
 [[anchor]]
 id = "vercel-gateway-dpt-vercel-no-training"
@@ -688,6 +997,29 @@ exact = "No training on prompt data is available to all AI Gateway users at no e
 suffix = " This feature ensures your prompts are not used by AI providers to train their models."
 
 [[anchor]]
+id = "vercel-gateway-dpt-two-ways"
+source_id = "3ed59269620e486a"
+topics = ["training"]
+
+[anchor.selector]
+prefix = ""
+exact = """
+Team-wide: Pro and Enterprise teams, and teams that have purchased AI Gateway credits, can enable it globally from the AI Gateway Dashboard Settings tab. Once enabled, all requests are routed only to providers that do not use your data for training.
+Per-request: Set `disallowPromptTraining: true` in `providerOptions` for individual requests. This gives you fine-grained control over which requests disallow prompt training.
+These two methods work as an OR: if either is enabled, disallow prompt training is enforced for that request. Neither method has an additional cost."""
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-dpt-separate-from-zdr"
+source_id = "3ed59269620e486a"
+topics = ["training", "zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "Disallow prompt training and Zero Data Retention (ZDR) are separate controls."
+suffix = ""
+
+[[anchor]]
 id = "vercel-gateway-dpt-byok-not-enforced"
 source_id = "3ed59269620e486a"
 topics = ["training"]
@@ -707,7 +1039,7 @@ topics = ["training"]
 
 [anchor.selector]
 prefix = ""
-exact = "This enforcement does not apply to BYOK requests since those use your own API key, configuration, and agreement with the provider. If AI Gateway falls back to AI Gateway system credentials, it honors the disallow prompt training filter on the failover request."
+exact = "This enforcement does not apply to BYOK requests since those use your own API key, configuration, and agreement with the provider. If AI Gateway falls back to Vercel's provider keys, it honors the disallow prompt training filter on the failover request."
 suffix = ""
 
 [[anchor]]
@@ -721,7 +1053,7 @@ the request fails instead of silently running somewhere else.
 
 """
 exact = "`inferenceRegion` pins where the provider runs inference and stores your data. It doesn't pin where your request reaches AI Gateway: your request can terminate and be processed in any Vercel region before AI Gateway forwards it to the provider."
-suffix = " Region-pinned gateway hosts that terminate TLS and run gateway processing in a single region are coming."
+suffix = " To have AI Gateway receive the request in the EU or the US, send it to a regional endpoint."
 
 [[anchor]]
 id = "vercel-gateway-region-default-global"
@@ -758,3 +1090,73 @@ topics = ["processing_region", "retention"]
 prefix = "Abuse and safety monitoring is separate. "
 exact = "Regardless of your pinned region or retention settings, a provider handles and retains requests it flags for abuse or safety review under its own policies, which can fall outside your region."
 suffix = " Vercel doesn't control that or guarantee it beyond what the provider documents, so check the provider's terms."
+
+[[anchor]]
+id = "vercel-gateway-region-options-us-eu-au-jp"
+source_id = "16a92c22201a5504"
+topics = ["processing_region"]
+
+[anchor.selector]
+prefix = ""
+exact = "The regions available today are `us`, `eu`, `au`, and `jp`, and not every model supports all of them."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-region-no-cross-region-fallback"
+source_id = "16a92c22201a5504"
+topics = ["processing_region"]
+
+[anchor.selector]
+prefix = ""
+exact = "There's no cross-region fallback: a region that AI Gateway can't honor fails the request. Team-wide pinning falls back across the regions you selected, in order, but never outside them."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-region-regional-hosting-eu-us"
+source_id = "16a92c22201a5504"
+topics = ["processing_region"]
+
+[anchor.selector]
+prefix = ""
+exact = "With regional hosting, you send requests to a regional endpoint for the EU or the US, which receives and decrypts each request in that region. It's a separate setting from the inference region, and you can use either one or both together."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-region-au-jp-inference-only"
+source_id = "16a92c22201a5504"
+topics = ["processing_region"]
+
+[anchor.selector]
+prefix = ""
+exact = "Regional endpoints exist for the EU and the US. In Australia and Japan, you can pin inference only."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-region-byok-not-exempt"
+source_id = "16a92c22201a5504"
+topics = ["processing_region"]
+
+[anchor.selector]
+prefix = ""
+exact = "Bringing your own key doesn't opt you out of residency. When you use BYOK credentials, AI Gateway applies `inferenceRegion` the same way it does with Vercel's provider keys:"
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-region-byok-failure-no-fallback"
+source_id = "16a92c22201a5504"
+topics = ["processing_region"]
+
+[anchor.selector]
+prefix = ""
+exact = "Failure behavior is the same. If no provider can honor the region with your credentials, the request fails with HTTP 400. AI Gateway doesn't fall back to an out-of-region endpoint, even when the credentials are your own."
+suffix = ""
+
+[[anchor]]
+id = "vercel-gateway-region-tools-not-pinned"
+source_id = "16a92c22201a5504"
+topics = ["processing_region", "retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "Tools that AI Gateway runs for you aren't pinned. When a model calls web search tools such as Perplexity Search, Exa Search, or Parallel Search, AI Gateway calls the tool vendor's API wherever the vendor runs it, whether the region comes from the request or a team-wide pin, so search queries built from your prompt can leave the region."
+suffix = ""
