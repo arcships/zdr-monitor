@@ -11,10 +11,10 @@ Privacy PolicyOpens in new tab
 Collapse allExpand all
 Do you use my API inputs and outputs to train your models?
 Copy link for FAQ: Do you use my API inputs and outputs to train your models?
-Who owns the inputs and outputs submitted via the API?
-Copy link for FAQ: Who owns the inputs and outputs submitted via the API?
 What data do you collect, and for how long is it retained?
 Copy link for FAQ: What data do you collect, and for how long is it retained?
+Who owns the inputs and outputs submitted via the API?
+Copy link for FAQ: Who owns the inputs and outputs submitted via the API?
 Do you share my data with third parties?
 Copy link for FAQ: Do you share my data with third parties?
 Can I use your API without behavioral tracking?
@@ -31,12 +31,12 @@ Do you offer a DPA with SCCs and UK Addendum?
 Copy link for FAQ: Do you offer a DPA with SCCs and UK Addendum?
 1 to 10 of 17 results
 All FAQs
-No. By default, we do not use any data submitted through our API — including prompts, inputs, outputs, or conversation histories — to train or improve our models. This commitment is contractually binding under our Terms of Service, and is further documented in our Privacy Policy. For EU/EEA users, this practice aligns with GDPR Article 5(1)(e) (storage limitation principle). Upon request, we can provide written confirmation that no User Content is retained post-processing or used for model training purposes.
+No. By default, we do not use any data submitted through our API — including prompts, inputs, outputs, or conversation histories — to train or improve our models. This commitment is contractually binding under our Terms of Service, and is further documented in our Privacy Policy. For EU/EEA users, this practice aligns with GDPR Article 5(1)(e) (storage limitation principle). For clarity, this commitment applies solely to Novita AI’s own processing of your content in connection with Novita-Managed Models. It does not apply to your content submitted to, or processed through, Third-Party APIs, which is subject to the applicable Model Terms and the relevant third-party provider’s own policies. A list of Third-Party APIs and links to the applicable Model Terms is maintained at https://novita.ai/models and may be updated from time to time. Upon request, we can provide written confirmation that no User Content is retained post-processing or used for model training purposes.
 https://trust.novita.ai/faq?s=eq19uwaxkzrfpvjp4o13z
-You retain full ownership of all inputs you submit and all outputs you receive through our API. We only retain the rights necessary to deliver the service, comply with applicable law, and enforce our Terms of Service. Any content you generate using our API remains your intellectual property.
-https://trust.novita.ai/faq?s=zrm7o0lc864m40io4a98cj
 We collect the following categories of data: • API inputs & outputs: Processed transiently for inference only. Not retained beyond the time required to generate and deliver Output, except where required by applicable law. For clarity, this commitment applies solely to Novita AI’s own processing of your content in connection with Novita-Managed Models. It does not apply to your content submitted to, or processed through, Third-Party APIs, which is subject to the applicable Model Terms and the relevant third-party provider’s own policies. A list of Third-Party APIs and links to the applicable Model Terms is maintained at https://novita.ai/models and may be updated from time to time. • Technical metadata (request timestamps, error codes, usage metrics): Retained for 6 months for the purposes of billing, debugging, and security auditing. • Account & authentication data: Retained for the duration of the account plus any statutory retention periods, for the purposes of service delivery and legal compliance. Technical metadata for operational purposes (e.g., request timestamps, error codes, usage metrics) is handled as described in our Privacy Policy and applicable Data Processing Agreement. You may request deletion of your account data by contacting support@novita.ai.
 https://trust.novita.ai/faq?s=5s1pb55bl2k8rtitswvg7s
+You retain full ownership of all inputs you submit and all outputs you receive through our API. We only retain the rights necessary to deliver the service, comply with applicable law, and enforce our Terms of Service. Any content you generate using our API remains your intellectual property.
+https://trust.novita.ai/faq?s=zrm7o0lc864m40io4a98cj
 We do not sell, rent, or trade your data to or with third parties. Your data is used only to: • Deliver the API services you request • Ensure platform security and detect abuse • Comply with applicable legal obligations We may engage sub-processors to provide certain technical functions (see Q12: Sub-processors). All sub-processors are contractually bound to equivalent data protection obligations.
 https://trust.novita.ai/faq?s=1pbsr7d8wov3l78y77rbih
 Yes. Our API can be used without behavioral profiling. We do not derive behavioral profiles from your inputs or outputs, nor do we share semantic analysis, pattern detection, preference inference, or other analytical outputs derived from your API usage with any third party. Technical metadata (see Q3) is used solely for operational purposes (billing, debugging, security) and does not constitute behavioral profiling.
