@@ -20,8 +20,8 @@ note = "Cohere 隐私政策(个人数据口径)。第1节界定适用范围:不�
 [[source]]
 url = "https://cohere.com/saas-agreement"
 channel = "contract"
-tier = "contradiction"
-note = "与 core 文档 https://cohere.com/enterprise-data-commitments 对 api 档(SaaS Platform 付费 API 客户)的 training(以及 retention)表述方向相反。本文件(Last updated: April 8, 2025)§3(a)(iii) 原句:『CUSTOMER GRANTS TO COHERE A NONEXCLUSIVE, WORLDWIDE, ROYALTY-FREE, IRREVOCABLE, SUBLICENSABLE, AND FULLY PAID-UP RIGHT TO ACCESS, COLLECT, USE, PROCESS, STORE, DISCLOSE AND TRANSMIT CUSTOMER DATA TO: … (III) IMPROVE AND ENHANCE THE SERVICES AND COHERE’S OTHER OFFERINGS AND BENCHMARK THE FOREGOING, INCLUDING BY SHARING API DATA AND FINETUNING DATA WITH THIRD PARTIES WHO MAY USE THE FINETUNING DATA AND API DATA TO PROVIDE SERVICES TO COHERE AND FOR OTHER PURPOSES PERMITTED UNDER THEIR TERMS AND CONDITIONS』,§13(4) 另称『Cohere will have no obligation to delete or otherwise render inaccessible any API Data or Finetuning Data submitted by Customer to Cohere in accordance with Section 3(a)(iii)』;core 文档原句:『You can opt out from your prompts and generations being used to train Cohere models in your dashboard settings at any time.』『If you are opted out, prompts and generations will not be used to train Cohere models.』『We automatically delete logged prompts and generations after 30 days』。差异实质:合同层明确排除可撤销性(IRREVOCABLE)、允许把 API Data/Finetuning Data 交第三方按第三方条款使用、终止后对该许可项下数据无删除义务;政策层却让客户以为可随时退出、退出即不训练、记录 30 天删除。四种解释逐一排除——①范围:两份都覆盖 Cohere SaaS Platform 的付费 API 客户(本文件首段『the customer accessing, downloading, installing or otherwise using … the Cohere API SaaS Services』并以首次使用为生效点;EDC 首条 FAQ『Our Enterprise Data Commitments apply to enterprise data of our commercial, paying customers. For the SaaS Platform, this means customers who have a credit card on file in their account』),不是 API 与消费产品/网页对话之分,且 EDC 已把 trial API key 档明确划给 Terms of Use + Privacy Policy,两者重叠的只剩付费档;②档位:同为付费 API 档,非企业版/个人版或按量/订阅套餐之分;③站点:同一法律实体 Cohere Inc.(本文件首段『Cohere Inc. … 171 John Street, Suite 200, Toronto』)与同一官方域名 cohere.com,非国内站/国际站之分;④时效:两份均为现行且并非同一文档的新旧版本(本文件 Last updated: April 8, 2025;EDC Last Update: December 5, 2025),EDC 更新更晚但未声明取代或修改本协议,本文件 §14(j) 反而主张 entire agreement、§14(k) 允许 Cohere 单方修订(修订须更新 Last updated,现仍为 2025-04-08,即未被修订),故不能按『旧版被新版取代』处理。需厂商澄清:dashboard 的 opt-out 开关是否构成对 §3(a)(iii) 不可撤销许可的合同性限缩。"
+tier = "core"
+note = "Cohere Commercial SaaS Agreement，Last updated: November 30, 2026（上一版 April 8, 2025，整份重写）。覆盖 Cohere API SaaS Services 的合同层。§2(a) 的 Customer Data 许可仍为 NONEXCLUSIVE…IRREVOCABLE…，但改进条款改为『TO IMPROVE AND ENHANCE THE SERVICES, COHERE PRODUCTS AND COHERE’S OTHER OFFERINGS』，删去 benchmark 与交第三方共享 API Data / Finetuning Data 的表述；同段新增 COHERE SHALL NOT TRAIN COHERE MODELS ON CUSTOMER INPUTS OR CUSTOMER OUTPUTS 的四类情形（Model Vault、ZDR、客户 opt-out、经 AI Model Routing Platform 路由，Training Model 除外）。§11(c) 约定到期/终止后 30 天内、按客户请求删除 Customer Data；旧版对依 §3(a)(iii) 提交的 API Data / Finetuning Data 的不删除例外已删去；§1(b) 仍约定终止时销毁 Custom Models。§14(eee) 定义 ZDR 为输入输出仅为生成结果短暂处理且不记录、不落盘（Usage Data 除外）；§12(c) 规定 Model Vault 默认开启 ZDR。与 core 文档 EDC 在训练上不再冲突：合同层也以客户 opt-out 为不训练的条件；保留条款语境不同（EDC 是服务期内自动删除，合同是终止后按请求删除），不合并成一个数字。tier 由 contradiction 改为 core。"
 
 [[source]]
 url = "https://cohere.com/terms-of-use"
@@ -58,9 +58,14 @@ text_zh = "开关的时间边界：「Your change in settings will apply to data
 anchor = "training-optout-applies-to-future-data"
 
 [[product.training.point]]
-text = "Contract layer (Cohere API SaaS Agreement §3(a)(iii), channel=contract, tier=contradiction): \"CUSTOMER GRANTS TO COHERE A NONEXCLUSIVE, WORLDWIDE, ROYALTY-FREE, IRREVOCABLE, SUBLICENSABLE, AND FULLY PAID-UP RIGHT TO ACCESS, COLLECT, USE, PROCESS, STORE, DISCLOSE AND TRANSMIT CUSTOMER DATA TO: … (III) IMPROVE AND ENHANCE THE SERVICES AND COHERE’S OTHER OFFERINGS AND BENCHMARK THE FOREGOING, INCLUDING BY SHARING API DATA AND FINETUNING DATA WITH THIRD PARTIES WHO MAY USE THE FINETUNING DATA AND API DATA TO PROVIDE SERVICES TO COHERE AND FOR OTHER PURPOSES PERMITTED UNDER THEIR TERMS AND CONDITIONS.\" The licence is expressly irrevocable, covers Customer Data generally without any opt-in by the customer, and allows API Data / Finetuning Data to be handed to third parties under their own terms. The two layers of the same tier are kept side by side rather than averaged: the policy layer gives a dashboard opt-out, the contract layer grants an irrevocable licence; neither document says whether the dashboard switch limits that licence."
-text_zh = "合同层（《Cohere API SaaS Agreement》§3(a)(iii)，channel=contract，tier=contradiction）：对 Customer Data 授予 NONEXCLUSIVE…IRREVOCABLE… 的许可，第 (III) 项明确用于 IMPROVE AND ENHANCE THE SERVICES AND COHERE’S OTHER OFFERINGS，并允许把 API Data / Finetuning Data 交第三方按第三方条款使用；许可明文不可撤销、覆盖全部 Customer Data、不需要客户 opt-in。同一档位的两种口径并列保留、不取平均：政策层给 dashboard opt-out，合同层给不可撤销许可；两份文件都没说 dashboard 开关是否构成对该许可的合同性限缩。"
+text = "Contract layer (Commercial SaaS Agreement §2(a), channel=contract): \"CUSTOMER GRANTS TO COHERE A NONEXCLUSIVE, WORLDWIDE, ROYALTY-FREE, IRREVOCABLE, SUBLICENSABLE, AND FULLY PAID-UP RIGHT TO ACCESS, COLLECT, USE, PROCESS, STORE, DISCLOSE AND TRANSMIT CUSTOMER DATA … (II) TO IMPROVE AND ENHANCE THE SERVICES, COHERE PRODUCTS AND COHERE’S OTHER OFFERINGS.\" The licence remains irrevocable and covers Customer Data generally, but the 2026 rewrite dropped the previous benchmarking and third-party-sharing wording. The same paragraph adds explicit no-training carve-outs (next point), so the contract now ties training to the customer's opt-out instead of leaving the policy and contract layers in unexplained conflict. Outside those carve-outs the improvement licence still permits use of Customer Data, so the default for this tier is unchanged."
+text_zh = "合同层（《Commercial SaaS Agreement》§2(a)，channel=contract）：许可仍为 NONEXCLUSIVE…IRREVOCABLE…，覆盖全部 Customer Data，但 2026 版把改进条款收窄为「TO IMPROVE AND ENHANCE THE SERVICES, COHERE PRODUCTS AND COHERE’S OTHER OFFERINGS」，删去了旧版 benchmark 与把 API Data / Finetuning Data 交第三方共享的表述。同段紧接着新增了明确的不训练情形（见下一条），合同层因此把训练与客户 opt-out 绑定，不再留下无法解释的两层冲突。在这些情形之外，改进许可仍覆盖 Customer Data，故本档默认值不变。"
 anchor = "saas-training-improve-license"
+
+[[product.training.point]]
+text = "Contract layer's no-training carve-outs: \"NOTWITHSTANDING THE FOREGOING LICENSE RIGHTS, COHERE SHALL NOT TRAIN COHERE MODELS ON CUSTOMER INPUTS OR CUSTOMER OUTPUTS (I) PROCESSED VIA MODEL VAULT; (II) WHERE ZDR IS ENABLED ON THE COHERE API SAAS SERVICES FOR CUSTOMER’S ACCOUNT; (III) WHERE CUSTOMER HAS EXERCISED THE OPTION TO OPT-OUT FROM SUCH TRAINING IN ACCORDANCE WITH ANY CORRESPONDING FUNCTIONALITY AVAILABLE IN THE COHERE API SAAS SERVICES; OR (IV) ROUTED THROUGH AN AI MODEL ROUTING PLATFORM, OTHER THAN TO A TRAINING MODEL UNDER SECTION 12(F)(VIII) (TRAINING).\" For this api tier the relevant path is (III): the express opt-out is what stops training, which is why the verdict stays mark=no with mode=opt_out. The clause covers Customer Inputs and Customer Outputs, not Finetuning Data."
+text_zh = "合同层的不训练情形：「NOTWITHSTANDING THE FOREGOING LICENSE RIGHTS, COHERE SHALL NOT TRAIN COHERE MODELS ON CUSTOMER INPUTS OR CUSTOMER OUTPUTS (I) PROCESSED VIA MODEL VAULT; (II) WHERE ZDR IS ENABLED…; (III) WHERE CUSTOMER HAS EXERCISED THE OPTION TO OPT-OUT…; OR (IV) ROUTED THROUGH AN AI MODEL ROUTING PLATFORM, OTHER THAN TO A TRAINING MODEL…」。对 api 档而言适用的是第 (III) 项：明确行使 opt-out 后合同层不再训练，故结论仍为 mark=no + mode=opt_out。该句只覆盖 Customer Inputs / Customer Outputs，不含 Finetuning Data。"
+anchor = "saas-no-training-carveouts"
 
 [[product.training.point]]
 text = "Scope of this row: EDC itself sends data from users on a trial API key to the Terms of Use and Privacy Policy, and that sub-tier is recorded as its own row (trial) because its training mechanism is different — there is no dashboard switch there. The opt-out described above is not offered on it."
@@ -71,6 +76,11 @@ anchor = "training-trial-scope"
 mark = "yes"
 mode = "by_agreement"
 anchor = "zdr-definition"
+
+[[product.zdr.point]]
+text = "Contract-layer definition added in the 2026 rewrite: \"“Zero Data Retention” or “ZDR” means that inputs (e.g. prompts) to a model and outputs generated by such model (a) will only be processed by Cohere for the momentary duration necessary to generate the outputs; and (b) will not be logged or saved to disk. ZDR does not affect Usage Data, which Cohere still receives.\" This matches the object boundary in the EDC answer: input/output content is not logged or saved, while usage metadata stays outside ZDR. It corroborates the EDC-based verdict rather than replacing the EDC answer about who may request ZDR."
+text_zh = "2026 版新增的合同层定义：「“Zero Data Retention” or “ZDR” means that inputs (e.g. prompts) to a model and outputs generated by such model (a) will only be processed by Cohere for the momentary duration necessary to generate the outputs; and (b) will not be logged or saved to disk. ZDR does not affect Usage Data, which Cohere still receives.」与 EDC 回答的对象边界一致：输入输出正文不记录、不落盘，usage 元数据不在 ZDR 范围内。它佐证以 EDC 为基础的结论，不替换 EDC 关于谁可以申请 ZDR 的回答。"
+anchor = "saas-zdr-definition"
 
 [[product.zdr.point]]
 text = "Besides the request-based scheme, the Trust Center describes a configuration that stores nothing at all: \"we can, in certain circumstances, configure our offering to ensure that no customer data is stored on Cohere’s systems. When the Cohere offering is configured in this way, the customer data is considered “ephemeral”, as it transits through Cohere’s systems only briefly for the purposes of providing the services and is purged immediately after processing.\" The same answer records the trade-off — it limits some features and Cohere's ability to improve the user experience by reviewing customer data — and describes it as a configuration rather than a self-serve switch, so it corroborates the by_agreement record instead of replacing the ZDR definition as this row's main basis."
@@ -99,14 +109,14 @@ text_zh = "与 30 天同段的例外：「Data you allow us to use for training 
 anchor = "retention-training-data-separate"
 
 [[product.retention.point]]
-text = "Contract layer, a second and different \"30 days\": \"Within 30 calendar days following termination, Cohere will, at Customer’s request, delete or otherwise render inaccessible any Customer Data that remains in the hardware or systems used by Cohere to provide the Cohere API SaaS Services, including any Custom Models.\" Context = after termination, and conditional on the customer asking; this is not the automatic deletion during the term, and the two figures must not be read as one."
-text_zh = "合同层的另一个「30 天」：「Within 30 calendar days following termination, Cohere will, at Customer’s request, delete or otherwise render inaccessible any Customer Data that remains in the hardware or systems used by Cohere to provide the Cohere API SaaS Services, including any Custom Models.」语境=服务终止之后，且以客户提出请求为前提；这与服务期内的自动删除是两回事，不能合并成同一个数字。"
+text = "Contract layer, a second and different \"30 days\": \"Within 30 days following expiration or termination, Cohere will, at Customer’s request, delete or otherwise render inaccessible any Customer Data that remains in the hardware or systems used by Cohere to provide the Cohere API SaaS Services in accordance with Section 8(f) (Return or Destruction).\" Context = after this Agreement, an Order Form or a Subscription expires or terminates, and conditional on the customer asking; this is not the automatic deletion during the term, and the two figures must not be read as one. The current clause uses \"30 days\" (the previous version said \"30 calendar days\") and points to §8(f), which lets a Recipient retain a copy of Confidential Information as required by law or bona fide records retention policies. The previous carve-out that relieved Cohere of deleting API Data or Finetuning Data submitted under §3(a)(iii) is not present in this version, so the termination deletion duty names Customer Data without that exception."
+text_zh = "合同层的另一个「30 天」：「Within 30 days following expiration or termination, Cohere will, at Customer’s request, delete or otherwise render inaccessible any Customer Data that remains in the hardware or systems used by Cohere to provide the Cohere API SaaS Services in accordance with Section 8(f) (Return or Destruction).」语境=本协议、Order Form 或订阅到期/终止之后，且以客户提出请求为前提；这与服务期内的自动删除是两回事，不能合并成同一个数字。现版由旧版「30 calendar days」改为「30 days」，并指向 §8(f)——该节允许 Recipient 依法律要求或真实的记录保留政策保留副本。旧版把依 §3(a)(iii) 提交的 API Data / Finetuning Data 排除在删除义务之外的例外，在本版中没有出现，故终止后的删除义务覆盖 Customer Data 而不带该项例外。"
 anchor = "saas-retention-termination-deletion"
 
 [[product.retention.point]]
-text = "The same clause excludes one class of data from that deletion duty: \"Notwithstanding the foregoing, Cohere will have no obligation to delete or otherwise render inaccessible any API Data or Finetuning Data submitted by Customer to Cohere in accordance with Section 3(a)(iii).\" In context this governs deletion after termination (it follows the 30-day window above); §3(a)(iii) covers Customer Data generally without the customer opting in, so for data submitted under it the contract layer makes no deletion commitment, while the policy layer keeps the 30-day automatic deletion as the default. The two layers are recorded side by side."
-text_zh = "同一条把一类数据排除在删除义务之外：「Notwithstanding the foregoing, Cohere will have no obligation to delete or otherwise render inaccessible any API Data or Finetuning Data submitted by Customer to Cohere in accordance with Section 3(a)(iii).」按上下文它管的是终止后的删除（紧接上文那个 30 天窗口）；§3(a)(iii) 的许可覆盖全部 Customer Data 且不需要客户 opt-in，因此对该许可项下的数据，合同层不作删除承诺，而政策层仍保留 30 天自动删除作为默认值。两层并列记录。"
-anchor = "saas-no-deletion-obligation-3aiii"
+text = "A separate Custom Model clause: §1(b) still says \"Upon termination or expiration of this Agreement, Cohere will destroy any Custom Models.\" This is a different object from the Customer Data deletion in §11(c); the 2026 rewrite removed the words \"including any Custom Models\" from the termination-deletion clause but kept this standalone destruction duty."
+text_zh = "另一条针对 Custom Model 的条款：§1(b) 仍写「Upon termination or expiration of this Agreement, Cohere will destroy any Custom Models.」它与 §11(c) 的 Customer Data 删除是不同对象；2026 版删掉了终止删除条款里的「including any Custom Models」，但保留了这条独立的销毁义务。"
+anchor = "saas-custom-model-destruction"
 
 [[product.retention.point]]
 text = "Scope: EDC applies to \"enterprise data of our commercial, paying customers … customers who have a credit card on file in their account\", and EDC sends trial API key data to the Terms of Use and Privacy Policy, where no fixed period for inputs and outputs is published (see the trial row). The 30 days above is therefore this paying tier's default, not a platform-wide rule."
@@ -120,6 +130,11 @@ anchor = "region-gcp-us-central"
 [product.role]
 kind = "processor"
 anchor = "role-dpa-on-behalf"
+
+[[product.role.point]]
+text = "Contract layer added in the 2026 rewrite: \"If Customer uses the Cohere API SaaS Services to process Personal Information, each Party shall comply with the terms of the DPA which is incorporated by reference into the Agreement.\" The same version defines Personal Information as data processed \"by Cohere on Customer's behalf\" (§14(pp)). This is a contract-level processor framing that corroborates the Trust Center answer used as the verdict anchor."
+text_zh = "2026 版新增的合同层依据：「If Customer uses the Cohere API SaaS Services to process Personal Information, each Party shall comply with the terms of the DPA which is incorporated by reference into the Agreement.」同版 §14(pp) 把 Personal Information 定义为 Cohere「on Customer's behalf」处理的数据。这是合同层的受托处理口径，佐证作为结论锚点的 Trust Center 回答。"
+anchor = "saas-dpa-incorporated"
 
 [[product]]
 id = "trial"
@@ -308,9 +323,29 @@ source_id = "06c21154c11d1b9b"
 topics = ["training"]
 
 [anchor.selector]
-prefix = "USAGE POLICY OR THAT COHERE POSTS ON THE WEBSITE; AND (III) "
-exact = "IMPROVE AND ENHANCE THE SERVICES AND COHERE’S OTHER OFFERINGS AND BENCHMARK THE FOREGOING"
-suffix = ", INCLUDING BY SHARING API DATA AND FINETUNING DATA WITH THI"
+prefix = "PROVIDING THE COHERE PRODUCTS AND SERVICES AND (II) "
+exact = "TO IMPROVE AND ENHANCE THE SERVICES, COHERE PRODUCTS AND COHERE’S OTHER OFFERINGS"
+suffix = ". FOR THE AVOIDANCE OF DOUBT"
+
+[[anchor]]
+id = "saas-no-training-carveouts"
+source_id = "06c21154c11d1b9b"
+topics = ["training"]
+
+[anchor.selector]
+prefix = "NOTWITHSTANDING THE FOREGOING LICENSE RIGHTS, "
+exact = "COHERE SHALL NOT TRAIN COHERE MODELS ON CUSTOMER INPUTS OR CUSTOMER OUTPUTS (I) PROCESSED VIA MODEL VAULT; (II) WHERE ZDR IS ENABLED ON THE COHERE API SAAS SERVICES FOR CUSTOMER’S ACCOUNT; (III) WHERE CUSTOMER HAS EXERCISED THE OPTION TO OPT-OUT FROM SUCH TRAINING IN ACCORDANCE WITH ANY CORRESPONDING FUNCTIONALITY AVAILABLE IN THE COHERE API SAAS SERVICES; OR (IV) ROUTED THROUGH AN AI MODEL ROUTING PLATFORM, OTHER THAN TO A TRAINING MODEL UNDER SECTION 12(F)(VIII) (TRAINING)"
+suffix = ""
+
+[[anchor]]
+id = "saas-zdr-definition"
+source_id = "06c21154c11d1b9b"
+topics = ["zdr"]
+
+[anchor.selector]
+prefix = "(eee) "
+exact = "“Zero Data Retention” or “ZDR” means that inputs (e.g. prompts) to a model and outputs generated by such model (a) will only be processed by Cohere for the momentary duration necessary to generate the outputs; and (b) will not be logged or saved to disk. ZDR does not affect Usage Data, which Cohere still receives."
+suffix = ""
 
 [[anchor]]
 id = "saas-retention-termination-deletion"
@@ -318,9 +353,29 @@ source_id = "06c21154c11d1b9b"
 topics = ["retention"]
 
 [anchor.selector]
-prefix = "tely cease accessing or using the Cohere API SaaS Services. "
-exact = "Within 30 calendar days following termination, Cohere will, at Customer’s request, delete or otherwise render inaccessible any Customer Data"
-suffix = " that remains in the hardware or systems used by Cohere to p"
+prefix = "Customer will immediately cease accessing or using the Cohere API SaaS Services. "
+exact = "Within 30 days following expiration or termination, Cohere will, at Customer’s request, delete or otherwise render inaccessible any Customer Data that remains in the hardware or systems used by Cohere to provide the Cohere API SaaS Services in accordance with Section 8(f) (Return or Destruction)."
+suffix = ""
+
+[[anchor]]
+id = "saas-custom-model-destruction"
+source_id = "06c21154c11d1b9b"
+topics = ["retention"]
+
+[anchor.selector]
+prefix = "will use any Customer-Specified Model in accordance with the terms identified by Customer in the relevant Order Form. "
+exact = "Upon termination or expiration of this Agreement, Cohere will destroy any Custom Models."
+suffix = ""
+
+[[anchor]]
+id = "saas-dpa-incorporated"
+source_id = "06c21154c11d1b9b"
+topics = ["role"]
+
+[anchor.selector]
+prefix = "(a) "
+exact = "If Customer uses the Cohere API SaaS Services to process Personal Information, each Party shall comply with the terms of the DPA which is incorporated by reference into the Agreement."
+suffix = ""
 
 [[anchor]]
 id = "tou-training-improve-license"
@@ -397,16 +452,6 @@ topics = ["role"]
 prefix = "ve prepared a multi-jurisdictional Data Processing Addendum "
 exact = "designed to give our customers contractual assurances regarding Cohere’s handling of customer data on their behalf"
 suffix = " in compliance with applicable privacy laws, including the G"
-
-[[anchor]]
-id = "saas-no-deletion-obligation-3aiii"
-source_id = "06c21154c11d1b9b"
-topics = ["retention"]
-
-[anchor.selector]
-prefix = "Within 30 calendar days following termination, Cohere will, at Customer’s request, delete or otherwise render inaccessible any Customer Data that remains in the hardware or systems used by Cohere to provide the Cohere API SaaS Services, including any Custom Models. "
-exact = "Notwithstanding the foregoing, Cohere will have no obligation to delete or otherwise render inaccessible any API Data or Finetuning Data submitted by Customer to Cohere in accordance with Section 3(a)(iii)."
-suffix = ""
 
 [[anchor]]
 id = "training-optout-applies-to-future-data"
