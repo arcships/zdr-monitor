@@ -150,6 +150,16 @@ anchor = "openrouter-zdr-safety-retention-tier-zdr"
 text = "The page now defines three endpoint tiers: ZDR (\"No routine storage after processing, as described on this page.\"), Safety Retention (\"OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.\"), and Retention and Training (\"Data may be stored and used for training under the applicable provider policy.\"). For ZDR enforcement, Safety Retention endpoints are admitted only when the account or guardrail allows this separate choice."
 text_zh = "页面现在把端点数据政策分为三层：ZDR（「No routine storage after processing, as described on this page.」）、Safety Retention（「OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.」）与 Retention and Training（「Data may be stored and used for training under the applicable provider policy.」）。就 ZDR 强制而言，只有账户或 guardrail 允许时才会放行 Safety Retention 端点。"
 
+[[product.zdr.point]]
+anchor = "openrouter-zdr-signed-urls-inline-zdr"
+text = "Generated media under ZDR is returned inline, not as a signed URL: \"When Zero Data Retention (ZDR) applies, OpenRouter returns the output inline instead, with no error: images as `b64_json`, and speech as a raw audio stream (check the `Content-Type` header).\" The page adds that getting signed URLs requires leaving ZDR off for those models (\"To get URLs, leave ZDR off for those models\"), so this is a trade-off between URL delivery and ZDR for image and TTS outputs, not a reduction of the ZDR promise for content covered by it."
+text_zh = "ZDR 下的生成媒体改为内联返回而非签名 URL：「When Zero Data Retention (ZDR) applies, OpenRouter returns the output inline instead, with no error: images as `b64_json`, and speech as a raw audio stream (check the `Content-Type` header).」页面并写明要拿到签名 URL 需对这些模型关掉 ZDR（「To get URLs, leave ZDR off for those models」）。故对图片与 TTS 输出来说，这是 URL 交付与 ZDR 之间的取舍，并不缩小 ZDR 对受其覆盖内容的承诺。"
+
+[[product.zdr.point]]
+anchor = "openrouter-zdr-endpoint-auto-applies-zdr"
+text = "ZDR can also apply without any request or account switch: \"The provider endpoint that serves your request is itself a zero-data-retention endpoint. This happens even if you never turned ZDR on.\" This is an additional trigger alongside `provider.zdr: true` and account/guardrail enforcement."
+text_zh = "ZDR 也可在没有请求级或账户级开关时生效：「The provider endpoint that serves your request is itself a zero-data-retention endpoint. This happens even if you never turned ZDR on.」这是 `provider.zdr: true` 与账户/guardrail 强制之外的又一个触发条件。"
+
 [product.retention]
 object = "mixed"
 basis = "undisclosed"
@@ -208,6 +218,11 @@ text_zh = "日志/元数据：「OpenRouter does store metadata (e.g. number of 
 anchor = "openrouter-dpa-schedule2-deletion-30-business-days-retention"
 text = "DPA customers can request deletion: \"OpenRouter deletes Customer Data from the datastores and backups within 30 business days of request\"."
 text_zh = "DPA 客户可要求删除：「OpenRouter deletes Customer Data from the datastores and backups within 30 business days of request」。"
+
+[[product.retention.point]]
+anchor = "openrouter-zdr-signed-urls-generated-media-retention"
+text = "Object, context and period type — generated media outputs: when a request asks for a signed URL (`response_format: \"url\"` for images or `output_delivery: \"url\"` for text-to-speech), \"To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.\" That is an upper bound for this output copy, and only in the signed-URL context; when ZDR applies the output is returned inline instead, so this copy path does not apply."
+text_zh = "对象、语境与期限类型——生成媒体输出：请求要求签名 URL（图片用 `response_format: \"url\"`，TTS 用 `output_delivery: \"url\"`）时，「To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.」这是该输出副本的上限，且仅适用于签名 URL 语境；ZDR 生效时改为内联返回，不保留副本。"
 
 [product.processing_region]
 codes = ["US", "EU"]
@@ -300,6 +315,11 @@ text_zh = "另一类对象——Files API 上传文件：「Uploaded Files are r
 anchor = "openrouter-privacy-media-ephemeral-retention"
 text = "Other object — image/audio/video inputs: \"We do not persist image, audio or video files beyond the duration necessary to route the request, except as required for abuse detection, security, billing, or legal compliance.\""
 text_zh = "另一类对象——图片/音频/视频输入：「We do not persist image, audio or video files beyond the duration necessary to route the request, except as required for abuse detection, security, billing, or legal compliance.」"
+
+[[product.retention.point]]
+anchor = "openrouter-zdr-signed-urls-generated-media-retention"
+text = "Object, context and period type — generated media outputs: on OpenRouter's own hop the signed-URL rule is the same as the API tier — \"To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.\" — an upper bound that applies only when the request explicitly asks for URL delivery; under ZDR the output is returned inline instead. The free tier's upstream retention remains undisclosed, so the tier-wide basis stays undisclosed."
+text_zh = "对象、语境与期限类型——生成媒体输出：OpenRouter 自身这一跳与 API 档适用同一签名 URL 规则——「To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.」——这是仅适用于显式要求 URL 交付的上限；ZDR 生效时改为内联返回。免费档上游保留仍未披露，故本档整体 basis 仍为 undisclosed。"
 
 [product.processing_region]
 codes = ["US"]
@@ -427,6 +447,11 @@ text_zh = "另一类对象——Files API 上传文件：「Uploaded Files are r
 anchor = "openrouter-privacy-media-ephemeral-retention"
 text = "Other object — image/audio/video inputs: \"We do not persist image, audio or video files beyond the duration necessary to route the request, except as required for abuse detection, security, billing, or legal compliance.\""
 text_zh = "另一类对象——图片/音频/视频输入：「We do not persist image, audio or video files beyond the duration necessary to route the request, except as required for abuse detection, security, billing, or legal compliance.」"
+
+[[product.retention.point]]
+anchor = "openrouter-zdr-signed-urls-generated-media-retention"
+text = "Object, context and period type — generated media outputs: OpenRouter's own signed-URL rule applies to this tier too — \"To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.\" — an upper bound limited to requests that explicitly ask for URL delivery; under ZDR the output is returned inline instead. The upstream hop's retention is still governed by the customer's own agreement, not by this rule."
+text_zh = "对象、语境与期限类型——生成媒体输出：OpenRouter 自身的签名 URL 规则同样适用于本档——「To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.」——这是仅适用于显式要求 URL 交付的上限；ZDR 生效时改为内联返回。上游那一跳的保留仍由客户自有协议决定，不受本规则约束。"
 
 [[product.retention.point]]
 text = "The upstream hop is determined by the customer's own agreement, which OpenRouter does not disclose on their behalf."
@@ -588,6 +613,11 @@ text_zh = "另一类对象——Files API 上传文件：「Uploaded Files are r
 anchor = "openrouter-privacy-media-ephemeral-retention"
 text = "Other object — image/audio/video inputs: \"We do not persist image, audio or video files beyond the duration necessary to route the request, except as required for abuse detection, security, billing, or legal compliance.\""
 text_zh = "另一类对象——图片/音频/视频输入：「We do not persist image, audio or video files beyond the duration necessary to route the request, except as required for abuse detection, security, billing, or legal compliance.」"
+
+[[product.retention.point]]
+anchor = "openrouter-zdr-signed-urls-generated-media-retention"
+text = "Object, context and period type — generated media outputs: the ZDR page states that for signed URLs (\"`response_format: \"url\"` for images or `output_delivery: \"url\"` for text-to-speech\") \"To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.\" That is an upper bound for this output copy in the explicit URL-delivery context; under ZDR the output is returned inline. This developer-document section does not address the DPA §2.4(a) deletion commitment, which remains the contract basis for this tier."
+text_zh = "对象、语境与期限类型——生成媒体输出：ZDR 页写明，对签名 URL（图片 `response_format: \"url\"`、TTS `output_delivery: \"url\"`）「To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.」这是显式 URL 交付语境下该输出副本的上限；ZDR 生效时改为内联返回。本开发文档段落未处理 DPA §2.4(a) 的删除承诺，后者仍是本档的合同依据。"
 
 [[product.retention.point]]
 anchor = "openrouter-zdr-csam-screening-exception-zdr"
@@ -1538,3 +1568,27 @@ topics = ["retention", "zdr"]
 
 [anchor.selector]
 exact = "Requests to Safety Retention endpoints are the exception: OpenRouter or the provider may retain prompts and responses from any request, only to prevent abuse, and not for training."
+
+[[anchor]]
+id = "openrouter-zdr-signed-urls-generated-media-retention"
+source_id = "87e9e177299657ea"
+topics = ["retention", "zdr"]
+
+[anchor.selector]
+exact = "To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day."
+
+[[anchor]]
+id = "openrouter-zdr-signed-urls-inline-zdr"
+source_id = "87e9e177299657ea"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+exact = "When Zero Data Retention (ZDR) applies, OpenRouter returns the output inline instead, with no error: images as `b64_json`, and speech as a raw audio stream (check the `Content-Type` header)."
+
+[[anchor]]
+id = "openrouter-zdr-endpoint-auto-applies-zdr"
+source_id = "87e9e177299657ea"
+topics = ["zdr"]
+
+[anchor.selector]
+exact = "The provider endpoint that serves your request is itself a zero-data-retention endpoint. This happens even if you never turned ZDR on."
