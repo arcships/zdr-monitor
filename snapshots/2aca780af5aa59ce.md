@@ -1,16 +1,16 @@
 <!-- https://developers.openai.com/api/docs/guides/your-data -->
 For the complete documentation index, see llms.txt. Markdown versions of documentation pages are available by appending `.md` to the page URL.
 ChatGPT
-Start searching
 API Dashboard
 Try ChatGPT
-Theme Light Dark System
+Language
+Loading languages…
+Theme
 ## Search the API docs
 Search docs
 ### Suggested
 responses createreasoning_effortrealtimeprompt caching
 Primary navigation
-Theme Light Dark System
 Search docs
 ### Suggested
 Overview Models Agents Tools Audio & voice Production API reference
@@ -47,23 +47,15 @@ DocsProduction
 - OpenAI Crawlers
 - Terms and policies
 ### Legacy APIs
-- Agent Builder
-- Overview
-- Migration guide
-- Node reference
-- Safety in building agents
-- Evals
-- Getting started
-- Working with evals
-- Prompt optimizer
-- External models
-- Graders
+- Migrate from Agent Builder
+- Migrate from Evals
 - Fine-tuning
 - Optimization cycle
 - Supervised fine-tuning
 - Vision fine-tuning
 - Direct preference optimization
 - Best practices
+- Graders
 - Assistants API
 - Migration guide
 - Model catalog
@@ -145,10 +137,10 @@ DocsProduction
 - Evaluate agent workflows
 ### ChatKit
 - Overview
+- Server setup
 - Customize
 - Widgets
 - Actions
-- Advanced integrations
 - Overview
 - Function calling
 ### Search and retrieval
@@ -223,6 +215,7 @@ DocsProduction
 - Prompt cache diagnostics
 - Batch
 - Flex processing
+- Reserved Tier
 ### Safety and governance
 - Safety best practices
 - Red teaming
@@ -432,6 +425,7 @@ DocsOverview
 - Data and connections
 - Publish and share
 - Manage a site
+- Usage and cost
 ### dots
 - Meet dots
 - Getting started
@@ -655,11 +649,11 @@ Showcase Blog Cookbook Learn Community
 DocsShowcase
 - All posts
 ### Recent
-- Securing persistent agents like OpenClaw at OpenAI
-- Pushing voice agents further: inside four GPT-Live builds
-- Building a retro handheld game with Codex and ModRetro Chromatic
-- Designing failover across OpenAI model providers
-- Maintaining software with the GPT-6 family
+- Production monitoring with Codex
+- Building security review into your SDLC with Codex Security
+- How I stay in the flow with Ultrafast
+- Time awareness and async input for personal agents
+- Prompting GPT-Live for languages and regional accents
 ### Topics
 - General
 - API
@@ -715,6 +709,7 @@ DocsShowcase
 - X
 API Dashboard
 Try ChatGPT
+Ask AI
 Copy Page
 # Data controls in the OpenAI platform
 Copy Page
@@ -804,7 +799,7 @@ The Decisions API is eligible for HIPAA use under an executed OpenAI Business As
 #### `/v1/assistants`, `/v1/threads`, and `/v1/vector_stores`
 - Objects related to the Assistants API are deleted from our servers 30 days after you delete them via the API or the dashboard. Objects that are not deleted via the API or dashboard are retained indefinitely.
 #### `/v1/images`
-- Image generation is Zero Data Retention compatible when using `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2`, `gpt-image-1.5`, and `gpt-image-1-mini`.
+- Image generation is Zero Data Retention compatible when using `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, and `gpt-image-2`.
 #### `/v1/files`
 - Files can be manually deleted via the API or the dashboard, or can be automatically deleted by setting the `expires_after` parameter. See here for more information.
 #### Historical Videos API retention
