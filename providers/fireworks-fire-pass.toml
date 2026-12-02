@@ -12,7 +12,7 @@ plan_levels = ["individual"]
 url = "https://docs.fireworks.ai/accounts/data-residency"
 channel = "developer_data"
 tier = "core"
-note = "《Data residency》企业功能页：默认 None（不限制区域），可把账号锁定到 US 单一区域；列出 residency 开启后受限的功能（Serverless training、非 US residency 下的 Nexus Auto、BYOC），并说明 Dedicated training 受支持但须在选定区域内运行，且只强制任务运行地、不强制 checkpoint 与输出存储地。既是处理地维度的主要来源，也是 Nexus Auto 第三方轮次与 BYOC 自管档的官方披露点。"
+note = "《Inference and Dedicated Training Location》（原《Data residency》）企业功能页：默认 None（不限制区域），可把账号锁定到 US 单一区域；设置只约束推理与 dedicated training 的运行地，明文声明不含存储地（「Storage location is not covered」）；列出开启区域后受限的功能（Serverless training、非 US 区域下的 Nexus、BYOC），并说明 Dedicated training 受支持但须在选定区域内运行、且只强制任务运行地、不强制 checkpoint 与输出存储地。既是处理地维度的主要来源，也是 Nexus 第三方轮次与 BYOC 自管档的官方披露点。"
 
 [[source]]
 url = "https://docs.fireworks.ai/guides/security_compliance/data_handling"
@@ -118,12 +118,16 @@ anchor = "fireworks-dataresidency-none-default"
 searched = ["https://docs.fireworks.ai/accounts/data-residency", "https://fireworks.ai/terms-of-service"]
 
 [[product.processing_region.point]]
-text_zh = "无独立条款，沿用账号级设置：residency 默认 None（不限制区域，serverless 可跨区域），可把账号锁到 US 单一区域；且 residency 是账号级（Residency applies account-wide）。"
+text_zh = "无独立条款，沿用账号级设置：residency 默认 None（不限制区域，serverless 可跨区域），可把账号锁到 US 单一区域；且该限制是账号级（The restriction applies account-wide）。"
 anchor = "fireworks-dataresidency-none-default"
 
 [[product.processing_region.point]]
-text_zh = "该页整页是 Enterprise 功能页：「**Enterprise feature.** Data residency is available on Enterprise accounts.」本档 plan_level=individual，个人订阅能否拿到这个账号级开关，文档未明示——codes=[\"global\"] 只说明默认不限定区域，不等于本档可以自选区域。"
+text_zh = "该页整页是 Enterprise 功能页（2026-12 从「Data residency」改名为「Inference and Dedicated Training Location」）：「**Enterprise feature.** Inference and Dedicated Training Location is available on Enterprise accounts.」本档 plan_level=individual，个人订阅能否拿到这个账号级开关，文档未明示——codes=[\"global\"] 只说明默认不限定区域，不等于本档可以自选区域。"
 anchor = "fireworks-dataresidency-enterprise-only"
+
+[[product.processing_region.point]]
+text_zh = "该设置只约束推理与 dedicated training 的运行地，不含存储地。2026-12 新增：「**Storage location is not covered.** The setting governs where inference and dedicated training run, not where data is stored.」这与既有「只强制任务运行地、不强制 checkpoint 与输出存储地」一致，即区域开关本身不构成存储地承诺。"
+anchor = "fireworks-dataresidency-storage-not-covered"
 
 [[product.processing_region.point]]
 text_zh = "contract 层补充，对象限于个人信息：ToS §10.1「your personal information may be transferred to, and/or processed in, the United States」。它说的是个人信息可能被传输到/在美处理，不等于请求内容的处理地，也不构成区域选择承诺，与 residency 页「默认 None（多区域）」并列保留、互不否定。"
@@ -264,8 +268,8 @@ topics = ["processing_region"]
 
 [anchor.selector]
 prefix = "This setting *enforces* all requests to be in the set region, and rejects the ones that are not. "
-exact = "**Enterprise feature.** Data residency is available on Enterprise accounts. Contact your Fireworks representative if you need this enabled."
-suffix = " Only account **Admins** can change data residency."
+exact = "**Enterprise feature.** Inference and Dedicated Training Location is available on Enterprise accounts. Contact your Fireworks representative if you need this enabled."
+suffix = " Only account **Admins** can change the location setting."
 
 [[anchor]]
 id = "fireworks-datahandling-volatile-memory"
@@ -349,3 +353,13 @@ topics = ["retention"]
 prefix = "Notwithstanding the foregoing, Customer acknowledges that "
 exact = "certain Service features require transient or persistent data handling, including: (a) use of the Response API unless configured with store=false; and (b) use of prompt caching."
 suffix = " When Customer enables such features, input and output data"
+
+[[anchor]]
+id = "fireworks-dataresidency-storage-not-covered"
+source_id = "5b91be97039b3320"
+topics = ["processing_region"]
+
+[anchor.selector]
+prefix = "| Anthropic, OpenAI, and Amazon Bedrock on your own provider account | Follows your provider setting | Your own configuration with that provider | "
+exact = "**Storage location is not covered.** The setting governs where inference and dedicated training run, not where data is stored."
+suffix = " Contact Fireworks if you need a storage location guarantee."
