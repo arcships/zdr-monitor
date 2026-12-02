@@ -24,7 +24,7 @@ note = "分享默认是手动触发，可彻底关闭；已分享会话保留到
 url = "https://opencode.ai/docs/zen"
 channel = "developer_data"
 tier = "core"
-note = "OpenCode Console（原 Zen）托管网关、默认美欧处理地、上游零保留/不训练口径、30/55 天与训练例外、团队工作区；LongCat 2.5 Free 已于 2026-11-23 快照从各表移除。"
+note = "OpenCode Console（原 Zen）托管网关、默认美欧处理地、上游零保留/不训练口径、30/55 天与训练例外、团队工作区；LongCat 2.5 Free 已于 2026-11-23 快照从各表移除；Beam Free 已于 2026-12-03 快照从端点表、价目表、免费模型列表和 Privacy 例外清单移除。"
 
 [[source]]
 url = "https://opencode.ai/legal/terms-of-service"
@@ -79,11 +79,6 @@ text = "A further exception in the same privacy section defers the Mistral model
 text_zh = "同一隐私段的另一条例外把 Mistral 模型的保留期限指向上游：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」Mistral Large 4 已列入本档端点表与价目表；官方未自行给出保留期限，而是把期限指向第三方（Mistral）的政策。"
 anchor = "opencode-zen-mistral-exception"
 
-[[product.zdr.point]]
-text = "A further exception in the same privacy section keeps Beam Free requests for 30 days rather than zero retention: \"Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.\" Beam Free is listed in this tier's own endpoint and pricing tables, so mark=yes / mode=default does not hold for that model."
-text_zh = "同一隐私段的另一条例外把 Beam Free 的请求保留 30 天，而不是零保留：「Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.」Beam Free 已列入本档端点表与价目表，因此选择该模型时本档不是零保留。"
-anchor = "opencode-zen-beam-30-days"
-
 
 [product.retention]
 object = "input_output"
@@ -108,11 +103,6 @@ anchor = "opencode-zen-mimo-free-feedback"
 text = "Mistral exception: \"Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.\" No period or deletion commitment is stated for Mistral requests — the period is deferred to Mistral's policy — so it is recorded as a carve-out from the upstream zero-retention default, not as a fixed term."
 text_zh = "Mistral 例外：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」——Mistral 请求没有给出期限或删除承诺，期限指向 Mistral 的政策，因此记为上游零保留默认之外的 carve-out，而不是任何固定期限。"
 anchor = "opencode-zen-mistral-exception"
-
-[[product.retention.point]]
-text = "Beam Free exception: \"Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.\" Requests are kept for a fixed 30-day safety period, so this is a carve-out from the upstream zero-retention default rather than a zero-retention model."
-text_zh = "Beam Free 例外：「Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.」——请求因安全目的固定保留 30 天，是上游零保留默认之外的一条例外，而不是零保留模型。"
-anchor = "opencode-zen-beam-30-days"
 
 [[product.retention.point]]
 text = "Contract layer (higher authority than the Zen docs): \"Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.\" OpenCode itself claims not to retain Content; the sentence is aimed at Third Party Model providers, so it does not settle retention on the Zen-hosted path."
@@ -215,12 +205,6 @@ text_zh = "Seaglass Alpha Free 例外：「Seaglass Alpha Free: During its free 
 anchor = "opencode-zen-seaglass-exception"
 
 [[product.retention.point]]
-text = "Beam Free is not part of this tier: its exception bullet says it is not used for training and is retained for 30 days, and that posture is recorded in the zdr and retention points of zen-standard, zen-team and zen-enterprise, not here."
-text_zh = "Beam Free 不属于本档：其例外条目写的是不用于训练、保留 30 天，这一姿态记在 zen-standard、zen-team、zen-enterprise 三档的 zdr 与 retention 依据中，不在这里。"
-anchor = "opencode-zen-beam-30-days"
-
-
-[[product.retention.point]]
 text = "Flint 40B Free adds an explicit period: \"Flint 40B Free: During its free period, collected data may be used to improve the model. Data is retained for 30 days.\" Because the tier groups models with different terms, retention is recorded as object=mixed / basis=undisclosed, with this 30-day carve-out stated separately."
 text_zh = "Flint 40B Free 另给出明确期限：「Flint 40B Free: During its free period, collected data may be used to improve the model. Data is retained for 30 days.」。由于本档聚合了期限不同的模型，保留仍记为 object=mixed / basis=undisclosed，并单独列出这条例外。"
 anchor = "opencode-zen-flint-30-days"
@@ -285,11 +269,6 @@ text = "A further exception in the same privacy section defers the Mistral model
 text_zh = "同一隐私段的另一条例外把 Mistral 模型的保留期限指向上游：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」Mistral Large 4 是工作区可启用的 Zen 端点；官方未自行给出保留期限，而是把期限指向第三方（Mistral）的政策。"
 anchor = "opencode-zen-mistral-exception"
 
-[[product.zdr.point]]
-text = "A further exception in the same privacy section keeps Beam Free requests for 30 days rather than zero retention: \"Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.\" Beam Free is a Console free model a workspace can enable, so mark=yes / mode=default does not hold for that model either."
-text_zh = "同一隐私段的另一条例外把 Beam Free 的请求保留 30 天，而不是零保留：「Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.」Beam Free 是工作区可启用的 Console 免费模型，因此选择该模型时也不是零保留。"
-anchor = "opencode-zen-beam-30-days"
-
 [product.retention]
 object = "input_output"
 basis = "none"
@@ -312,11 +291,6 @@ anchor = "opencode-zen-mimo-free-feedback"
 text = "Mistral exception: \"Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.\" No period or deletion commitment is stated for Mistral requests — the period is deferred to Mistral's policy — so it is recorded as a carve-out from the upstream zero-retention default, not as a fixed term."
 text_zh = "Mistral 例外：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」——Mistral 请求没有给出期限或删除承诺，期限指向 Mistral 的政策，因此记为上游零保留默认之外的 carve-out，而不是任何固定期限。"
 anchor = "opencode-zen-mistral-exception"
-
-[[product.retention.point]]
-text = "Beam Free exception: \"Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.\" Requests are kept for a fixed 30-day safety period, so this is a carve-out from the upstream zero-retention default rather than a zero-retention model."
-text_zh = "Beam Free 例外：「Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.」——请求因安全目的固定保留 30 天，是上游零保留默认之外的一条例外，而不是零保留模型。"
-anchor = "opencode-zen-beam-30-days"
 
 [[product.retention.point]]
 text = "Contract layer (higher authority than the Zen docs): \"Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.\" The sentence is aimed at Third Party Model providers, so it does not settle retention on the Zen-hosted path."
@@ -376,11 +350,6 @@ text = "A further exception in the same privacy section defers the Mistral model
 text_zh = "同一隐私段的另一条例外把 Mistral 模型的保留期限指向上游：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」Mistral Large 4 是工作区可启用的 Zen 端点；官方未自行给出保留期限，而是把期限指向第三方（Mistral）的政策。"
 anchor = "opencode-zen-mistral-exception"
 
-[[product.zdr.point]]
-text = "A further exception in the same privacy section keeps Beam Free requests for 30 days rather than zero retention: \"Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.\" Beam Free is a Console free model a workspace can enable, so mark=yes / mode=default does not hold for that model either."
-text_zh = "同一隐私段的另一条例外把 Beam Free 的请求保留 30 天，而不是零保留：「Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.」Beam Free 是工作区可启用的 Console 免费模型，因此选择该模型时也不是零保留。"
-anchor = "opencode-zen-beam-30-days"
-
 [product.retention]
 object = "input_output"
 basis = "none"
@@ -403,11 +372,6 @@ anchor = "opencode-zen-mimo-free-feedback"
 text = "Mistral exception: \"Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.\" No period or deletion commitment is stated for Mistral requests — the period is deferred to Mistral's policy — so it is recorded as a carve-out from the upstream zero-retention default, not as a fixed term."
 text_zh = "Mistral 例外：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」——Mistral 请求没有给出期限或删除承诺，期限指向 Mistral 的政策，因此记为上游零保留默认之外的 carve-out，而不是任何固定期限。"
 anchor = "opencode-zen-mistral-exception"
-
-[[product.retention.point]]
-text = "Beam Free exception: \"Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.\" Requests are kept for a fixed 30-day safety period, so this is a carve-out from the upstream zero-retention default rather than a zero-retention model."
-text_zh = "Beam Free 例外：「Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.」——请求因安全目的固定保留 30 天，是上游零保留默认之外的一条例外，而不是零保留模型。"
-anchor = "opencode-zen-beam-30-days"
 
 [[product.retention.point]]
 text = "Contract layer (higher authority than the Zen docs): \"Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.\" The sentence is aimed at Third Party Model providers, so it does not settle retention on the Zen-hosted path."
@@ -590,15 +554,6 @@ topics = ["retention", "training"]
 [anchor.selector]
 prefix = ""
 exact = "- Flint 40B Free: During its free period, collected data may be used to improve the model. Data is retained for 30 days."
-suffix = ""
-
-[[anchor]]
-id = "opencode-zen-beam-30-days"
-source_id = "81c406603eb0c1a6"
-topics = ["training", "retention", "zdr"]
-[anchor.selector]
-prefix = ""
-exact = "- Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons."
 suffix = ""
 
 [[anchor]]
