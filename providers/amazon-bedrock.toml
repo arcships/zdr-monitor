@@ -27,13 +27,13 @@ note = "AWS Data Processing Addendum 正文(Service Terms §1.14.1 并入)。适
 url = "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html"
 channel = "developer_data"
 tier = "core"
-note = "Amazon Bedrock 用户指南「Abuse detection」页。覆盖 api 档的滥用检测保留例外(ZOA 数据安全模型、逐模型 30 天保留、OpenAI 与 Anthropic 模型范围、CSAM 存储与审查)。#637 快照显示厂商删除了旧的 ZDR 默认不留存句,并把 ZOA 句改为受 model-specific abuse and CSAM detection 约束。#1409 快照把 EFS ZDR 期限与存储细节移交给 anthropic-efs-enterprise-data-controls 页,并删除句末的 cross-Region 保留数据落点句;该行为现由 Geographic cross-Region inference 页陈述。"
+note = "Amazon Bedrock 用户指南「Abuse detection」页。覆盖 api 档的滥用检测保留例外(ZOA 数据安全模型、逐模型 30 天保留、OpenAI 与 Anthropic 模型范围、CSAM 存储与审查)。#637 快照显示厂商删除了旧的 ZDR 默认不留存句,并把 ZOA 句改为受 model-specific abuse and CSAM detection 约束。#1409 快照把 EFS ZDR 期限与存储细节移交给 anthropic-efs-enterprise-data-controls 页,并删除句末的 cross-Region 保留数据落点句;该行为现由 Geographic cross-Region inference 页陈述。#1575 快照新增「The following exception applies」及 GPT-6 Cyber 的 30 天强制保留条目。"
 
 [[source]]
 url = "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
 channel = "developer_data"
 tier = "core"
-note = "Amazon Bedrock 用户指南「Data retention」页。覆盖 api 档(Bedrock 托管推理,含 bedrock-runtime 与 bedrock-mantle 端点、Messages/Chat Completions/Responses API)的保留模式与 ZDR 配置机制;不含 Bedrock Marketplace 第三方 endpoint,也不含 Claude Platform on AWS。#1409 快照改写 EFS/EDC 段、删除 cross-Region 保留落点句,并新增「Where retained inputs and outputs are stored」小节。"
+note = "Amazon Bedrock 用户指南「Data retention」页。覆盖 api 档(Bedrock 托管推理,含 bedrock-runtime 与 bedrock-mantle 端点、Messages/Chat Completions/Responses API)的保留模式与 ZDR 配置机制;不含 Bedrock Marketplace 第三方 endpoint,也不含 Claude Platform on AWS。#1409 快照改写 EFS/EDC 段、删除 cross-Region 保留落点句,并新增「Where retained inputs and outputs are stored」小节。#1575 快照新增 OpenAI PSP 段、GPT-6 Cyber 示例、Responses API 状态存储说明,并把存储位置句的结尾改为「see each program's page」。"
 
 [[source]]
 url = "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html"
@@ -159,6 +159,16 @@ text = "Joining the EFS/EDC preview disables ZDR for the added scope: \"Joining 
 text_zh = "加入 EFS/EDC 预览会关闭所加入范围的 ZDR:「Joining the preview turns zero data retention (ZDR) off for the accounts or projects you add, so their content is retained: in your own Amazon S3 bucket with EFS, or in Amazon-managed storage with EDC. Your other accounts keep ZDR.」ZDR 对合格客户仍可用,但加入该预览会关闭被加入账号或项目的 ZDR;未加入预览的账号仍保持 ZDR。"
 anchor = "zdr-efs-preview-turns-off-zdr"
 
+[[product.zdr.point]]
+text = "OpenAI Private Safety Processing (PSP) preserves ZDR for approved OpenAI models: \"If your account is approved for ZDR on OpenAI models, those models keep ZDR when you enroll in OpenAI Private Safety Processing (PSP).\" Enrolling in PSP without ZDR approval instead applies PSP to all of your OpenAI models in the enrolled scope, and Amazon Bedrock stores the inputs and outputs that it retains from those models under your PSP storage configuration. This differs from joining the EFS/EDC preview, which turns ZDR off for the added scope."
+text_zh = "OpenAI Private Safety Processing(PSP)会为已获批 ZDR 的 OpenAI 模型保留 ZDR:「If your account is approved for ZDR on OpenAI models, those models keep ZDR when you enroll in OpenAI Private Safety Processing (PSP).」若未获批 ZDR 就加入 PSP,PSP 会应用到已加入范围内的全部 OpenAI 模型,Bedrock 会把这些模型被保留的输入输出存到你的 PSP 存储配置下。这与加入 EFS/EDC 预览会关闭所加入范围的 ZDR 不同。"
+anchor = "zdr-psp-preserves-zdr"
+
+[[product.zdr.point]]
+text = "GPT-6 Cyber requires data retention, so under `none` it is unavailable unless the account is approved for ZDR on that model: \"If your effective mode is `none`, the model is unavailable unless your account is approved for ZDR on it.\" Its `allowed_modes` are `default`, `aws_review`, and `provider_data_share`; it does not require human review but does require retention."
+text_zh = "GPT-6 Cyber 要求数据保留,所以在 `none` 模式下除非账号就该模型获批 ZDR,否则不可用:「If your effective mode is `none`, the model is unavailable unless your account is approved for ZDR on it.」其 `allowed_modes` 为 `default`、`aws_review` 与 `provider_data_share`:不要求人工审查,但要求保留。"
+anchor = "zdr-gpt-6-cyber-none-unavailable"
+
 [product.retention]
 object = "input_output"
 basis = "fixed_period"
@@ -191,6 +201,16 @@ text_zh = "范围更广的模型级例外:除 GPT OSS Safeguard 120B、GPT OSS S
 anchor = "retention-openai-classifier-30d"
 
 [[product.retention.point]]
+text = "Model-level exception for OpenAI GPT-6 Cyber, separate from the classifier-flagged rule: \"GPT-6 Cyber requires data retention. OpenAI requires that Amazon Bedrock keep the inputs and outputs that it retains from this model for 30 days.\" Its retained inputs and outputs can instead be stored in the customer's own Amazon S3 bucket through OpenAI Private Safety Processing (PSP)."
+text_zh = "OpenAI GPT-6 Cyber 的模型级例外,不同于被分类器标记流量的规则:「GPT-6 Cyber requires data retention. OpenAI requires that Amazon Bedrock keep the inputs and outputs that it retains from this model for 30 days.」其保留的输入输出可改为通过 OpenAI Private Safety Processing(PSP)存到客户自己的 Amazon S3 桶。"
+anchor = "retention-gpt-6-cyber-30d"
+
+[[product.retention.point]]
+text = "Responses API state storage is separate from safety retention, and under `default` its default applies to every model: \"On the Responses API, `store` defaults to `true` and may be set to either value. This applies to every model, including models that your account can use with ZDR.\" APIs that store state keep requests and responses when `store` is `true`, and a trusted access program that changes where retained content is stored (such as PSP) does not change where this state data is stored."
+text_zh = "Responses API 的状态存储与安全保留分开;在 `default` 模式下,它的默认值适用于所有模型:「On the Responses API, `store` defaults to `true` and may be set to either value. This applies to every model, including models that your account can use with ZDR.」存储状态的 API 在 `store` 为 `true` 时会保留请求与响应;改变保留内容存储位置的可信访问计划(如 PSP)不会改变这些状态数据的存储位置。"
+anchor = "retention-responses-store-default-all-models"
+
+[[product.retention.point]]
 text = "Restated on the product-documentation side for the models requiring `aws_review` (currently Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2): user prompts and completions are retained within the AWS boundary for up to 30 days and may be reviewed by AWS to meet the human review requirement the model provider imposes as a condition of access. The content is not shared with the model provider. If the account is enrolled in EFS or EDC, the program's page, not this page, describes where Amazon Bedrock stores the retained inputs and outputs and who reviews them."
 text_zh = "产品文档侧对需 `aws_review` 的模型(当前为 Claude Fable 5、Claude Fable 5.1 与 Claude Fable 5.2)的重述:用户 prompt 与 completion 在 AWS 边界内保留最多 30 天,并可能由 AWS 审查,以满足模型商作为访问条件提出的人工审查要求;内容不与模型商共享。若账号加入 EFS 或 EDC,则保留内容的存储位置与审查方由计划页而非本页说明。"
 anchor = "retention-aws-review-30d"
@@ -220,8 +240,8 @@ text_zh = "启用跨区域推理时,为滥用检测保留的数据落在目标 R
 anchor = "cri-abuse-detection-data-in-destination-region"
 
 [[product.processing_region.point]]
-text = "Retained-data storage is now stated generically on the data-retention page: \"By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed storage. Some trusted access programs let you store them in your own Amazon S3 bucket instead. For details, see the program's page.\" This page and the abuse-detection page no longer repeat the earlier statement that cross-Region inference stores retained data in the destination Region; the surviving statement of that behavior is on the Geographic cross-Region inference page."
-text_zh = "保留数据的存储位置改由 data-retention 页作一般性陈述:「By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed storage. Some trusted access programs let you store them in your own Amazon S3 bucket instead. For details, see the program's page.」data-retention 与 abuse-detection 两页已不再重复「跨区域推理时保留数据存于目标 Region」这句;该行为仅存于 Geographic cross-Region inference 页。"
+text = "Retained-data storage is now stated generically on the data-retention page: \"By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed storage. Some trusted access programs let you store them in your own Amazon S3 bucket instead. For details, see each program's page.\" The plural \"each program's page\" reflects that the page now covers multiple programs — Anthropic EFS/EDC and OpenAI Private Safety Processing (PSP). This page and the abuse-detection page no longer repeat the earlier statement that cross-Region inference stores retained data in the destination Region; the surviving statement of that behavior is on the Geographic cross-Region inference page."
+text_zh = "保留数据的存储位置改由 data-retention 页作一般性陈述:「By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed storage. Some trusted access programs let you store them in your own Amazon S3 bucket instead. For details, see each program's page.」结尾用「each program's page」,因为该页现在覆盖多个计划——Anthropic EFS/EDC 与 OpenAI Private Safety Processing(PSP)。data-retention 与 abuse-detection 两页已不再重复「跨区域推理时保留数据存于目标 Region」这句;该行为仅存于 Geographic cross-Region inference 页。"
 anchor = "retention-storage-amazon-managed-or-s3"
 
 [[product.processing_region.point]]
@@ -365,7 +385,31 @@ source_id = "45084a6538d274c1"
 topics = ["processing_region", "retention"]
 
 [anchor.selector]
-exact = "By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed storage. Some trusted access programs let you store them in your own Amazon S3 bucket instead. For details, see the program's page."
+exact = "By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed storage. Some trusted access programs let you store them in your own Amazon S3 bucket instead. For details, see each program's page."
+
+[[anchor]]
+id = "zdr-psp-preserves-zdr"
+source_id = "45084a6538d274c1"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+exact = "If your account is approved for ZDR on OpenAI models, those models keep ZDR when you enroll in OpenAI Private Safety Processing (PSP)."
+
+[[anchor]]
+id = "zdr-gpt-6-cyber-none-unavailable"
+source_id = "45084a6538d274c1"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+exact = "If your effective mode is `none`, the model is unavailable unless your account is approved for ZDR on it."
+
+[[anchor]]
+id = "retention-responses-store-default-all-models"
+source_id = "45084a6538d274c1"
+topics = ["retention", "zdr"]
+
+[anchor.selector]
+exact = "On the Responses API, `store` defaults to `true` and may be set to either value. This applies to every model, including models that your account can use with ZDR."
 
 [[anchor]]
 id = "retention-store-false-not-guarantee"
@@ -411,6 +455,14 @@ topics = ["retention"]
 prefix = "For all OpenAI models other than GPT OSS Safeguard 120B, GPT OSS Safeguard 20B, gpt-oss-120b, and gpt-oss-20b, "
 exact = "classifier-flagged traffic will be retained for up to 30 days for automated offline abuse detection."
 suffix = " Eligible customers may request full ZDR through their AWS a"
+
+[[anchor]]
+id = "retention-gpt-6-cyber-30d"
+source_id = "4db2307f55ee261d"
+topics = ["retention"]
+
+[anchor.selector]
+exact = "GPT-6 Cyber requires data retention. OpenAI requires that Amazon Bedrock keep the inputs and outputs that it retains from this model for 30 days."
 
 [[anchor]]
 id = "retention-claude-fable-all-traffic-30d"
