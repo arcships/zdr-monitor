@@ -53,7 +53,6 @@ DocsProduction
 - Optimization cycle
 - Supervised fine-tuning
 - Vision fine-tuning
-- Direct preference optimization
 - Best practices
 - Graders
 - Assistants API
@@ -294,6 +293,7 @@ DocsOverview
 - UI guidelines
 - Optimize Metadata
 - Submit a Claude Code plugin
+- Widget origin migration
 - Security & Privacy
 - Troubleshooting
 ### Resources
@@ -799,7 +799,8 @@ The Decisions API is eligible for HIPAA use under an executed OpenAI Business As
 #### `/v1/assistants`, `/v1/threads`, and `/v1/vector_stores`
 - Objects related to the Assistants API are deleted from our servers 30 days after you delete them via the API or the dashboard. Objects that are not deleted via the API or dashboard are retained indefinitely.
 #### `/v1/images`
-- Image generation is Zero Data Retention compatible when using `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, and `gpt-image-2`.
+- On projects with Zero Data Retention (ZDR) enabled, `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` support ZDR for both image generation (`/v1/images/generations`) and image editing (`/v1/images/edits`).
+- Image generation also supports ZDR with `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, and `gpt-image-2`.
 #### `/v1/files`
 - Files can be manually deleted via the API or the dashboard, or can be automatically deleted by setting the `expires_after` parameter. See here for more information.
 #### Historical Videos API retention
