@@ -21,7 +21,7 @@ note = "Cortex AI Functions（含 LLM functions）文档（docs llms.txt 里 /ai
 url = "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-threads"
 channel = "developer_data"
 tier = "core"
-note = "Cortex Agents Threads（会话线程）使用文档。可证 Threads 的消息是**持久化**的（「the persisted user message ID」「the persisted assistant message ID」），并且长会话会被压缩成 compaction 摘要消息存储。文档本身未写保留时长（时长只在官方 blog 里出现），故 retention 时长以 blog 为线索、以 DPA 为合同层依据。"
+note = "Cortex Agents Threads（会话线程）使用文档。可证 Threads 的消息是**持久化**的（「the persisted user message ID」「the persisted assistant message ID」），长会话会被压缩成 compaction 摘要消息存储；「Thread retention」一节并给出自动删除期限：线程 180 天未更新即删除（新增消息或更新线程会重置计时），或线程创建超过 365 天即删除（即使仍在使用），删除会一并删除消息、compaction 摘要与上传文件且不可恢复。retention 时长因此以 developer docs 为主证据，官方 blog 的「default 180 days」降为旁证；合同层仍以 DPA §3.5(e) 为「期限由客户配置决定」的权威。"
 
 [[source]]
 url = "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cross-region-inference"
@@ -271,8 +271,8 @@ text_zh = "撤下：原依据里「web search 的查询与结果离开 Snowflake
 [product.retention]
 object = "mixed"
 basis = "fixed_period"
-days = 180
-anchor = "blog-threads-default-180-days-retention"
+days = 365
+anchor = "threads-auto-delete-180-inactivity-365-max"
 searched = [
   "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-manage",
   "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-threads",
@@ -282,8 +282,23 @@ searched = [
 ]
 
 [[product.retention.point]]
-text = "Object: the Cortex Threads conversation content itself — default 180 days, reducible via account parameter; a default value, not a ceiling. Authority note: this figure appears only in the official engineering blog, i.e. the official_blog layer, the lowest in this ledger, so it is recorded as a lead rather than as a contract-layer period; the developer docs only confirm that the messages are persisted and state no duration. The contract layer (DPA §3.5(e)) is what makes the period customer-configurable."
-text_zh = "对象：Cortex Threads 的会话内容本身——默认 180 天，可用账户参数调低；是默认值不是上限。权威层级说明：该天数只出现在官方工程博客，即 official_blog（本台账最低层），按线索记录而不作合同层期限；developer docs 只证消息是 persisted 的，未写时长。合同层 DPA §3.5(e) 才是「期限由客户配置决定」的权威。"
+text = "Object: the Cortex Threads conversation content itself — Snowflake auto-deletes a thread after 180 days without an update (adding a message to the thread or updating the thread resets the timer) or once it is more than 365 days old even if still in use. 365 days is therefore the default ceiling on thread lifetime; the 180-day figure is an inactivity timeout, not a separate maximum and not a floor. Authority: this now comes from the developer documentation's 'Thread retention' section, one layer above the official engineering blog that previously was the only place stating a duration (default 180 days, reducible via account parameter). The contract layer (DPA §3.5(e)) remains the authority for the period being customer-configurable."
+text_zh = "对象：Cortex Threads 的会话内容本身——Snowflake 默认在线程 180 天未更新后删除（新增消息或更新线程都会重置该计时），或在线程创建超过 365 天后删除，即使仍在使用。因此 365 天是默认的存续上限；180 天是不活跃超时，不是另一个上限、也不是下限。权威层级：本条现出自 developer docs 的「Thread retention」一节，高于此前唯一给出时长的官方工程博客（默认 180 天、可由账户参数调低）；合同层 DPA §3.5(e) 仍是「期限由客户配置决定」的权威。"
+anchor = "threads-auto-delete-180-inactivity-365-max"
+
+[[product.retention.point]]
+text = "Deleting a thread also deletes all of its messages, including compaction summary messages, and any files uploaded to the thread — so the thread object covers not just conversation text but also any files attached to it."
+text_zh = "删除线程会一并删除其全部消息（包括 compaction 摘要消息）和上传到该线程的文件——该对象不只包括会话正文，也包括附在该线程上的文件。"
+anchor = "threads-deletion-deletes-messages-and-files"
+
+[[product.retention.point]]
+text = "Deletion is permanent, and a deleted thread or its messages cannot be recovered. A customer that wants to keep a conversation longer must retrieve its messages with the Describe thread endpoint and store them independently."
+text_zh = "删除是永久性的，已删除的线程或其消息无法恢复；若要保留更久，客户须用 Describe thread endpoint 取回消息并自行存储。"
+anchor = "threads-deletion-permanent-cannot-recover"
+
+[[product.retention.point]]
+text = "Lower-authority corroboration, kept as a discovery lead rather than the primary period: the official engineering blog says Cortex Threads support configurable retention (default 180 days, reducible via account parameter). The developer docs now state the default deletion triggers, so the blog is not read as overriding them."
+text_zh = "较低权威层级的旁证，按线索保留而非主期限：官方工程博客称 Cortex Threads 支持可配置保留（默认 180 天，可由账户参数调低）。developer docs 现已给出默认删除触发条件，故不把博客读成对前者的覆盖。"
 anchor = "blog-threads-default-180-days-retention"
 
 [[product.retention.point]]
@@ -941,6 +956,36 @@ suffix = """
 *   `456`: the persisted assistant message ID
 
 Together, th"""
+
+[[anchor]]
+id = "threads-auto-delete-180-inactivity-365-max"
+source_id = "a614797a8dc1eb41"
+topics = ["retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "By default, Snowflake automatically deletes a thread when either of the following conditions is met: The thread hasn’t been updated for 180 days, based on its `updated_on` value. Adding a message to the thread, for example by running an agent with the thread’s `thread_id`, resets this period, and so does updating the thread. The thread was created more than 365 days ago, even if it’s still in use."
+suffix = ""
+
+[[anchor]]
+id = "threads-deletion-deletes-messages-and-files"
+source_id = "a614797a8dc1eb41"
+topics = ["retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "Deleting a thread also deletes all of its messages, including `compaction` summary messages, and any files uploaded to the thread."
+suffix = ""
+
+[[anchor]]
+id = "threads-deletion-permanent-cannot-recover"
+source_id = "a614797a8dc1eb41"
+topics = ["retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "Deletion is permanent. You can’t recover a deleted thread or its messages. To keep a conversation longer, retrieve its messages with the Describe thread endpoint and store them yourself."
+suffix = ""
 
 [[anchor]]
 id = "obs-agent-threads-logged-into-event-table"
