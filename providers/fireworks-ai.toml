@@ -9,7 +9,7 @@ doc = "https://fireworks.ai/terms-of-service"
 url = "https://docs.fireworks.ai/accounts/data-residency"
 channel = "developer_data"
 tier = "core"
-note = "《Data residency》企业功能页：默认 None（不限制区域），可把账号锁定到 US 单一区域；residency 同时约束推理与 dedicated 训练，但不搬迁已有流量与部署。列出 residency 开启后受限的功能（serverless 训练、第三方模型目录 API、BYOC；Nexus 仅支持 US residency，其他区域拒绝 `auto` 及经其路由的 Anthropic/OpenAI/Bedrock 模型；第三方 provider 的区域由客户自己的账号设置决定，Bedrock `global.` profile 与订阅登录轮次可能在 US 之外处理）。既是处理地维度的主要来源，也是 Nexus Auto/BYOC 多跳与自管档的官方披露点。"
+note = "《Inference and Dedicated Training Location》（原《Data residency》）企业功能页：默认 None（不限制区域），可把账号锁定到 US 单一区域；该位置设置同时约束推理与 dedicated 训练，但不搬迁已有流量与部署，且明确不覆盖数据存储地（storage location）。列出该设置开启后受限的功能（serverless 训练、第三方模型目录 API、BYOC；Nexus 仅支持 US，其他区域拒绝 `auto` 及经其路由的 Anthropic/OpenAI/Bedrock 模型；第三方 provider 的区域由客户自己的账号设置决定，Bedrock `global.` profile 与订阅登录轮次可能在 US 之外处理）。既是处理地维度的主要来源，也是 Nexus Auto/BYOC 多跳与自管档的官方披露点。"
 
 [[source]]
 url = "https://docs.fireworks.ai/deployments/regions"
@@ -176,8 +176,13 @@ anchor = "fireworks-dataresidency-restricts-region"
 text_zh = "同顶层 processing_region：默认 None（多区域，可跨 GLOBAL/US/EUROPE/APAC），可账号级锁 US，EU-only 需联系销售"
 
 [[product.processing_region.point]]
-text = "Residency covers both inference and dedicated training, and still does not move existing traffic or deployments into the region: \"Turning it on will not move existing traffic into the region.\""
-text_zh = "residency 同时约束推理与 dedicated 训练，且不搬迁已有流量与部署：「Turning it on will not move existing traffic into the region.」"
+text = "The location setting covers both inference and dedicated training, and still does not move existing traffic or deployments into the region: \"Turning it on will not move existing traffic into the region.\""
+text_zh = "该位置设置同时约束推理与 dedicated 训练，且不搬迁已有流量与部署：「Turning it on will not move existing traffic into the region.」"
+
+[[product.processing_region.point]]
+text = "The setting governs where inference and dedicated training run, not where data is stored: \"Storage location is not covered. The setting governs where inference and dedicated training run, not where data is stored.\" Customers needing a storage-location guarantee are told to contact Fireworks."
+text_zh = "该设置只约束推理与 dedicated 训练的运行地，不覆盖数据存储地：「Storage location is not covered. The setting governs where inference and dedicated training run, not where data is stored.」需要存储地保证的客户须联系 Fireworks。"
+anchor = "fireworks-dataresidency-storage-location-not-covered"
 
 [[product.processing_region.point]]
 text = "Contract layer supports the global code: DPA §6.1 states that \"Company may Process Covered Data anywhere that Company, its Affiliates or its Sub-processors maintain facilities, subject to the remainder of this clause 6.\""
@@ -472,8 +477,8 @@ text_zh = "Bedrock 也是客户自有上游；模型 ID 须映射到 Bedrock 区
 anchor = "fireworks-firerouter-bedrock-account-region"
 
 [[product.processing_region.point]]
-text = "Nexus calls to a Fireworks open model, `auto` included, are covered by data residency and served from the selected region's Serverless."
-text_zh = "Nexus 调用 Fireworks 开源模型（含 `auto`）受数据驻留覆盖，由所选区域的 Serverless 提供。"
+text = "Nexus calls to a Fireworks open model, `auto` included, are covered by the location restriction and served from the selected region's Serverless."
+text_zh = "Nexus 调用 Fireworks 开源模型（含 `auto`）受该位置限制覆盖，由所选区域的 Serverless 提供。"
 anchor = "fireworks-dataresidency-nexus-open-model-covered"
 
 [[product.processing_region.point]]
@@ -487,13 +492,13 @@ text_zh = "对第三方提供的模型，Fireworks 不选择区域：「Firework
 anchor = "fireworks-dataresidency-firerouter-third-party"
 
 [[product.processing_region.point]]
-text = "Residency does not pin a Claude subscription login or ChatGPT sign-in: \"A Claude subscription login or a ChatGPT sign-in also works with residency on. Its Anthropic or OpenAI turns follow that provider’s own policies and settings, and may be processed outside the US.\" Fireworks therefore still does not promise single-region processing for the closed-model hop."
-text_zh = "驻留不约束通过 Claude 订阅或 ChatGPT 登录的轮次：「A Claude subscription login or a ChatGPT sign-in also works with residency on. Its Anthropic or OpenAI turns follow that provider’s own policies and settings, and may be processed outside the US.」因此 Fireworks 仍不承诺闭源模型这一跳的单区域处理。"
+text = "The location setting does not pin a Claude subscription login or ChatGPT sign-in: \"A Claude subscription login or a ChatGPT sign-in also works with a region set. Its Anthropic or OpenAI turns follow that provider’s own policies and settings, and may be processed outside the US.\" Fireworks therefore still does not promise single-region processing for the closed-model hop."
+text_zh = "该位置设置不约束通过 Claude 订阅或 ChatGPT 登录的轮次：「A Claude subscription login or a ChatGPT sign-in also works with a region set. Its Anthropic or OpenAI turns follow that provider’s own policies and settings, and may be processed outside the US.」因此 Fireworks 仍不承诺闭源模型这一跳的单区域处理。"
 anchor = "fireworks-dataresidency-third-party-outside-us"
 
 [[product.processing_region.point]]
-text = "The Nexus Auto page still states the blanket rule: \"Accounts with data residency enabled cannot use Nexus Auto.\" This conflicts with the Data residency page's current rule above (Nexus supports only the US; any other region rejects `auto` and the third-party models routed through it). Both are current first-party pages; the conflict is left visible rather than resolved by preferring one."
-text_zh = "Nexus Auto 页仍写一律规则「Accounts with data residency enabled cannot use Nexus Auto.」；这与上面《Data residency》页现行的规则冲突（Nexus 只支持 US，其他区域拒绝 `auto` 及经其路由的第三方模型）。两页都是现行第一方文档；此处并列保留冲突，不替厂商裁决。"
+text = "The Nexus Auto page still states the blanket rule: \"Accounts with data residency enabled cannot use Nexus Auto.\" This conflicts with the Inference and Dedicated Training Location page's current rule above (Nexus supports only the US; any other region rejects `auto` and the third-party models routed through it). Both are current first-party pages; the conflict is left visible rather than resolved by preferring one."
+text_zh = "Nexus Auto 页仍写一律规则「Accounts with data residency enabled cannot use Nexus Auto.」；这与上面《Inference and Dedicated Training Location》页现行的规则冲突（Nexus 只支持 US，其他区域拒绝 `auto` 及经其路由的第三方模型）。两页都是现行第一方文档；此处并列保留冲突，不替厂商裁决。"
 anchor = "fireworks-firerouter-residency-incompatible"
 
 [[product.processing_region.point]]
@@ -725,7 +730,15 @@ source_id = "5b91be97039b3320"
 topics = ["processing_region"]
 
 [anchor.selector]
-exact = "Data residency restricts inference and dedicated training on your account to a single region."
+exact = "Inference and Dedicated Training Location restricts inference and dedicated training on your account to a single region."
+
+[[anchor]]
+id = "fireworks-dataresidency-storage-location-not-covered"
+source_id = "5b91be97039b3320"
+topics = ["processing_region"]
+
+[anchor.selector]
+exact = "Storage location is not covered. The setting governs where inference and dedicated training run, not where data is stored."
 
 [[anchor]]
 id = "fireworks-dataresidency-serverless-training-blocked"
@@ -789,7 +802,7 @@ source_id = "5b91be97039b3320"
 topics = ["processing_region"]
 
 [anchor.selector]
-exact = "A Claude subscription login or a ChatGPT sign-in also works with residency on. Its Anthropic or OpenAI turns follow that provider’s own policies and settings, and may be processed outside the US."
+exact = "A Claude subscription login or a ChatGPT sign-in also works with a region set. Its Anthropic or OpenAI turns follow that provider’s own policies and settings, and may be processed outside the US."
 
 [[anchor]]
 id = "fireworks-dataresidency-byoc-not-enforceable"
