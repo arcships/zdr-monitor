@@ -27,7 +27,7 @@ note = "Inference Endpoints(HF 自有托管专用实例档)的安全页,与 Infe
 url = "https://raw.githubusercontent.com/huggingface/hf-endpoints-documentation/main/docs/source/support/faq.md"
 channel = "developer_data"
 tier = "core"
-note = "Inference Endpoints FAQ,处理地维度的权威依据:明确列出可部署区域(AWS us-east-1 / us-east-2 / us-west-2 / eu-west-1、GCP us-east4 / us-south1),并说明 Inference Providers 与 Inference Endpoints 的区别。只覆盖 Inference Endpoints 档。**抓取通道**:huggingface.co 整域被 r.jina.ai 匿名封禁,改绑 HF 官方仓库 huggingface/hf-endpoints-documentation 的同名 Markdown。"
+note = "Inference Endpoints FAQ,处理地维度的权威依据:按大区说明可部署区域(North America / Europe;API 可选 compute.geoRegion `us` 或 `eu`,不指定时由 HF 选择),并说明 Inference Providers 与 Inference Endpoints 的区别。只覆盖 Inference Endpoints 档。**抓取通道**:huggingface.co 整域被 r.jina.ai 匿名封禁,改绑 HF 官方仓库 huggingface/hf-endpoints-documentation 的同名 Markdown。"
 
 [[source]]
 url = "https://huggingface.co/docs/inference-providers/security"
@@ -184,11 +184,11 @@ anchor = "huggingface-ie-security-logs-30d"
 text_zh = "对象:payload 与 token(不存)/ 日志(「We are storing logs for 30 days.」,固定 30 天表述,按上限记)。语境:默认。本档不涉及第三方上游。"
 
 [product.processing_region]
-codes = ["US", "IE", "selected"]
+codes = ["US", "EU", "selected"]
 anchor = "huggingface-ie-faq-regions"
 
 [[product.processing_region.point]]
-text_zh = "FAQ 原文列出六个可部署区域：AWS us-east-1(N. Virginia)、us-east-2(Ohio)、us-west-2(Oregon)、eu-west-1(Ireland)，GCP us-east4(Virginia)、us-south1(Dallas)；2026-11-28 快照起不再列出 Azure eastus(Virginia)，仍全为 US 或 IE。"
+text_zh = "FAQ 原文（2026-12-04 快照）改为按大区表述：Inference Endpoints 目前在 North America 与 Europe 可用；API 可用 compute.geoRegion 选 `us` 或 `eu`，不指定时由 HF 决定 Endpoint 的运行位置，且并非所有实例在两个区域都提供。旧版逐个点名的 AWS us-east-1/us-east-2/us-west-2/eu-west-1、GCP us-east4/us-south1 清单已被厂商删除，FAQ 不再列出具体数据中心，故 codes 由 US/IE 改为 US/EU（依据只剩 `us` 与 `eu` 两个 geoRegion 档）。"
 
 [[product.processing_region.point]]
 text_zh = "另 /docs/hub/storage-regions 称 Team/Enterprise 的 EU 区域覆盖 inference endpoints。部署地可选,是 HF 各档里处理地披露最清楚的一档。"
@@ -462,7 +462,7 @@ prefix = """# FAQs
 ### In which regions can I deploy an Inference Endpoints?
 
 """
-exact = "Inference Endpoints are currently available on AWS in us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-2 (Oregon) & eu-west-1 (Ireland), and on GCP in us-east4 (Virginia) & us-south1 (Dallas)."
+exact = "Inference Endpoints are currently available in North America and Europe. Through the API, you can pick one with `compute.geoRegion` (`us` or `eu`); without it, we choose where your Endpoint runs. Not every instance is offered in both regions."
 suffix = " If you need to deploy in a different region, please let us "
 
 [[anchor]]
