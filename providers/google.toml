@@ -31,7 +31,7 @@ url = "https://ai.google.dev/gemini-api/docs/zdr"
 fetch = "browser"
 channel = "developer_data"
 tier = "core"
-note = "Gemini API 官方 ZDR 专页(Last updated 2026-09-14),只覆盖 api 档付费服务;文末把保证式 ZDR/企业 DPA 指向 Vertex AI(现名 Gemini Enterprise Agent Platform),属 google-vertex 范围,本条只取「付费档须逐项规避才能达成零保留」的结论。"
+note = "Gemini API 官方 ZDR 专页(旧页脚 Last updated 2026-09-14,现行快照不再显示),只覆盖 api 档付费服务;文末把保证式 ZDR/企业 DPA 指向 Vertex AI(现名 Gemini Enterprise Agent Platform),属 google-vertex 范围;2026-12 起隐式缓存分 Gemini 3 及更早(RAM 24h)与 Gemini 4(SSD 至多 12h,获准 ZDR 例外项目退出持久层)。"
 
 [[source]]
 url = "https://ai.google.dev/gemini-api/terms"
@@ -149,7 +149,12 @@ mode = "opt_in"
 anchor = "zdr-requires-actions"
 
 [[product.zdr.point]]
-text_zh = "付费档可达成零保留但须逐项规避:Interactions API 显式 store=false、不配 SessionResumptionConfig、手动删 File API 文件、不用 cached_content、避开 Grounding(30 天且不可关闭)"
+text_zh = "付费档可达成零保留但须逐项规避:Interactions API 显式 store=false、不配 SessionResumptionConfig、手动删 File API 文件、不用 cached_content、避开 Grounding(30 天且不可关闭);Gemini 4 隐式缓存另有持久层,见下条。"
+
+[[product.zdr.point]]
+text = "For Gemini 4 models, implicit caching may store evicted prefixes at rest in durable storage (SSD) for up to 12 hours unless the project has an approved zero data retention exception, which opts it out of durable storage and keeps caching RAM-only."
+text_zh = "Gemini 4 模型的隐式缓存可把逐出前缀静态存储至多 12 小时;获准 ZDR 例外的项目自动退出持久层,仅保留 RAM。"
+anchor = "zdr-implicit-cache-gemini4-at-rest"
 
 [[product.zdr.point]]
 text = "The logs-policy page adds another default retention surface: API logging is on by default for Interactions API calls and for Generate Content API calls in projects created on or after October 26, 2026, and logs are retained for a default maximum of 55 days. Project owners, or users with the required Cloud Logging IAM permissions, can turn logging off in AI Studio, so zero retention remains achievable, but doing nothing now leaves logs retained. The ZDR page itself does not list this logging among the areas it covers."
@@ -221,7 +226,14 @@ anchor = "retention-grounding-30-days"
 text_zh = "Live API 会话态最长 24h、File API 存至删除或过期、显式缓存按用户 ttl、调优内容随模型保留(docs/zdr)"
 
 [[product.retention.point]]
-text_zh = "隐式内存缓存 24h TTL。"
+text = "Implicit caching: for Gemini 3 and earlier models the cached prompt prefixes stay strictly in RAM (not at rest), are scoped to the project and have a 24-hour TTL, which the page says does not violate zero data retention."
+text_zh = "隐式缓存:Gemini 3 及更早模型的缓存前缀仅存于 RAM(非静态存储),按项目隔离,TTL 24 小时;页面明说这不违反零保留。"
+anchor = "zdr-implicit-cache-ok"
+
+[[product.retention.point]]
+text = "For Gemini 4 models, evicted prompt prefixes may be stored at rest in durable storage (SSD) for up to 12 hours; the data is encrypted with Google default encryption, project-scoped, and not used to train models on Paid Services. Projects with an approved zero data retention exception are opted out of durable storage and remain RAM-only."
+text_zh = "Gemini 4 模型:被逐出的提示前缀可在 SSD 静态存储至多 12 小时(Google 默认加密、按项目隔离、Paid Services 不用于训练);获准 ZDR 例外的项目退出持久存储,仅保留 RAM 缓存。"
+anchor = "zdr-implicit-cache-gemini4-at-rest"
 
 [product.processing_region]
 codes = ["global"]
@@ -361,7 +373,7 @@ mark = "no"
 anchor = "zdr-delete-interactions-option"
 
 [[product.zdr.point]]
-text_zh = "无零保留承诺;仅有「You will have the option to delete your Interactions」与邮件删除请求路径(自助删除,非合同级 ZDR)。未找到 Antigravity 的 ZDR 专页。"
+text_zh = "无零保留承诺;仅有「You will have the option to delete your Interactions」、邮件删除请求路径,以及 Remote Agents 的设置内删除(自助删除,非合同级 ZDR)。未找到 Antigravity 的 ZDR 专页。"
 
 [product.retention]
 object = "input_output"
@@ -373,6 +385,11 @@ text_zh = "条款只写会记录并存储 user data / interaction data / metadat
 
 [[product.retention.point]]
 text_zh = "用户可自行删除 Interactions 或发邮件请求删除,「unless and until you request deletion」即默认持续保留。"
+
+[[product.retention.point]]
+text = "When using the Remote Agents feature, users can also delete their data at any time from settings."
+text_zh = "使用 Remote Agents 功能时,用户还可在设置中随时删除数据。"
+anchor = "retention-remote-agents-delete"
 
 [product.processing_region]
 codes = ["global"]
@@ -394,8 +411,8 @@ anchor = "role-google-llc-service-provider"
 text_zh = "此 controller 结论仅限 Antigravity 消费者附加条款覆盖的访问:该条款把 Google 通用条款列为上位条款,合同相对方为 Google LLC。"
 
 [[product.role.point]]
-text = "Access through Gemini Enterprise (Google Cloud), Gemini Enterprise for Business, a Workspace subscription on the Google Cloud Pre-GA Offering Terms, or with an API Key in Gemini for business is subject to the terms of use accepted or signed by your administrator applicable to such service (including its applicable terms for downloadable software). The sentence does not state whether these Antigravity terms also apply to those routes, so this consumer controller verdict does not determine their roles."
-text_zh = "通过 Gemini Enterprise (Google Cloud)、Gemini Enterprise for Business、适用 Google Cloud Pre-GA Offering Terms 的 Workspace 订阅,或使用 Gemini for business 中的 API Key 的访问,适用管理员接受或签署的、适用于该服务的服务条款(含其关于可下载软件的适用条款)。该句未说明本 Antigravity 条款是否同样适用于这些路径,因此本消费档 controller 结论不能套用到它们。"
+text = "Access through Gemini for business, Google Cloud Platform, or Google Workspace is subject to the terms of use accepted or signed by your administrator applicable to such service; the same sentence adds that \"Your use of Antigravity Marketplace remains subject to the terms below.\" It does not state whether these Antigravity terms also apply to non-Marketplace access through those routes, so this consumer controller verdict does not determine their roles."
+text_zh = "通过 Gemini for business、Google Cloud Platform 或 Google Workspace 的访问,适用管理员接受或签署的、适用于该服务的服务条款;同一句另明确「Your use of Antigravity Marketplace remains subject to the terms below」。该句未说明本 Antigravity 条款是否同样适用于这些路径上的非 Marketplace 访问,因此本消费档 controller 结论不能套用到它们。"
 anchor = "scope-enterprise-carveout"
 
 [[product.role.point]]
@@ -549,6 +566,14 @@ topics = ["zdr"]
 prefix = "d will be collected only when you have the Service running. "
 exact = "You will have the option to delete your Interactions"
 suffix = ". If you would like to request that your Interactions be del"
+
+[[anchor]]
+id = "retention-remote-agents-delete"
+source_id = "caee9d2256b1a97d"
+topics = ["retention"]
+
+[anchor.selector]
+exact = "When using the Remote Agents feature, you will also be able to delete your data at any time by navigating to your settings"
 
 [[anchor]]
 id = "scope-paid-definition-api"
@@ -823,7 +848,7 @@ To achieve an
 absolute zero-data footprint, do not utilize the cached_content feature"""
 suffix = """
 .
-Implicit In-Memory Caching : By default, Gemini models cac"""
+Implicit caching : By default, Gemini models cache prompt prefixes"""
 
 [[anchor]]
 id = "zdr-implicit-cache-ok"
@@ -831,19 +856,17 @@ source_id = "a5b5280b5b62735f"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = """
-e data
-in-memory to reduce latency and cost for developers. """
-exact = """
-This data is strictly
-in RAM (not at-rest), isolated at the project level, and has a 24-hour TTL.
-This does not violate zero data retention"""
-suffix = """
-.
-What's next
-Learn about Gen AI Prohibited Use
-Policy .
-Rev"""
+prefix = "Gemini 3 and earlier models: "
+exact = "Cached data stays strictly in RAM (not at rest), is scoped to your project, and has a 24-hour TTL. This does not violate zero data retention"
+suffix = " Gemini 4 models"
+
+[[anchor]]
+id = "zdr-implicit-cache-gemini4-at-rest"
+source_id = "a5b5280b5b62735f"
+topics = ["retention", "zdr"]
+
+[anchor.selector]
+exact = "Gemini 4 models: To increase cache hit rates, evicted prefixes may be stored at rest in durable storage (SSD) for up to 12 hours. This derived cache data uses Google default encryption, is scoped to your project (never served to another project), and is never used to train models on Paid Services. Projects with an approved zero data retention exception are opted out of durable storage and remain on in-memory (RAM-only) caching"
 
 [[anchor]]
 id = "training-abuse-logs-not-for-training"
@@ -1153,7 +1176,7 @@ prefix = " contractors may access, view, review and use Interactions. "
 exact = "If you don’t want your Interactions used in this way, navigate to settings to change your preference on how such data is used"
 suffix = """
 .
-You must not abuse, harm, interfere with, or disrupt the S"""
+Do not abuse, harm, interfere with, or disrupt the S"""
 
 [[anchor]]
 id = "scope-enterprise-carveout"
@@ -1161,7 +1184,7 @@ source_id = "caee9d2256b1a97d"
 topics = ["role"]
 
 [anchor.selector]
-exact = "If you are accessing the Service through Gemini Enterprise (Google Cloud), Gemini Enterprise for Business or a Google Workspace subscription on the Google Cloud Pre-GA Offering Terms, or with an API Key in Gemini for business, then you are subject to the terms of use accepted or signed by your administrator applicable to such service (including its applicable terms for downloadable software)"
+exact = "If you are accessing the Service through Gemini for business, Google Cloud Platform, or Google Workspace, then you are subject to the terms of use accepted or signed by your administrator applicable to such service. Your use of Antigravity Marketplace remains subject to the terms below"
 
 [[anchor]]
 id = "scope-marketplace-enterprise-terms"
