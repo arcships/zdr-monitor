@@ -22,7 +22,7 @@ note = "AI Gateway Logging 文档(最新快照已不显示 Last updated 行):网
 url = "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
 channel = "developer_data"
 tier = "core"
-note = "Workers Logs 官方文档(Last updated Nov 12, 2026):新客户分支 Workers Free 日志保留 3 天、Workers Paid 日志保留 7 天;新增 Data location 节——Cloudflare 存储的 Workers Logs(含 invocation logs)在账号配置了 Customer Metadata Boundary 时遵循该边界,未配置时日志可能存放于 Cloudflare 全球核心数据中心。"
+note = "Workers Logs 官方文档(最新快照已不显示 Last updated 行):新客户分支仍沿用 Workers Logs 保留规则,但现行正文只保留 Limits 表的『Maximum log retention period | 7 Days』;原 Pricing 表中分列 Workers Free 3 天 / Workers Paid 7 天的保留行已随 2026-12-01 起适用的 Observability 定价调整删除。另含 Data location 节——Cloudflare 存储的 Workers Logs(含 invocation logs)在账号配置了 Customer Metadata Boundary 时遵循该边界,未配置时日志可能存放于 Cloudflare 全球核心数据中心。"
 
 [[source]]
 url = "https://developers.cloudflare.com/ai-gateway/observability/logging/legacy-logs/"
@@ -387,17 +387,17 @@ anchor = "cf-aigw-ub-zdr-scope-managed-creds"
 object = "logs"
 basis = "fixed_period"
 days = 7
-anchor = "cf-aigw-workers-logs-paid-retention"
+anchor = "cf-aigw-workers-logs-max-retention"
 
 [[product.retention.point]]
-text = "For customers first creating a gateway on or after September 24, 2026, gateway logs follow Workers Logs retention: Workers Free 3 days, Workers Paid 7 days maximum. These are not upstream request-retention periods."
-text_zh = "2026-09-24 及以后首次创建 gateway 的客户:网关日志遵循 Workers Logs 保留期,Free 3 天、Paid 最多 7 天;并非上游请求的保留期限。"
+text = "For customers first creating a gateway on or after September 24, 2026, gateway logs follow Workers Logs retention. The current Workers Logs page states only a single 'Maximum log retention period' of 7 Days; the pricing table that separately listed Workers Free 3 days and Workers Paid 7 days has been removed. These are not upstream request-retention periods."
+text_zh = "2026-09-24 及以后首次创建 gateway 的客户:网关日志遵循 Workers Logs 保留期。现行 Workers Logs 页只写单一『Maximum log retention period』7 天;原先分列 Workers Free 3 天、Workers Paid 7 天的定价表已删除。这些都不是上游请求的保留期限。"
 anchor = "cf-aigw-logging-retention-eligibility"
 
 [[product.retention.point]]
-text = "Workers Free has 3-day retention; the 7-day maximum in the verdict represents Workers Paid, not a universal minimum."
-text_zh = "Workers Free 保留 3 天;结论中的 7 天代表 Workers Paid 上限,不是各档最低期限。"
-anchor = "cf-aigw-workers-logs-free-retention"
+text = "The 7-day figure is the documented maximum log retention period on the Workers Logs page, not a stated minimum. That page no longer gives a separate Free-tier retention period."
+text_zh = "7 天是 Workers Logs 页写明的日志保留上限,不是下限;该页也不再单列 Free 档的保留期限。"
+anchor = "cf-aigw-workers-logs-max-retention"
 
 [[product.retention.point]]
 text = "Gateway logs are on by default and can include prompts and responses; request headers may suppress the full log or only the payload."
@@ -483,11 +483,11 @@ anchor = "cf-aigw-ub-zdr-model-catalog"
 object = "logs"
 basis = "fixed_period"
 days = 7
-anchor = "cf-aigw-workers-logs-paid-retention"
+anchor = "cf-aigw-workers-logs-max-retention"
 
 [[product.retention.point]]
-text = "Customers first creating a gateway on or after September 24, 2026 follow Workers Logs: Workers Paid logs have a seven-day maximum, Workers Free logs three days. ZDR does not change gateway logging or upstream policy."
-text_zh = "2026-09-24 及以后首次创建 gateway 的客户按 Workers Logs:Paid 网关日志最多 7 天、Free 3 天;ZDR 不改变网关日志或上游政策。"
+text = "Customers first creating a gateway on or after September 24, 2026 follow Workers Logs. The current Workers Logs page states a single 7-day maximum log retention period and no longer lists a separate Workers Free 3-day period; the old pricing table was replaced by Cloudflare Observability pricing starting December 1, 2026. ZDR does not change gateway logging or upstream policy."
+text_zh = "2026-09-24 及以后首次创建 gateway 的客户按 Workers Logs。现行 Workers Logs 页只写单一的日志保留上限 7 天,不再单列 Workers Free 3 天;原定价表已改为自 2026-12-01 起适用的 Cloudflare Observability 定价。ZDR 不改变网关日志或上游政策。"
 anchor = "cf-aigw-logging-retention-eligibility"
 
 [[product.retention.point]]
@@ -689,23 +689,13 @@ exact = "These headers only control the logs that AI Gateway stores. They do not
 suffix = ""
 
 [[anchor]]
-id = "cf-aigw-workers-logs-free-retention"
+id = "cf-aigw-workers-logs-max-retention"
 source_id = "208518e1b78cded2"
 topics = ["retention"]
 
 [anchor.selector]
 prefix = ""
-exact = "Workers Free | 200,000 per day | 3 Days"
-suffix = ""
-
-[[anchor]]
-id = "cf-aigw-workers-logs-paid-retention"
-source_id = "208518e1b78cded2"
-topics = ["retention"]
-
-[anchor.selector]
-prefix = ""
-exact = "Workers Paid | 20 million included per month +$0.60 per additional million | 7 Days"
+exact = "Maximum log retention period | 7 Days"
 suffix = ""
 
 [[anchor]]
