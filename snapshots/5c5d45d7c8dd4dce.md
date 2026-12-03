@@ -6,12 +6,15 @@ url: https://docs.digitalocean.com/products/droplets/details/gpu-availability/
 last_updated: "2026-08-10"
 > **For AI agents:** The documentation index is at https://docs.digitalocean.com/llms.txt. Markdown versions of pages use the same URL with `index.html.md` in place of the HTML page (for example, append `index.html.md` to the directory path instead of opening the HTML document).
 # GPU Droplet Availability by Region
+Last verified 10 Aug 2026
 DigitalOcean Droplets are Linux-based virtual machines (VMs) that run on top of virtualized hardware. Each Droplet you create is a new server you can use, either standalone or as part of a larger, cloud-based infrastructure.
 DigitalOcean GPU Droplets, Spot GPU Droplets, and Bare Metal GPUs are available by GPU model and datacenter as listed below. For pricing, see GPU Droplet pricing. For hardware specifications and model comparisons, see the GPU product comparison.
 ## On-Demand GPU Droplets
-DigitalOcean offers AMD Instinct MI300X, NVIDIA H100, NVIDIA H200, NVIDIA L40S, NVIDIA RTX 4000 Ada, and NVIDIA RTX 6000 Ada GPU Droplets across 4 datacenters.
+DigitalOcean offers AMD Instinct MI300X, AMD Instinct MI325X, NVIDIA H100, NVIDIA H200, NVIDIA L40S, NVIDIA RTX 4000 Ada, and NVIDIA RTX 6000 Ada GPU Droplets across 5 datacenters.
 ### AMD Instinct MI300X
 AMD Instinct MI300X GPU Droplets are available in Atlanta (ATL1).
+### AMD Instinct MI325X
+AMD Instinct MI325X GPU Droplets are available in New York (NYC2), San Francisco (SFO3), Toronto (TOR1), and Atlanta (ATL1).
 ### NVIDIA H100
 NVIDIA H100 GPU Droplets are available in New York (NYC2), Amsterdam (AMS3), and Toronto (TOR1).
 ### NVIDIA H200
@@ -25,6 +28,7 @@ NVIDIA RTX 6000 Ada GPU Droplets are available in Toronto (TOR1).
 The following matrix shows the same availability by datacenter:
 | On-Demand Plans | NYC1 | NYC2 | NYC3 | AMS3 | SFO2 | SFO3 | SGP1 | LON1 | FRA1 | TOR1 | BLR1 | SYD1 | ATL1 | RIC1 | MKC1 | MEM1 |
 | AMD Instinct MI300X | | | | | | | | | | | | | ✓ | | | |
+| AMD Instinct MI325X | | ✓ | | | | ✓ | | | | ✓ | | | ✓ | | | |
 | NVIDIA H100 | | ✓ | | ✓ | | | | | | ✓ | | | | | | |
 | NVIDIA H200 | | ✓ | | | | | | | | | | | ✓ | | | |
 | NVIDIA L40S | | | | | | | | | | ✓ | | | | | | |
@@ -56,7 +60,6 @@ AMD Instinct MI350X contract GPU Droplets are available in Atlanta (ATL1) and Ri
 ### NVIDIA B300
 NVIDIA B300 contract GPU Droplets are available in Richmond (RIC1) and Kansas City (MKC1).
 | Contract Plans | NYC1 | NYC2 | NYC3 | AMS3 | SFO2 | SFO3 | SGP1 | LON1 | FRA1 | TOR1 | BLR1 | SYD1 | ATL1 | RIC1 | MKC1 | MEM1 |
-| AMD Instinct MI325X | | ✓ | | | | ✓ | | | | ✓ | | | ✓ | | | |
 | NVIDIA B300 | | | | | | | | | | | | | | ✓ | ✓ | |
 To provision contract GPU Droplets, contact sales. For configuration details, see contract GPU Droplet plans.
 ## Bare Metal GPUs
