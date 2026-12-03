@@ -10,7 +10,7 @@ url = "https://openrouter.ai/data-processing-agreement"
 fetch = "browser"
 channel = "contract"
 tier = "core"
-note = "《OpenRouter 数据处理协议》(DPA，页首标 Last Updated: August 26, 2026)，是本家最权威的一份文件：§1.2 定义 API Payload、§1.19 定义 ZDR、§2.1 定角色、§2.4 是 ZDR 条款（默认删除输入输出 + ZDR-only 路由不构成对上游的保证）、§5 子处理者、§9 删除、Schedule 1 处理细节与保留判据、Schedule 2 安全实践（GCP US regions）与删除响应期、Schedule 3 指向 trust.openrouter.ai、Exhibit A 是 EU-only 处理附录。terms §10.2 把 DPA 并入服务条款，适用对象限定为组织客户或以商业营利目的使用服务的客户。"
+note = "《OpenRouter 数据处理协议》(DPA，页首标 Last Updated: December 2, 2026)，是本家最权威的一份文件：§1(b) 定义 API Payload、§1(t)(u) 定义 Temporary Output Storage（默认最长 48 小时）、§1(x) 定义 ZDR（含 Temporary Output Storage 例外与 web search/plugin/tool 排除）、§2(a) 定角色（Customer 为控制者时 OpenRouter 为处理者；Customer 为处理者时为次级处理者；Transaction Data 由 OpenRouter 作为独立控制者）、§2(d) 是 ZDR 条款（默认删除输入输出 + Temporary Output Storage 例外 + ZDR-only 路由不构成对上游的保证）、§5 子处理者、§9 删除（把 ZDR 指向 §1(x)、§2(d)(i)、§2(d)(iii) 及其条件与例外）、Schedule 1 处理细节与保留判据、Schedule 2 安全实践（GCP US regions）、Temporary Output Storage 与删除响应期、Schedule 3 指向 trust.openrouter.ai、Addendum A 是 EU API 处理附录（Permitted European Jurisdictions = EU/EEA + 英国 + 瑞士，后两者以充分性认定为限）、Addendum B 是 US-only 处理附录。terms §10.2 把 DPA 并入服务条款，适用对象限定为组织客户或以商业营利目的使用服务的客户。"
 
 [[source]]
 url = "https://openrouter.ai/docs/faq"
@@ -98,8 +98,18 @@ text_zh = "自助强制，四种方式：「You can enforce ZDR globally, per mo
 
 [[product.zdr.point]]
 anchor = "openrouter-dpa-1-19-zdr-definition-zdr"
-text = "Supporting only: the DPA defines what ZDR means (\"means OpenRouter does not persistently store API Payloads after completion of the applicable API request and response, except for transient processing in memory, short-lived buffering or caching strictly necessary to transmit, secure, or complete the request, and records required by law.\"). The definition itself does not say the option can be turned on; that comes from the enforcement clause above."
-text_zh = "仅作辅证：DPA 给出 ZDR 的定义（「means OpenRouter does not persistently store API Payloads after completion of the applicable API request and response, except for transient processing in memory, short-lived buffering or caching strictly necessary to transmit, secure, or complete the request, and records required by law.」）。定义本身不含「可开通」之意，后者以上面的强制条款为准。"
+text = "Supporting only: the DPA defines what ZDR means (\"means OpenRouter does not persistently store API Payloads after completion of the applicable API request and response, except for transient processing in memory, short-lived buffering or caching strictly necessary to transmit, secure, or complete the request, and records required by law.\"). The definition itself does not say the option can be turned on; that comes from the enforcement clause above. The same definition now adds Temporary Output Storage and web search/plugin/tool payloads as exceptions — see the next two points."
+text_zh = "仅作辅证：DPA 给出 ZDR 的定义（「means OpenRouter does not persistently store API Payloads after completion of the applicable API request and response, except for transient processing in memory, short-lived buffering or caching strictly necessary to transmit, secure, or complete the request, and records required by law.」）。定义本身不含「可开通」之意，后者以上面的强制条款为准。同一定义现在把 Temporary Output Storage 与 web search/plugin/tool 载荷列为例外——见下面两条。"
+
+[[product.zdr.point]]
+anchor = "openrouter-dpa-1-x-temporary-output-storage-zdr"
+text = "The DPA's ZDR definition now carves out Temporary Output Storage: \"Temporary Output Storage, unless disabled by Customer, is an exception to Zero Data Retention and is governed by Section 2(d).\" Outputs may therefore be kept for up to 48 hours by default even when ZDR applies, unless the customer disables the setting."
+text_zh = "DPA 的 ZDR 定义现在把 Temporary Output Storage 列为例外：「Temporary Output Storage, unless disabled by Customer, is an exception to Zero Data Retention and is governed by Section 2(d).」故即使 ZDR 生效，Outputs 默认仍可保留最长 48 小时，除非客户关闭该设置。"
+
+[[product.zdr.point]]
+anchor = "openrouter-dpa-1-x-zdr-tool-payload-exclusion-zdr"
+text = "\"Zero Data Retention also does not apply to any portion of an API Payload sent to a web search feature, plugin or tool, as described in Section 2(d)(i).\" This is consistent with the ZDR page's statement that enforcement only covers provider routing for inference requests."
+text_zh = "「Zero Data Retention also does not apply to any portion of an API Payload sent to a web search feature, plugin or tool, as described in Section 2(d)(i).」这与 ZDR 页「强制只覆盖推理请求的 provider 路由」一致。"
 
 [[product.zdr.point]]
 anchor = "openrouter-dpa-2-4-b-no-upstream-guarantee-zdr"
@@ -220,6 +230,11 @@ text = "DPA customers can request deletion: \"OpenRouter deletes Customer Data f
 text_zh = "DPA 客户可要求删除：「OpenRouter deletes Customer Data from the datastores and backups within 30 business days of request」。"
 
 [[product.retention.point]]
+anchor = "openrouter-dpa-temporary-output-storage-retention"
+text = "Object, context and period type — API outputs: the DPA now creates Temporary Output Storage for generated Outputs. Schedule 2 says \"Outputs retained during the Temporary Output Storage Period (not to exceed 48 hours) are encrypted at rest, access-restricted to the originating Customer account through role-based, least-privilege controls, and are not accessed by OpenRouter personnel in the ordinary course. Such Outputs are automatically and permanently deleted upon expiration of the Temporary Output Storage Period.\" The period is defined as up to 48 hours after generation (or a shorter period OpenRouter specifies), the customer can disable the feature, and the 48-hour deadline does not apply to material OpenRouter is legally required to preserve. This is an upper bound for this output copy; it does not give a period for Inputs."
+text_zh = "对象、语境与期限类型——API 输出：DPA 新增 Temporary Output Storage，用于生成的 Outputs。Schedule 2 写明「Outputs retained during the Temporary Output Storage Period (not to exceed 48 hours) are encrypted at rest, access-restricted to the originating Customer account through role-based, least-privilege controls, and are not accessed by OpenRouter personnel in the ordinary course. Such Outputs are automatically and permanently deleted upon expiration of the Temporary Output Storage Period.」该期限定义为生成后最长 48 小时（或 OpenRouter 指定的更短期限），客户可关闭该功能，且 48 小时期限不适用于法律要求留存的材料。这是该输出副本的上限；不构成 Inputs 的保留期限。"
+
+[[product.retention.point]]
 anchor = "openrouter-zdr-signed-urls-generated-media-retention"
 text = "Object, context and period type — generated media outputs: when a request asks for a signed URL (`response_format: \"url\"` for images or `output_delivery: \"url\"` for text-to-speech), \"To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.\" That is an upper bound for this output copy, and only in the signed-URL context; when ZDR applies the output is returned inline instead, so this copy path does not apply."
 text_zh = "对象、语境与期限类型——生成媒体输出：请求要求签名 URL（图片用 `response_format: \"url\"`，TTS 用 `output_delivery: \"url\"`）时，「To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.」这是该输出副本的上限，且仅适用于签名 URL 语境；ZDR 生效时改为内联返回，不保留副本。"
@@ -233,25 +248,27 @@ text = "See top-level processing_region. The default is \"Google Cloud Platform 
 text_zh = "见顶层 processing_region。默认 GCP US regions"
 
 [[product.processing_region.point]]
-text = "In-region routing (EU/US) is a paid Business/Enterprise feature, and EU-only processing has its own DPA Exhibit A."
-text_zh = "in-region（EU/US）是 Business/Enterprise 付费功能，EU-only 另有 DPA Exhibit A。"
+anchor = "openrouter-dpa-exhibitA-eu-only-processing-region"
+text = "In-region routing (EU/US) is a paid Business/Enterprise feature. The DPA's Addendum A now applies to API Payloads submitted through the EU API; its \"Permitted European Jurisdictions\" are the EU/EEA, the UK and Switzerland (UK/CH only while an adequacy decision holds), with a narrow remote \"Security Access\" exception for incident handling. Addendum B gives the US API a parallel US-only commitment. Both cover API Payloads only, not account, billing or security-log data."
+text_zh = "in-region（EU/US）是 Business/Enterprise 付费功能。DPA 的 Addendum A 现在覆盖经 EU API 提交的 API Payloads；其「Permitted European Jurisdictions」为 EU/EEA、英国与瑞士（后两者以充分性认定为限），并对安全事件处理保留一条狭窄的远程「Security Access」例外。Addendum B 给 US API 对等的 US-only 承诺。两者都只覆盖 API Payloads，不含账户、账单或安全日志数据。"
 
 [[product.processing_region.point]]
 anchor = "openrouter-faq-eu-residency-region"
-text = "The FAQ states the boundary of EU residency: \"Yes, for prompts and completions. Requests to `eu.openrouter.ai` are decrypted in the EU and routed only to shared provider endpoints in Europe (the EU/EEA, the UK, and Switzerland).\" So \"EU\" routing is not EU-only — the shared endpoints may be in the UK or Switzerland — and the promise covers prompts and completions only (\"Account and billing data may be stored or processed in the US.\"). The stricter EU-only option for API payloads remains DPA Exhibit A, elected in writing."
-text_zh = "FAQ 给出 EU residency 的边界：「Yes, for prompts and completions. Requests to `eu.openrouter.ai` are decrypted in the EU and routed only to shared provider endpoints in Europe (the EU/EEA, the UK, and Switzerland).」故「EU」路由并非 EU-only——共享端点可能在英国或瑞士——且只覆盖 prompt 与 completion（「Account and billing data may be stored or processed in the US.」）。API payload 的更严选项仍是书面选定的 DPA Exhibit A。"
+text = "The FAQ states the boundary of EU residency: \"Yes, for prompts and completions. Requests to `eu.openrouter.ai` are decrypted in the EU and routed only to shared provider endpoints in Europe (the EU/EEA, the UK, and Switzerland).\" So \"EU\" routing is not EU-only — the shared endpoints may be in the UK or Switzerland — and the promise covers prompts and completions only (\"Account and billing data may be stored or processed in the US.\"). The stricter API-payload commitment is now the DPA's Addendum A described above, not this FAQ's EU residency claim."
+text_zh = "FAQ 给出 EU residency 的边界：「Yes, for prompts and completions. Requests to `eu.openrouter.ai` are decrypted in the EU and routed only to shared provider endpoints in Europe (the EU/EEA, the UK, and Switzerland).」故「EU」路由并非 EU-only——共享端点可能在英国或瑞士——且只覆盖 prompt 与 completion（「Account and billing data may be stored or processed in the US.」）。API payload 的更严承诺现在是上面 DPA Addendum A 的条款，而不是本 FAQ 的 EU residency 口径。"
 
 [product.role]
 kind = "processor"
 anchor = "openrouter-dpa-2-1-roles-role"
 
 [[product.role.point]]
-text = "See top-level role. For customer personal data, \"Customer is the Controller, and OpenRouter is the Processor\""
-text_zh = "见顶层 role。对客户个人数据 OpenRouter 是 Processor"
+text = "For API Payloads the DPA now allocates the role conditionally: \"where Customer acts as a Controller, OpenRouter acts as Customer's Processor\" and, where Customer processes the data as a Processor for a Customer Controller, OpenRouter acts as \"Customer's sub-processor\". Both are Processor-side roles; the DPA adds that OpenRouter processes Personal Data solely on Customer's documented instructions."
+text_zh = "对 API Payloads，DPA 现在按情况分配角色：「where Customer acts as a Controller, OpenRouter acts as Customer's Processor」；若 Customer 是代 Customer Controller 处理的处理者，则 OpenRouter 作为「Customer's sub-processor」。两者都属于受托处理方；DPA 并写明 OpenRouter 仅按 Customer 的书面指示处理。"
 
 [[product.role.point]]
-text = "For site and account data it uses the data in its own right as a controller (marketing, analytics)."
-text_zh = "对站点/账户数据它自己以控制者身份使用（营销、分析）。"
+anchor = "openrouter-dpa-2-a-transaction-data-controller-role"
+text = "The Controller carve-out is explicit for Transaction Data: \"With respect to Transaction Data, OpenRouter acts as a Controller.\" The DPA defines Transaction Data as account, billing, authentication, usage metadata and security logs, and excludes API Payload content from it, so this does not change the role for request content."
+text_zh = "对 Transaction Data 的独立控制者例外是明文：「With respect to Transaction Data, OpenRouter acts as a Controller.」DPA 把 Transaction Data 定义为账户、账单、认证、用量元数据与安全日志，并明确排除 API Payload 内容，故不改变请求内容的角色。"
 
 [[product.role.point]]
 anchor = "openrouter-faq-business-dpa-scope-role"
@@ -504,8 +521,8 @@ kind = "processor"
 anchor = "openrouter-dpa-2-1-roles-role"
 
 [[product.role.point]]
-text = "For the part of the data OpenRouter itself processes it is still the Processor"
-text_zh = "就 OpenRouter 自己处理的那部分数据仍是 Processor"
+text = "For API Payload content OpenRouter itself processes, it is the Processor (or the customer's sub-processor where the customer is itself a Processor); Transaction Data is processed by OpenRouter as an independent Controller."
+text_zh = "对 OpenRouter 自己处理的 API Payload 内容，它是 Processor（若客户本身是处理者，则为客户的次级处理者）；Transaction Data 则由 OpenRouter 作为独立控制者处理。"
 
 [[product.role.point]]
 text = "But on the BYOK tier there is a further direct relationship between the customer and the upstream vendor (the customer holds the key), and the upstream's use of content is determined by that agreement."
@@ -523,8 +540,8 @@ anchor = "openrouter-dpa-exhibitA-no-train-training"
 mode = "by_contract"
 
 [[product.training.point]]
-text = "When the EU API is selected (Exhibit A), the DPA expressly says OpenRouter will \"not use API Payloads submitted through the EU API to train, fine-tune, improve, or develop models or services except as expressly instructed by Customer in writing\". Without EU-only it falls back to the general tier: OpenRouter itself does not train, and upstreams may still train (see top-level training)."
-text_zh = "选择 EU API（Exhibit A）时，DPA 明文「not use API Payloads submitted through the EU API to train, fine-tune, improve, or develop models or services except as expressly instructed by Customer in writing」。未选择 EU-only 时回到通用档：OpenRouter 自身不训练，上游仍可能训练（见顶层 training）。"
+text = "When the EU API is used (Addendum A), the DPA expressly says OpenRouter will \"not use API Payloads submitted through the EU API to train, fine-tune, improve, or develop models or services except as expressly instructed by Customer in writing\". Without the EU API it falls back to the general tier: OpenRouter itself does not train, and upstreams may still train (see top-level training)."
+text_zh = "使用 EU API（Addendum A）时，DPA 明文「not use API Payloads submitted through the EU API to train, fine-tune, improve, or develop models or services except as expressly instructed by Customer in writing」。未走 EU API 时回到通用档：OpenRouter 自身不训练，上游仍可能训练（见顶层 training）。"
 
 [[product.training.point]]
 anchor = "openrouter-zdr-conservative-stance-zdr"
@@ -537,13 +554,23 @@ mode = "by_agreement"
 anchor = "openrouter-dpa-2-4-a-delete-after-output-retention"
 
 [[product.zdr.point]]
-text = "The enterprise basis is the DPA itself, not the routing switches: §2.4(a) has OpenRouter delete Inputs and Outputs promptly following generation of the relevant Output (unless the customer has opted into prompt and/or chat logging, or where law or an abuse investigation requires otherwise), and §9 restates that \"OpenRouter's Zero Data Retention commitment applies immediately upon completion of each API request and response\", subject only to the narrow exceptions in the ZDR definition."
-text_zh = "企业档的依据是 DPA 本身而非路由开关：§2.4(a) 规定 OpenRouter 在生成相应 Output 后及时删除 Inputs 与 Outputs（客户 opt-in 记录、或法律/恶意使用调查要求时除外），§9 重申「OpenRouter's Zero Data Retention commitment applies immediately upon completion of each API request and response」，仅受 ZDR 定义里的窄例外限制。"
+text = "The enterprise basis is the DPA itself, not the routing switches: §2(d)(i) has OpenRouter delete Inputs and Outputs promptly following generation of the relevant Output (unless the customer has opted into prompt and/or chat logging, or where law or an abuse investigation requires otherwise). That deletion duty now sits alongside the Temporary Output Storage exception and the tool-payload exclusion below."
+text_zh = "企业档的依据是 DPA 本身而非路由开关：§2(d)(i) 规定 OpenRouter 在生成相应 Output 后及时删除 Inputs 与 Outputs（客户 opt-in 记录、或法律/恶意使用调查要求时除外）。该删除义务现在与下面的 Temporary Output Storage 例外及工具载荷排除并存。"
 
 [[product.zdr.point]]
-anchor = "openrouter-dpa-9-zdr-immediate-zdr"
-text = "§9 gives the immediate effect in its own words: \"OpenRouter's Zero Data Retention commitment applies immediately upon completion of each API request and response\"."
-text_zh = "§9 用自己的措辞给出即时生效：「OpenRouter's Zero Data Retention commitment applies immediately upon completion of each API request and response」。"
+anchor = "openrouter-dpa-9-zdr-scope-zdr"
+text = "§9 no longer says ZDR applies immediately and subject only to narrow exceptions. It now says: \"OpenRouter's Zero Data Retention commitment applies as set out in Sections 1(x), 2(d)(i), and 2(d)(iii), including the conditions and exceptions in those provisions.\" The referenced provisions include Temporary Output Storage of up to 48 hours by default and the exclusion of tool payloads."
+text_zh = "§9 不再写 ZDR「即时生效、仅受窄例外限制」，而是改为：「OpenRouter's Zero Data Retention commitment applies as set out in Sections 1(x), 2(d)(i), and 2(d)(iii), including the conditions and exceptions in those provisions.」所指条款包含默认最长 48 小时的 Temporary Output Storage 与工具载荷排除。"
+
+[[product.zdr.point]]
+anchor = "openrouter-dpa-1-x-temporary-output-storage-zdr"
+text = "Temporary Output Storage is an express ZDR exception: \"Temporary Output Storage, unless disabled by Customer, is an exception to Zero Data Retention and is governed by Section 2(d).\" Outputs can therefore be retained for up to 48 hours by default even under the DPA's ZDR commitment, unless the account disables the setting; Schedule 2 adds a legal-preservation carve-out to the 48-hour deadline."
+text_zh = "Temporary Output Storage 是明文的 ZDR 例外：「Temporary Output Storage, unless disabled by Customer, is an exception to Zero Data Retention and is governed by Section 2(d).」故即使适用 DPA 的 ZDR 承诺，Outputs 默认仍可保留最长 48 小时，除非账户关闭该设置；Schedule 2 还允许为法律要求的留存突破 48 小时期限。"
+
+[[product.zdr.point]]
+anchor = "openrouter-dpa-1-x-zdr-tool-payload-exclusion-zdr"
+text = "ZDR also does not reach tool traffic: \"Zero Data Retention also does not apply to any portion of an API Payload sent to a web search feature, plugin or tool, as described in Section 2(d)(i).\""
+text_zh = "ZDR 也不覆盖工具流量：「Zero Data Retention also does not apply to any portion of an API Payload sent to a web search feature, plugin or tool, as described in Section 2(d)(i).」"
 
 [[product.zdr.point]]
 anchor = "openrouter-dpa-2-4-b-no-upstream-guarantee-zdr"
@@ -576,8 +603,13 @@ basis = "as_needed"
 anchor = "openrouter-dpa-2-4-a-delete-after-output-retention"
 
 [[product.retention.point]]
-text = "Object and context — inputs and outputs: \"OpenRouter will delete Inputs and Outputs promptly following generation of the relevant Output\" (DPA §2.4(a)), except where required by law or as necessary to address malicious use, and only if the customer has not opted into prompt and/or chat logging. That is a deletion commitment, not a fixed period."
-text_zh = "对象与语境——输入输出：「OpenRouter will delete Inputs and Outputs promptly following generation of the relevant Output」（DPA §2.4(a)），例外为法律要求、恶意使用调查所需，且以客户未 opt-in 记录为前提。这是删除承诺，不是固定期限。"
+text = "Object and context — inputs and outputs: \"OpenRouter will delete Inputs and Outputs promptly following generation of the relevant Output\" (DPA §2(d)(i)), except where required by law or as necessary to address malicious use, and only if the customer has not opted into prompt and/or chat logging. That is a deletion commitment, not a fixed period."
+text_zh = "对象与语境——输入输出：「OpenRouter will delete Inputs and Outputs promptly following generation of the relevant Output」（DPA §2(d)(i)），例外为法律要求、恶意使用调查所需，且以客户未 opt-in 记录为前提。这是删除承诺，不是固定期限。"
+
+[[product.retention.point]]
+anchor = "openrouter-dpa-temporary-output-storage-retention"
+text = "Object, context and period type — generated Outputs: Temporary Output Storage keeps Outputs by default. Schedule 2 says \"Outputs retained during the Temporary Output Storage Period (not to exceed 48 hours) are encrypted at rest, access-restricted to the originating Customer account through role-based, least-privilege controls, and are not accessed by OpenRouter personnel in the ordinary course. Such Outputs are automatically and permanently deleted upon expiration of the Temporary Output Storage Period.\" The period is up to 48 hours after generation (or a shorter period OpenRouter specifies), the customer can disable the feature, and the 48-hour deadline does not apply to material OpenRouter is legally required to preserve. This is an upper bound for output copies; Inputs remain under the as-needed criterion below."
+text_zh = "对象、语境与期限类型——生成输出：Temporary Output Storage 默认保留输出。Schedule 2 写明「Outputs retained during the Temporary Output Storage Period (not to exceed 48 hours) are encrypted at rest, access-restricted to the originating Customer account through role-based, least-privilege controls, and are not accessed by OpenRouter personnel in the ordinary course. Such Outputs are automatically and permanently deleted upon expiration of the Temporary Output Storage Period.」期限为生成后最长 48 小时（或 OpenRouter 指定的更短期限），客户可关闭该功能，且 48 小时期限不适用于法律要求留存的材料。这是输出副本的上限；Inputs 仍适用下面的按需判据。"
 
 [[product.retention.point]]
 anchor = "openrouter-dpa-schedule1-retention-criteria-retention"
@@ -616,8 +648,8 @@ text_zh = "另一类对象——图片/音频/视频输入：「We do not persis
 
 [[product.retention.point]]
 anchor = "openrouter-zdr-signed-urls-generated-media-retention"
-text = "Object, context and period type — generated media outputs: the ZDR page states that for signed URLs (\"`response_format: \"url\"` for images or `output_delivery: \"url\"` for text-to-speech\") \"To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.\" That is an upper bound for this output copy in the explicit URL-delivery context; under ZDR the output is returned inline. This developer-document section does not address the DPA §2.4(a) deletion commitment, which remains the contract basis for this tier."
-text_zh = "对象、语境与期限类型——生成媒体输出：ZDR 页写明，对签名 URL（图片 `response_format: \"url\"`、TTS `output_delivery: \"url\"`）「To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.」这是显式 URL 交付语境下该输出副本的上限；ZDR 生效时改为内联返回。本开发文档段落未处理 DPA §2.4(a) 的删除承诺，后者仍是本档的合同依据。"
+text = "Object, context and period type — generated media outputs: the ZDR page states that for signed URLs (\"`response_format: \"url\"` for images or `output_delivery: \"url\"` for text-to-speech\") \"To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.\" That is an upper bound for this output copy in the explicit URL-delivery context; under ZDR the output is returned inline. This developer-document section does not address the DPA §2(d)(i) deletion commitment, which remains the contract basis for this tier."
+text_zh = "对象、语境与期限类型——生成媒体输出：ZDR 页写明，对签名 URL（图片 `response_format: \"url\"`、TTS `output_delivery: \"url\"`）「To issue a URL, OpenRouter must keep a copy of the output. The URL works for 24 hours, and the copy is deleted within the following day.」这是显式 URL 交付语境下该输出副本的上限；ZDR 生效时改为内联返回。本开发文档段落未处理 DPA §2(d)(i) 的删除承诺，后者仍是本档的合同依据。"
 
 [[product.retention.point]]
 anchor = "openrouter-zdr-csam-screening-exception-zdr"
@@ -643,16 +675,36 @@ text = "The default is still Google Cloud Platform hosting in US regions"
 text_zh = "默认仍是 GCP US regions"
 
 [[product.processing_region.point]]
-text = "Enterprise customers can choose in-region routing (EU/US), or select DPA Exhibit A on the Order Form for EU-only processing (which covers API Payloads only; account, billing and security logs are not restricted)."
-text_zh = "企业客户可选 in-region routing（EU/US），或在 Order Form 选择 DPA Exhibit A 做 EU-only 处理（仅覆盖 API Payloads，账户/账单/安全日志不受限）。"
+anchor = "openrouter-dpa-addendum-a-election-region"
+text = "Addendum A is elected by using the API, not by signing an order form: \"Customer's submission of an API Payload through the EU API is Customer's election of Processing within the Permitted European Jurisdictions for that API Payload, and no Order Form or other written agreement is required.\""
+text_zh = "Addendum A 以使用 EU API 的方式选定，而不是靠签署订单：「Customer's submission of an API Payload through the EU API is Customer's election of Processing within the Permitted European Jurisdictions for that API Payload, and no Order Form or other written agreement is required.」"
+
+[[product.processing_region.point]]
+text = "Enterprise customers can choose in-region routing (EU/US). The DPA's Addendum A applies to API Payloads submitted through the EU API without an Order Form: its \"Permitted European Jurisdictions\" are the EU/EEA, the UK and Switzerland (the UK and Switzerland only while an adequacy decision or recognition holds), with a narrow remote \"Security Access\" exception for incident handling. The EU/EEA hosting commitment now says payloads \"are processed by OpenRouter in EU/EEA-region infrastructure and are routed only to European Model Providers\" rather than \"stored exclusively\" in EU/EEA. Addendum B gives the US API a parallel US-only commitment. Both cover API Payloads only; account, billing and security logs are not restricted."
+text_zh = "企业客户可选 in-region routing（EU/US）。DPA 的 Addendum A 覆盖经 EU API 提交的 API Payloads，无需 Order Form：其「Permitted European Jurisdictions」为 EU/EEA、英国与瑞士（后两者以充分性认定/承认为限），并对安全事件处理保留一条狭窄的远程「Security Access」例外。EU/EEA 托管承诺现在写的是 payloads「are processed by OpenRouter in EU/EEA-region infrastructure and are routed only to European Model Providers」，不再写「stored exclusively」于 EU/EEA。Addendum B 给 US API 对等的 US-only 承诺。两者都只覆盖 API Payloads，账户、账单与安全日志不受限。"
+
+[[product.processing_region.point]]
+anchor = "openrouter-dpa-addendum-a-uk-swiss-adequacy-region"
+text = "The UK and Switzerland are not permanent EU-only destinations: \"OpenRouter will Process API Payloads submitted through the EU API in the United Kingdom or Switzerland only for so long as such jurisdiction benefits from an adequacy decision of the European Commission ... If any such adequacy decision or recognition is withdrawn, suspended, invalidated, or expires, such jurisdiction will cease to be a Permitted European Jurisdiction and OpenRouter will promptly cease routing API Payloads submitted through the EU API to that jurisdiction.\""
+text_zh = "英国与瑞士并非永久性的 EU-only 目的地：「OpenRouter will Process API Payloads submitted through the EU API in the United Kingdom or Switzerland only for so long as such jurisdiction benefits from an adequacy decision of the European Commission ... If any such adequacy decision or recognition is withdrawn, suspended, invalidated, or expires, such jurisdiction will cease to be a Permitted European Jurisdiction and OpenRouter will promptly cease routing API Payloads submitted through the EU API to that jurisdiction.」"
+
+[[product.processing_region.point]]
+anchor = "openrouter-dpa-addendum-b-us-only-region"
+text = "Addendum B mirrors the arrangement for the US API: OpenRouter shall \"process those API Payloads only in the United States and will not intentionally transfer or permit access to those API Payloads from outside the United States\", except for law, Customer's written instructions, or the same narrow Security Access."
+text_zh = "Addendum B 为 US API 作对等安排：OpenRouter「process those API Payloads only in the United States and will not intentionally transfer or permit access to those API Payloads from outside the United States」，例外为法律、客户书面指示或同样的狭窄 Security Access。"
+
+[[product.processing_region.point]]
+anchor = "openrouter-dpa-addendum-b-no-eu-personal-data-region"
+text = "Addendum B also requires Customer not to submit EU/EEA/UK/Swiss personal data through the US API: \"Customer represents and warrants that it will not submit, and will not permit its Authorized Users or End Customers to submit, any Personal Data of a data subject located in the European Union, European Economic Area, the United Kingdom, or Switzerland through the US API.\""
+text_zh = "Addendum B 还要求客户不得经 US API 提交 EU/EEA/英国/瑞士的个人数据：「Customer represents and warrants that it will not submit, and will not permit its Authorized Users or End Customers to submit, any Personal Data of a data subject located in the European Union, European Economic Area, the United Kingdom, or Switzerland through the US API.」"
 
 [product.role]
 kind = "processor"
 anchor = "openrouter-dpa-2-1-roles-role"
 
 [[product.role.point]]
-text = "The DPA states that Customer = Controller and OpenRouter = Processor, and includes subprocessor clauses (§5, with the list at trust.openrouter.ai), audit rights, SCCs/UK Addendum and other enterprise terms."
-text_zh = "DPA 明确 Customer=Controller、OpenRouter=Processor，并含子处理者条款（§5，名单在 trust.openrouter.ai）、审计权、SCC/UK Addendum 等企业条款。"
+text = "For API Payloads the DPA allocates a Processor-side role: OpenRouter is Customer's Processor where Customer is a Controller, and Customer's sub-processor where Customer is itself a Processor for a Customer Controller. Transaction Data is the exception: OpenRouter acts as an independent Controller for account, billing, usage metadata and security logs (not API Payload content). The DPA also includes subprocessor clauses (§5, with the list at trust.openrouter.ai), audit rights, SCCs/UK Addendum and other enterprise terms."
+text_zh = "对 API Payloads，DPA 分配的是受托处理方角色：Customer 为控制者时 OpenRouter 是其 Processor；Customer 本身是代 Customer Controller 的处理者时，OpenRouter 是其 sub-processor。例外是 Transaction Data：账户、账单、用量元数据与安全日志由 OpenRouter 作为独立控制者处理（不含 API Payload 内容）。DPA 另含子处理者条款（§5，名单在 trust.openrouter.ai）、审计权、SCC/UK Addendum 等企业条款。"
 
 [[product]]
 id = "consumer_chat"
@@ -776,15 +828,25 @@ topics = ["zdr"]
 [anchor.selector]
 prefix = """
 -addendum.pdf.
-
-1.19 "**Zero Data Retention**" or "**ZDR**" """
+(x) "**Zero Data Retention**" or "**ZDR**" """
 exact = "means OpenRouter does not persistently store API Payloads after completion of the applicable API request and response, except for transient processing in memory, short-lived buffering or caching strictly necessary to transmit, secure, or complete the request, and records required by law."
-suffix = """
+suffix = " Temporary Output Storage, unless disabled by Customer, is an exception to Zero Data Retention"
 
+[[anchor]]
+id = "openrouter-dpa-1-x-temporary-output-storage-zdr"
+source_id = "830c9babcd2c05dd"
+topics = ["zdr", "retention"]
 
-### 2. Processing of Personal Data
+[anchor.selector]
+exact = "Temporary Output Storage, unless disabled by Customer, is an exception to Zero Data Retention and is governed by Section 2(d)."
 
-2.1 **Roles of the Par"""
+[[anchor]]
+id = "openrouter-dpa-1-x-zdr-tool-payload-exclusion-zdr"
+source_id = "830c9babcd2c05dd"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+exact = "Zero Data Retention also does not apply to any portion of an API Payload sent to a web search feature, plugin or tool, as described in Section 2(d)(i)."
 
 [[anchor]]
 id = "openrouter-dpa-2-1-roles-role"
@@ -792,12 +854,23 @@ source_id = "830c9babcd2c05dd"
 topics = ["role"]
 
 [anchor.selector]
-prefix = " agree that with regard to the Processing of Personal Data, "
-exact = "Customer is the Controller, and OpenRouter is the Processor"
-suffix = """
-.
+exact = "where Customer acts as a Controller, OpenRouter acts as Customer's Processor; and (ii) where Customer Processes such Personal Data as a Processor on behalf of one or more Customer Controllers, OpenRouter acts as Customer's sub-processor. In each case, OpenRouter Processes Personal Data solely on Customer's documented instructions, and OpenRouter's obligations under this DPA are owed to Customer"
 
-2.2 **Customer's Processing of Personal Data.** Customer """
+[[anchor]]
+id = "openrouter-dpa-2-a-transaction-data-controller-role"
+source_id = "830c9babcd2c05dd"
+topics = ["role"]
+
+[anchor.selector]
+exact = "With respect to Transaction Data, OpenRouter acts as a Controller."
+
+[[anchor]]
+id = "openrouter-dpa-temporary-output-storage-retention"
+source_id = "830c9babcd2c05dd"
+topics = ["retention", "zdr"]
+
+[anchor.selector]
+exact = "Outputs retained during the Temporary Output Storage Period (not to exceed 48 hours) are encrypted at rest, access-restricted to the originating Customer account through role-based, least-privilege controls, and are not accessed by OpenRouter personnel in the ordinary course. Such Outputs are automatically and permanently deleted upon expiration of the Temporary Output Storage Period."
 
 [[anchor]]
 id = "openrouter-dpa-2-4-a-delete-after-output-retention"
@@ -870,8 +943,40 @@ topics = ["processing_region"]
 
 [anchor.selector]
 prefix = "mits API Payloads through the EU API, OpenRouter shall: (i) "
-exact = "process those API Payloads only in the European Union or EEA and will not intentionally transfer or permit access to those API Payloads from outside the European Union or EEA"
+exact = "process those API Payloads only in the Permitted European Jurisdictions and will not intentionally transfer or permit access to those API Payloads from outside the Permitted European Jurisdictions"
 suffix = ", except to the extent required by applicable law or Custome"
+
+[[anchor]]
+id = "openrouter-dpa-addendum-a-uk-swiss-adequacy-region"
+source_id = "830c9babcd2c05dd"
+topics = ["processing_region"]
+
+[anchor.selector]
+exact = "OpenRouter will Process API Payloads submitted through the EU API in the United Kingdom or Switzerland only for so long as such jurisdiction benefits from an adequacy decision of the European Commission adopted under, or continued in force by, Article 45 of the EU GDPR and, as applicable, is recognized as providing an adequate level of protection under the Data Protection Laws of the United Kingdom or Switzerland. If any such adequacy decision or recognition is withdrawn, suspended, invalidated, or expires, such jurisdiction will cease to be a Permitted European Jurisdiction and OpenRouter will promptly cease routing API Payloads submitted through the EU API to that jurisdiction."
+
+[[anchor]]
+id = "openrouter-dpa-addendum-b-us-only-region"
+source_id = "830c9babcd2c05dd"
+topics = ["processing_region"]
+
+[anchor.selector]
+exact = "process those API Payloads only in the United States and will not intentionally transfer or permit access to those API Payloads from outside the United States"
+
+[[anchor]]
+id = "openrouter-dpa-addendum-a-election-region"
+source_id = "830c9babcd2c05dd"
+topics = ["processing_region"]
+
+[anchor.selector]
+exact = "Customer's submission of an API Payload through the EU API is Customer's election of Processing within the Permitted European Jurisdictions for that API Payload, and no Order Form or other written agreement is required."
+
+[[anchor]]
+id = "openrouter-dpa-addendum-b-no-eu-personal-data-region"
+source_id = "830c9babcd2c05dd"
+topics = ["processing_region"]
+
+[anchor.selector]
+exact = "Customer represents and warrants that it will not submit, and will not permit its Authorized Users or End Customers to submit, any Personal Data of a data subject located in the European Union, European Economic Area, the United Kingdom, or Switzerland through the US API."
 
 [[anchor]]
 id = "openrouter-dpa-exhibitA-no-train-training"
@@ -889,8 +994,8 @@ source_id = "830c9babcd2c05dd"
 topics = ["processing_region"]
 
 [anchor.selector]
-prefix = "ntirety with the following: \"Google Cloud Platform hosting: "
-exact = "API Payloads submitted through the EU API are processed and stored exclusively in EU/EEA-region infrastructure"
+prefix = "ntirety with the following: \"Hosting: "
+exact = "API Payloads submitted through the EU API are processed by OpenRouter in EU/EEA-region infrastructure and are routed only to European Model Providers"
 suffix = "; other Service processing may use the regions described in "
 
 [[anchor]]
@@ -1448,12 +1553,12 @@ topics = ["zdr"]
 exact = "OpenRouter has privacy settings that, when enabled, only allow you to route to endpoints that have a Zero Data Retention policy. You can enforce ZDR globally, per model group, per guardrail, or per request."
 
 [[anchor]]
-id = "openrouter-dpa-9-zdr-immediate-zdr"
+id = "openrouter-dpa-9-zdr-scope-zdr"
 source_id = "830c9babcd2c05dd"
 topics = ["zdr", "retention"]
 
 [anchor.selector]
-exact = "OpenRouter's Zero Data Retention commitment applies immediately upon completion of each API request and response, subject only to the narrow exceptions set forth in the definition of \"Zero Data Retention.\""
+exact = "OpenRouter's Zero Data Retention commitment applies as set out in Sections 1(x), 2(d)(i), and 2(d)(iii), including the conditions and exceptions in those provisions."
 
 [[anchor]]
 id = "openrouter-byok-training-restrictions-follow-endpoint-training"
