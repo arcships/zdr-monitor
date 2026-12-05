@@ -13,7 +13,7 @@ responses createreasoning_effortrealtimeprompt caching
 Primary navigation
 Search docs
 ### Suggested
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 DocsProduction
 - Home
 ### Get started
@@ -98,6 +98,7 @@ DocsProduction
 - Sessions
 - Run and continue sessions
 - Events and items
+- Memory and history
 - Manage sessions
 - Scheduled automations
 - Automatic review
@@ -256,10 +257,15 @@ DocsProduction
 - Idira
 - IP egress ranges
 ### Operations
+- Health alerts
 - Rate limits
 - Spend limits
 - Admin APIs
 - Error codes
+- Home
+### Training
+- Agents API
+- GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs Use cases
 DocsOverview
 - Home
@@ -307,6 +313,7 @@ DocsOverview
 - Request a client ID
 ### Identity
 - On your website
+- In your iOS or Android app
 - In your ChatGPT plugin
 - Account security notification
 ### ChatGPT plan usage
@@ -345,21 +352,16 @@ DocsOverview
 - Bidding & Budgets
 - Targeting
 - Product Feeds
+- Upload creative assets
 - Hotel Feeds (limited beta)
 - Conversion Tracking
 - Reporting
+- Insights queries
 - Troubleshooting
 - Account Management
 ### API Reference
+- Introduction
 - Authentication
-- Ad Account
-- Audit Logs
-- Campaigns
-- Ad Groups
-- Ads
-- Insights
-- Files
-- Conversion Setup
 - Home
 ### Get started
 - Trigger workspace agent runs
@@ -645,7 +647,7 @@ DocsOverview
 ### Blog
 - Company blog
 - Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 DocsShowcase
 - All posts
 ### Recent
