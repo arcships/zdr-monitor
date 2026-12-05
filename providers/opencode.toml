@@ -24,7 +24,7 @@ note = "分享默认是手动触发，可彻底关闭；已分享会话保留到
 url = "https://opencode.ai/docs/zen"
 channel = "developer_data"
 tier = "core"
-note = "OpenCode Console（原 Zen）托管网关、默认美欧处理地、上游零保留/不训练口径、30/55 天与训练例外、团队工作区；LongCat 2.5 Free 已于 2026-11-23 快照从各表移除；Beam Free 已于 2026-12-03 快照从端点表、价目表、免费模型列表和 Privacy 例外清单移除。"
+note = "OpenCode Console（原 Zen）托管网关、默认美欧处理地、上游零保留/不训练口径、30/55 天与训练例外、团队工作区；LongCat 2.5 Free 已于 2026-11-23 快照从各表移除；Beam Free 已于 2026-12-03 快照从端点表、价目表、免费模型列表和 Privacy 例外清单移除；2026-12-05 快照新增免费模型 Tinsel Alpha Free（保留 30 天）与 SubQ Savant 1.4 Free（请求保留、可审查），并在 Privacy 例外清单新增 Batches 批处理最长约 30 天保留条款。"
 
 [[source]]
 url = "https://opencode.ai/legal/terms-of-service"
@@ -79,6 +79,11 @@ text = "A further exception in the same privacy section defers the Mistral model
 text_zh = "同一隐私段的另一条例外把 Mistral 模型的保留期限指向上游：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」Mistral Large 4 已列入本档端点表与价目表；官方未自行给出保留期限，而是把期限指向第三方（Mistral）的政策。"
 anchor = "opencode-zen-mistral-exception"
 
+[[product.zdr.point]]
+text = "The same privacy section adds a batch carve-out that reaches even zero-retention models: \"Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.\" On a batch path there is therefore no zero retention even where regular requests have it; the docs state no separate zero-retention option for batches."
+text_zh = "同一隐私段新增适用于批处理的 carve-out，连常规零保留的模型也被覆盖：「Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.」因此在批处理路径上没有零保留，即使常规请求是零保留；文档没有为批处理另给零保留方案。"
+anchor = "opencode-zen-batches-30-days"
+
 
 [product.retention]
 object = "input_output"
@@ -103,6 +108,11 @@ anchor = "opencode-zen-mimo-free-feedback"
 text = "Mistral exception: \"Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.\" No period or deletion commitment is stated for Mistral requests — the period is deferred to Mistral's policy — so it is recorded as a carve-out from the upstream zero-retention default, not as a fixed term."
 text_zh = "Mistral 例外：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」——Mistral 请求没有给出期限或删除承诺，期限指向 Mistral 的政策，因此记为上游零保留默认之外的 carve-out，而不是任何固定期限。"
 anchor = "opencode-zen-mistral-exception"
+
+[[product.retention.point]]
+text = "Batch context: \"Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.\" The object is both requests and results on the batch path; the period is an approximate upper bound (\"up to about 30 days\"), not a deletion commitment, and it applies regardless of the model's regular retention terms."
+text_zh = "批处理语境：「Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.」——对象是批处理路径上的请求与结果；期限是约数上限（「up to about 30 days」），不是删除承诺，且不取决于该模型常规请求的保留条款。"
+anchor = "opencode-zen-batches-30-days"
 
 [[product.retention.point]]
 text = "Contract layer (higher authority than the Zen docs): \"Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.\" OpenCode itself claims not to retain Content; the sentence is aimed at Third Party Model providers, so it does not settle retention on the Zen-hosted path."
@@ -149,6 +159,16 @@ text = "Seaglass Alpha Free was added to the Privacy exception list in the 2026-
 text_zh = "Seaglass Alpha Free 在 2026-11-26 快照加入 Privacy 例外清单：「Seaglass Alpha Free: During its free period, collected data is retained and used to improve the model.」。免费模型列表把同一模型描述为团队利用免费期「to collect feedback and improve the model」的 stealth 模型。按本台账口径，用于改进模型算训练，因此这又是一个数据收集型免费模型，而不是不训练模型。"
 anchor = "opencode-zen-seaglass-exception"
 
+[[product.training.point]]
+text = "Tinsel Alpha Free was added to the endpoints table, pricing table, Free models list and Privacy exception list in the 2026-12-05 snapshot. Its Free models bullet says the team is using the free period \"to collect feedback and improve the model\", which counts as training under this ledger's rule, while the Privacy exception on the same page says \"Tinsel Alpha Free: Not used for model training. Data is retained for 30 days.\" Both are official statements on the same page; they are kept side by side rather than resolved. The tier's mark=no does not depend on this model: it is already driven by the other free models whose bullets say data is used to improve the model. Tinsel is listed here because its Privacy exception retains data for 30 days regardless of the training question."
+text_zh = "Tinsel Alpha Free 在 2026-12-05 快照加入端点表、价目表、免费模型列表和 Privacy 例外清单。其免费模型条目写团队利用免费期「to collect feedback and improve the model」，按本台账口径算训练；同页 Privacy 例外却写「Tinsel Alpha Free: Not used for model training. Data is retained for 30 days.」。两句都是同一官方页面的表述，此处并列保留、不替厂商裁决。本档 mark=no 不依赖这个模型：它已由其他免费模型「用于改进模型」的表述支撑。把 Tinsel 列入本档是因为其 Privacy 例外明确保留数据 30 天，与训练问题无关。"
+anchor = "opencode-zen-tinsel-free-model"
+
+[[product.training.point]]
+text = "SubQ Savant 1.4 Free was added in the 2026-12-05 snapshot. Unlike the older data-collecting free models, both of its statements say it is not used for training: the Privacy exception reads \"SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.\" and the Free models bullet reads \"SubQ Savant 1.4 Free is free on OpenCode for a limited time, with its own daily request limit. Its provider does not use your data for model training.\" It is therefore not an example of model training, but it is a data-collecting free model on the retention side: the exception says requests are retained and may be reviewed, with no period stated."
+text_zh = "SubQ Savant 1.4 Free 在 2026-12-05 快照新增。与较早的数据收集型免费模型不同，它的两处表述都说不用于训练：Privacy 例外为「SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.」，免费模型条目为「SubQ Savant 1.4 Free is free on OpenCode for a limited time, with its own daily request limit. Its provider does not use your data for model training.」因此它不是训练型模型的例子，但在保留侧属于数据收集型免费模型：例外写明请求会被保留并可能被审查，且未给期限。"
+anchor = "opencode-zen-subq-free-model"
+
 [product.zdr]
 mark = "no"
 anchor = "opencode-zen-exceptions"
@@ -178,6 +198,21 @@ text = "Seaglass Alpha Free adds another explicit retention-and-improvement perm
 text_zh = "Seaglass Alpha Free 在同一例外清单里新增了又一条明确的保留与改进授权：「Seaglass Alpha Free: During its free period, collected data is retained and used to improve the model.」文档没有为该模型提供零保留方案，因此本档 zdr=no 继续成立。"
 anchor = "opencode-zen-seaglass-exception"
 
+[[product.zdr.point]]
+text = "Tinsel Alpha Free is not zero-retained: \"Tinsel Alpha Free: Not used for model training. Data is retained for 30 days.\" The 30-day period is stated for the model's data, so this model offers no zero retention for regular requests. The same page's Free models bullet also says it is only available in certain regions, but gives no processing location in this tier."
+text_zh = "Tinsel Alpha Free 不是零保留：「Tinsel Alpha Free: Not used for model training. Data is retained for 30 days.」该句为该模型数据写明 30 天保留，因此常规请求没有零保留方案。同页免费模型条目还写它只在部分地区可用，但本档未给出处理地。"
+anchor = "opencode-zen-tinsel-exception"
+
+[[product.zdr.point]]
+text = "SubQ Savant 1.4 Free is not zero-retained: \"SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.\" Requests are explicitly retained and may be reviewed, and no zero-retention option is stated for this model."
+text_zh = "SubQ Savant 1.4 Free 不是零保留：「SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.」请求被明确保留并可能被审查，文档未为该模型提供零保留方案。"
+anchor = "opencode-zen-subq-exception"
+
+[[product.zdr.point]]
+text = "The same privacy section adds a batch carve-out that reaches even zero-retention models: \"Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.\" On a batch path there is therefore no zero retention even where regular requests have it; the docs state no separate zero-retention option for batches."
+text_zh = "同一隐私段新增适用于批处理的 carve-out，连常规零保留的模型也被覆盖：「Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.」因此在批处理路径上没有零保留，即使常规请求是零保留；文档没有为批处理另给零保留方案。"
+anchor = "opencode-zen-batches-30-days"
+
 [product.retention]
 object = "mixed"
 basis = "undisclosed"
@@ -185,8 +220,8 @@ anchor = "opencode-zen-nvidia-free"
 searched = ["https://opencode.ai/docs/zen", "https://opencode.ai/legal/terms-of-service", "https://opencode.ai/legal/privacy-policy"]
 
 [[product.retention.point]]
-text = "Objects and context: the data-collecting free models other than Iceman Free, Tidepool Alpha Free, Seaglass Alpha Free and Flint 40B Free say only that collected data may be used to improve the model (\"Big Pickle: During its free period, collected data may be used to improve the model.\"), and the NVIDIA free endpoints say use is logged for security and product-improvement purposes. Neither gives a period or a deletion commitment. Iceman Free, Tidepool Alpha Free, Seaglass Alpha Free and Flint 40B Free are stated separately below because their bullets add retention language."
-text_zh = "对象与语境：除 Iceman Free、Tidepool Alpha Free、Seaglass Alpha Free 与 Flint 40B Free 外的数据收集类免费模型只写收集的数据可能用于改进模型（Big Pickle 等），NVIDIA 免费端点只写使用会被记录（安全与改进 NVIDIA 产品）；这些都没有期限或删除承诺。Iceman Free、Tidepool Alpha Free、Seaglass Alpha Free 与 Flint 40B Free 另叙于下，因为它们的条目额外写了保留相关表述。"
+text = "Objects and context: the data-collecting free models other than Iceman Free, Tidepool Alpha Free, Seaglass Alpha Free, Tinsel Alpha Free, SubQ Savant 1.4 Free and Flint 40B Free say only that collected data may be used to improve the model (\"Big Pickle: During its free period, collected data may be used to improve the model.\"), and the NVIDIA free endpoints say use is logged for security and product-improvement purposes. Neither gives a period or a deletion commitment. Iceman Free, Tidepool Alpha Free, Seaglass Alpha Free, Tinsel Alpha Free, SubQ Savant 1.4 Free and Flint 40B Free are stated separately below because their terms add retention language."
+text_zh = "对象与语境：除 Iceman Free、Tidepool Alpha Free、Seaglass Alpha Free、Tinsel Alpha Free、SubQ Savant 1.4 Free 与 Flint 40B Free 外的数据收集类免费模型只写收集的数据可能用于改进模型（Big Pickle 等），NVIDIA 免费端点只写使用会被记录（安全与改进 NVIDIA 产品）；这些都没有期限或删除承诺。Iceman Free、Tidepool Alpha Free、Seaglass Alpha Free、Tinsel Alpha Free、SubQ Savant 1.4 Free 与 Flint 40B Free 另叙于下，因为它们的条款额外写了保留相关表述。"
 anchor = "opencode-zen-exceptions"
 
 [[product.retention.point]]
@@ -208,6 +243,21 @@ anchor = "opencode-zen-seaglass-exception"
 text = "Flint 40B Free adds an explicit period: \"Flint 40B Free: During its free period, collected data may be used to improve the model. Data is retained for 30 days.\" Because the tier groups models with different terms, retention is recorded as object=mixed / basis=undisclosed, with this 30-day carve-out stated separately."
 text_zh = "Flint 40B Free 另给出明确期限：「Flint 40B Free: During its free period, collected data may be used to improve the model. Data is retained for 30 days.」。由于本档聚合了期限不同的模型，保留仍记为 object=mixed / basis=undisclosed，并单独列出这条例外。"
 anchor = "opencode-zen-flint-30-days"
+
+[[product.retention.point]]
+text = "Tinsel Alpha Free exception: \"Tinsel Alpha Free: Not used for model training. Data is retained for 30 days.\" The object is the model's request data and the period is a stated 30 days; this is a fixed-period carve-out within a tier whose aggregate basis stays undisclosed because other free models state no period."
+text_zh = "Tinsel Alpha Free 例外：「Tinsel Alpha Free: Not used for model training. Data is retained for 30 days.」——对象是该模型的请求数据，期限为明确写出的 30 天；这是本档内的固定期限 carve-out，而本档整体 basis 仍为 undisclosed，因为其他免费模型没有给出期限。"
+anchor = "opencode-zen-tinsel-exception"
+
+[[product.retention.point]]
+text = "SubQ Savant 1.4 Free exception: \"SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.\" Requests are retained and may be reviewed for misuse detection, but no period or deletion commitment is stated, so this is another basis=undisclosed carve-out."
+text_zh = "SubQ Savant 1.4 Free 例外：「SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.」——请求会被保留并可能为检测滥用而审查，但没有期限或删除承诺，因此又是一条 basis=undisclosed 的例外。"
+anchor = "opencode-zen-subq-exception"
+
+[[product.retention.point]]
+text = "Batch context: \"Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.\" The object is both requests and results on the batch path; the period is an approximate upper bound (\"up to about 30 days\"), not a deletion commitment, and it applies regardless of the model's regular retention terms."
+text_zh = "批处理语境：「Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.」——对象是批处理路径上的请求与结果；期限是约数上限（「up to about 30 days」），不是删除承诺，且不取决于该模型常规请求的保留条款。"
+anchor = "opencode-zen-batches-30-days"
 
 [[product.retention.point]]
 text = "Contract layer: \"Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.\" For this tier the Console privacy exceptions (collected data used for improvement, Flint's 30-day retention, NVIDIA use logged) are the more specific statement."
@@ -234,8 +284,8 @@ mark = "yes"
 mode = "default"
 anchor = "opencode-zen-privacy"
 [[product.training.point]]
-text = "Scope limit: mark=yes / mode=default holds only for models outside the exception list in the same privacy section. The free models that collect data or are used for training (Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Flint 40B Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free) are Console models a team workspace can enable, so their posture is recorded in the separate \"Zen 数据收集模型\" tier, not in this row."
-text_zh = "适用范围限定：mark=yes / mode=default 只对隐私段例外清单以外的模型成立。会收集数据或用于训练模型的免费档（Big Pickle、Tidepool Alpha Free、Seaglass Alpha Free、Iceman Free、Flint 40B Free、Nemotron 3.5 Lightning Free、Nemotron 3.5 Super VL Free）都是团队工作区可启用的 Console 模型，其姿态记在「Zen 数据收集模型」档，不在本行。"
+text = "Scope limit: mark=yes / mode=default holds only for models outside the exception list in the same privacy section. The free models that collect data or are used for training (Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Tinsel Alpha Free, SubQ Savant 1.4 Free, Flint 40B Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free) are Console models a team workspace can enable, so their posture is recorded in the separate \"Zen 数据收集模型\" tier, not in this row."
+text_zh = "适用范围限定：mark=yes / mode=default 只对隐私段例外清单以外的模型成立。会收集数据或用于训练模型的免费档（Big Pickle、Tidepool Alpha Free、Seaglass Alpha Free、Iceman Free、Tinsel Alpha Free、SubQ Savant 1.4 Free、Flint 40B Free、Nemotron 3.5 Lightning Free、Nemotron 3.5 Super VL Free）都是团队工作区可启用的 Console 模型，其姿态记在「Zen 数据收集模型」档，不在本行。"
 anchor = "opencode-zen-exceptions"
 
 [[product.training.point]]
@@ -269,6 +319,11 @@ text = "A further exception in the same privacy section defers the Mistral model
 text_zh = "同一隐私段的另一条例外把 Mistral 模型的保留期限指向上游：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」Mistral Large 4 是工作区可启用的 Zen 端点；官方未自行给出保留期限，而是把期限指向第三方（Mistral）的政策。"
 anchor = "opencode-zen-mistral-exception"
 
+[[product.zdr.point]]
+text = "The same privacy section adds a batch carve-out that reaches even zero-retention models: \"Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.\" On a batch path there is therefore no zero retention even where regular requests have it; the docs state no separate zero-retention option for batches."
+text_zh = "同一隐私段新增适用于批处理的 carve-out，连常规零保留的模型也被覆盖：「Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.」因此在批处理路径上没有零保留，即使常规请求是零保留；文档没有为批处理另给零保留方案。"
+anchor = "opencode-zen-batches-30-days"
+
 [product.retention]
 object = "input_output"
 basis = "none"
@@ -293,6 +348,11 @@ text_zh = "Mistral 例外：「Mistral APIs: Prompts and other inputs are not us
 anchor = "opencode-zen-mistral-exception"
 
 [[product.retention.point]]
+text = "Batch context: \"Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.\" The object is both requests and results on the batch path; the period is an approximate upper bound (\"up to about 30 days\"), not a deletion commitment, and it applies regardless of the model's regular retention terms."
+text_zh = "批处理语境：「Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.」——对象是批处理路径上的请求与结果；期限是约数上限（「up to about 30 days」），不是删除承诺，且不取决于该模型常规请求的保留条款。"
+anchor = "opencode-zen-batches-30-days"
+
+[[product.retention.point]]
 text = "Contract layer (higher authority than the Zen docs): \"Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.\" The sentence is aimed at Third Party Model providers, so it does not settle retention on the Zen-hosted path."
 text_zh = "合同层（权威性高于 Zen 文档）：OpenCode 自称不保留你的 Content，同时把保留责任推给第三方模型商——「Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.」。该句针对 Third Party Models（BYOK/直连）路径，不覆盖 Zen 自身托管路径的保留。"
 anchor = "opencode-tos-retention"
@@ -315,8 +375,8 @@ mark = "yes"
 mode = "default"
 anchor = "opencode-zen-privacy"
 [[product.training.point]]
-text = "Scope limit: mark=yes / mode=default holds only for models outside the exception list in the same privacy section. The free models that collect data or are used for training (Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Flint 40B Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free) can be enabled in a workspace, so their posture is recorded in the separate \"Zen 数据收集模型\" tier, not in this row."
-text_zh = "适用范围限定：mark=yes / mode=default 只对隐私段例外清单以外的模型成立。会收集数据或用于训练模型的免费档（Big Pickle、Tidepool Alpha Free、Seaglass Alpha Free、Iceman Free、Flint 40B Free、Nemotron 3.5 Lightning Free、Nemotron 3.5 Super VL Free）可以在工作区启用，其姿态记在「Zen 数据收集模型」档，不在本行。"
+text = "Scope limit: mark=yes / mode=default holds only for models outside the exception list in the same privacy section. The free models that collect data or are used for training (Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Tinsel Alpha Free, SubQ Savant 1.4 Free, Flint 40B Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free) can be enabled in a workspace, so their posture is recorded in the separate \"Zen 数据收集模型\" tier, not in this row."
+text_zh = "适用范围限定：mark=yes / mode=default 只对隐私段例外清单以外的模型成立。会收集数据或用于训练模型的免费档（Big Pickle、Tidepool Alpha Free、Seaglass Alpha Free、Iceman Free、Tinsel Alpha Free、SubQ Savant 1.4 Free、Flint 40B Free、Nemotron 3.5 Lightning Free、Nemotron 3.5 Super VL Free）可以在工作区启用，其姿态记在「Zen 数据收集模型」档，不在本行。"
 anchor = "opencode-zen-exceptions"
 
 [[product.training.point]]
@@ -350,6 +410,11 @@ text = "A further exception in the same privacy section defers the Mistral model
 text_zh = "同一隐私段的另一条例外把 Mistral 模型的保留期限指向上游：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」Mistral Large 4 是工作区可启用的 Zen 端点；官方未自行给出保留期限，而是把期限指向第三方（Mistral）的政策。"
 anchor = "opencode-zen-mistral-exception"
 
+[[product.zdr.point]]
+text = "The same privacy section adds a batch carve-out that reaches even zero-retention models: \"Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.\" On a batch path there is therefore no zero retention even where regular requests have it; the docs state no separate zero-retention option for batches."
+text_zh = "同一隐私段新增适用于批处理的 carve-out，连常规零保留的模型也被覆盖：「Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.」因此在批处理路径上没有零保留，即使常规请求是零保留；文档没有为批处理另给零保留方案。"
+anchor = "opencode-zen-batches-30-days"
+
 [product.retention]
 object = "input_output"
 basis = "none"
@@ -372,6 +437,11 @@ anchor = "opencode-zen-mimo-free-feedback"
 text = "Mistral exception: \"Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.\" No period or deletion commitment is stated for Mistral requests — the period is deferred to Mistral's policy — so it is recorded as a carve-out from the upstream zero-retention default, not as a fixed term."
 text_zh = "Mistral 例外：「Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy.」——Mistral 请求没有给出期限或删除承诺，期限指向 Mistral 的政策，因此记为上游零保留默认之外的 carve-out，而不是任何固定期限。"
 anchor = "opencode-zen-mistral-exception"
+
+[[product.retention.point]]
+text = "Batch context: \"Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.\" The object is both requests and results on the batch path; the period is an approximate upper bound (\"up to about 30 days\"), not a deletion commitment, and it applies regardless of the model's regular retention terms."
+text_zh = "批处理语境：「Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention.」——对象是批处理路径上的请求与结果；期限是约数上限（「up to about 30 days」），不是删除承诺，且不取决于该模型常规请求的保留条款。"
+anchor = "opencode-zen-batches-30-days"
 
 [[product.retention.point]]
 text = "Contract layer (higher authority than the Zen docs): \"Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.\" The sentence is aimed at Third Party Model providers, so it does not settle retention on the Zen-hosted path."
@@ -563,6 +633,51 @@ topics = ["training", "retention", "zdr"]
 [anchor.selector]
 prefix = ""
 exact = "- Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with Mistral’s Data Retention Policy."
+suffix = ""
+
+[[anchor]]
+id = "opencode-zen-tinsel-exception"
+source_id = "81c406603eb0c1a6"
+topics = ["training", "retention", "zdr"]
+[anchor.selector]
+prefix = ""
+exact = "- Tinsel Alpha Free: Not used for model training. Data is retained for 30 days."
+suffix = ""
+
+[[anchor]]
+id = "opencode-zen-tinsel-free-model"
+source_id = "81c406603eb0c1a6"
+topics = ["training"]
+[anchor.selector]
+prefix = ""
+exact = "- Tinsel Alpha Free is a stealth model that’s free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model. It’s only available in certain regions."
+suffix = ""
+
+[[anchor]]
+id = "opencode-zen-subq-exception"
+source_id = "81c406603eb0c1a6"
+topics = ["training", "retention", "zdr"]
+[anchor.selector]
+prefix = ""
+exact = "- SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse."
+suffix = ""
+
+[[anchor]]
+id = "opencode-zen-subq-free-model"
+source_id = "81c406603eb0c1a6"
+topics = ["training"]
+[anchor.selector]
+prefix = ""
+exact = "- SubQ Savant 1.4 Free is free on OpenCode for a limited time, with its own daily request limit. Its provider does not use your data for model training."
+suffix = ""
+
+[[anchor]]
+id = "opencode-zen-batches-30-days"
+source_id = "81c406603eb0c1a6"
+topics = ["retention", "zdr"]
+[anchor.selector]
+prefix = ""
+exact = "- Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See Batch API data retention."
 suffix = ""
 
 [[anchor]]
