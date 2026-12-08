@@ -47,7 +47,7 @@ url = "https://www.alibabacloud.com/help/en/model-studio/regions/"
 fetch = "browser"
 channel = "developer_data"
 tier = "core"
-note = "国际站 Model Studio《Regions and service deployment scopes》（原《Regions and endpoints》，2026-11-06 快照改名；Updated at 2026-11-06 14:06:41）。覆盖 Singapore(ap-southeast-1)、Frankfurt(eu-central-1)、Tokyo(ap-northeast-1)、Hong Kong(cn-hongkong)、US Virginia(us-east-1)与 China (Beijing) 各 region 的接入点与数据存放位置；推理执行范围由 service deployment scope 决定的机制仍写明。2026-11-06 快照把 scope 对应关系从「For a complete list of regions and their supported service deployment scopes, go to the console.」改为指向六个地域子页：「For the service deployment scopes and access information for each region, see China (Beijing), Singapore, US (Virginia), Germany (Frankfurt), Japan (Tokyo), China (Hong Kong).」；并删除「China (Beijing) 和 Singapore 各仅支持一种服务部署范围，无需选择」一句，现只列 Germany (Frankfurt)、Japan (Tokyo)、China (Hong Kong)、US (Virginia) 通过 Workspaces 区分 scope。地域子页未纳入来源，本页不再单独说明 China (Beijing) 与 Singapore 的服务部署范围（推理执行地）。"
+note = "国际站 Model Studio《Region and service deployment scope》（原《Regions and endpoints》《Regions and service deployment scopes》，2026-12-08 快照改名；Updated at 2026-12-08 05:53:14）。覆盖 Singapore(ap-southeast-1)、Germany (Frankfurt)(eu-central-1)、Japan (Tokyo)(ap-northeast-1)、Hong Kong (China)(cn-hongkong)、US (Virginia)(us-east-1) 与 China (Beijing) 各 region 的接入点与数据存放位置；推理执行范围由 service deployment scope 决定的机制仍写明。2026-12-08 快照把「Regions determine…」改为「The region determines…」，endpoint 改称 access domain，并把 Singapore 列入用 Workspace 区分 service deployment scope 的地域：Singapore (International/Global)、Germany (Frankfurt) (Global/European Union)、Japan (Tokyo) (Global/Japan)、Hong Kong (China) (Global/Hong Kong (China))、US (Virginia) (Global/United States)；China (Beijing) 不在该列表，页面仍未单独说明其服务部署范围。地域子页未纳入来源。"
 
 [[product]]
 id = "api"
@@ -177,12 +177,13 @@ codes = ["selected"]
 anchor = "alibaba-regions-access-and-storage-location"
 
 [[product.processing_region.point]]
-text = "developer_data (high): the Regions documentation — \"Regions determine the access point and data storage location\", \"Request data is stored in that region.\", \"Your static data always remains in the selected region.\" — the storage location and access point are set by the selected region"
-text_zh = "developer_data(高):地域文档「Regions determine the access point and data storage location」「Request data is stored in that region.」「Your static data always remains in the selected region.」——数据存放地与接入点由所选 region 决定"
+text = "developer_data (high): the Regions documentation — \"The region determines the **access point and data storage location**\", \"the request data is stored in that region\", \"users' static data always remains in the selected region\" — the storage location and access point are set by the selected region"
+text_zh = "developer_data(高):地域文档「The region determines the access point and data storage location」「the request data is stored in that region」「users' static data always remains in the selected region」——数据存放地与接入点由所选 region 决定"
 
 [[product.processing_region.point]]
-text = "Where inference runs is set by the service deployment scope: \"Service deployment scope: Determines the **inference execution location**. If you have data compliance requirements, select a scope with specific geographic boundaries. Otherwise, select the Global scope for a larger inference resource pool.\" **Boundary (2026-11-06 update)**: the page no longer states which scope Singapore and China (Beijing) use — the sentence saying each supports only one service deployment scope (Chinese mainland for China (Beijing), International for Singapore) was removed; it now names only Germany (Frankfurt), Japan (Tokyo), China (Hong Kong) and US (Virginia) as regions that separate scopes through Workspaces. Contractual support: Product ToS §4.48.1(g)(viii) \"Member Content … will be transferred to, stored, and processed in the country where Alibaba Cloud, its affiliates, or its sub-contractors maintain facilities for Model Studio Service\", plus the customer's designation"
-text_zh = "推理执行地由 service deployment scope 决定:「Service deployment scope: Determines the **inference execution location**. If you have data compliance requirements, select a scope with specific geographic boundaries. Otherwise, select the Global scope for a larger inference resource pool.」**边界(2026-11-06 更新)**:页面不再说明 Singapore 与 China (Beijing) 使用哪种 scope——原「两地域各仅支持一种服务部署范围(Beijing 为中国大陆、Singapore 为 International),无需选择」的句子已删除;现只列 Germany (Frankfurt)、Japan (Tokyo)、China (Hong Kong)、US (Virginia) 通过 Workspaces 区分 scope。合同佐证:Product ToS §4.48.1(g)(viii)「Member Content … will be transferred to, stored, and processed in the country where Alibaba Cloud, its affiliates, or its sub-contractors maintain facilities for Model Studio Service」+ 客户指定"
+text = "Where inference runs is set by the service deployment scope: \"Service deployment scope: determines **where inference runs**. If you have data compliance requirements, choose a deployment scope with a specific geographic boundary; if you have no compliance requirements, choose the Global deployment scope (with a larger inference resource pool).\" **Boundary (2026-12-08 update)**: the page now lists Singapore, Germany (Frankfurt), Japan (Tokyo), Hong Kong (China) and the United States (Virginia) as regions that use Workspaces to separate service deployment scopes, naming Singapore (International/Global); China (Beijing) is not in that list, so the page still does not state its service deployment scope. The earlier sentence saying China (Beijing) and Singapore each support only one scope is no longer present. Contractual support: Product ToS §4.48.1(g)(viii) \"Member Content … will be transferred to, stored, and processed in the country where Alibaba Cloud, its affiliates, or its sub-contractors maintain facilities for Model Studio Service\", plus the customer's designation"
+text_zh = "推理执行地由 service deployment scope 决定:「Service deployment scope: determines **where inference runs**. If you have data compliance requirements, choose a deployment scope with a specific geographic boundary; if you have no compliance requirements, choose the Global deployment scope (with a larger inference resource pool).」**边界(2026-12-08 更新)**:页面现把 Singapore、Germany (Frankfurt)、Japan (Tokyo)、Hong Kong (China)、United States (Virginia) 列为通过 Workspaces 区分 service deployment scope 的地域,其中 Singapore 为 International/Global;China (Beijing) 不在该列表,页面仍未单独说明其服务部署范围。原「China (Beijing) 与 Singapore 各仅支持一种 scope」一句已不在正文。合同佐证:Product ToS §4.48.1(g)(viii)「Member Content … will be transferred to, stored, and processed in the country where Alibaba Cloud, its affiliates, or its sub-contractors maintain facilities for Model Studio Service」+ 客户指定"
+anchor = "alibaba-regions-service-deployment-scope"
 
 [[product.processing_region.point]]
 text = "DPA §6.1「You decide where to store Data (Selected Region)」"
@@ -641,16 +642,16 @@ topics = ["processing_region"]
 
 [anchor.selector]
 prefix = """
-that meet your data storage and inference location requirements. Then choose an endpoint for that region.
+storage location and inference scope requirements, and then select the access domain of that region.
 
-## How regions and service deployment scopes differ
+## Differences between region and service deployment scope
 
 """
-exact = "Regions determine the **access point and data storage location**."
+exact = "The region determines the **access point and data storage location**."
 suffix = """
- Choose a nearby region to reduce latency.
+ Choosing a nearby region reduces latency.
 
-*   Service depl"""
+- Service deployment scope: determines"""
 
 [[anchor]]
 id = "alibaba-regions-request-data-stored"
@@ -658,11 +659,11 @@ source_id = "7452310982de6078"
 topics = ["processing_region"]
 
 [anchor.selector]
-prefix = " a request to the selected **region** through the endpoint. "
-exact = "Request data is stored in that region."
+prefix = "The application sends the request to the selected **region** through the access domain, and "
+exact = "the request data is stored in that region"
 suffix = """
 
-2.   The region forwards the request to inference nodes wit"""
+2. The access region forwards the request to inference nodes"""
 
 [[anchor]]
 id = "alibaba-regions-static-data-stays"
@@ -670,9 +671,16 @@ source_id = "7452310982de6078"
 topics = ["processing_region"]
 
 [anchor.selector]
-prefix = " region for storage and then sent back to your application. "
-exact = "Your static data always remains in the selected region."
-suffix = """
+prefix = "3. The inference result returns to the access region for storage and is then returned to the application ("
+exact = "users' static data always remains in the selected region"
+suffix = ")."
 
+[[anchor]]
+id = "alibaba-regions-service-deployment-scope"
+source_id = "7452310982de6078"
+topics = ["processing_region"]
 
-![Image 1: image](https://help-static-aliyun-doc.aliyuncs."""
+[anchor.selector]
+prefix = ""
+exact = "The **Singapore, Germany (Frankfurt), Japan (Tokyo), Hong Kong (China), and United States (Virginia)** regions use **Workspace** to differentiate service deployment scopes."
+suffix = " Before you start making calls, go to the Workspaces page to create a workspace and select a service deployment scope: Singapore (International/Global)"
