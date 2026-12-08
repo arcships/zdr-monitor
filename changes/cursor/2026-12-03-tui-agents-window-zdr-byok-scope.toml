@@ -1,0 +1,20 @@
+provider = "cursor"
+dimensions = ["zdr"]
+direction = "clarified"
+observed_at = "2026-12-03"
+source_id = "bef6bc0f45f77258"
+summary_zh = """
+企业数据治理文档更新（快照 PR #1686，Last updated December 3, 2026）。页首导语由「On the other surface: the Grok Build TUI's guarantee is Zero Data Retention, enforced at the team level. The enterprise overview compares the two.」扩写为「On the other surface: the Grok Build TUI's guarantee is Zero Data Retention, enforced at the team level, so no prompts, code, or responses persist at the inference layer. In the Agents Window, Privacy Mode is a team setting, on by default for Enterprise, that routes requests under zero-data-retention agreements with model providers. Neither covers requests sent with your own API keys.」
+
+新增内容直接涉及 zdr：把 TUI 的团队级 ZDR 明确到「inference layer 不留存 prompts、code、responses」，新增 Agents Window 的 Privacy Mode 团队设置说明（Enterprise 默认开启，请求走模型提供商的 ZDR 协议），并明确这两种 surface 的 ZDR 保证都不覆盖自带 API key（BYOK）的请求。
+
+不改变任何档位的结论字段。providers/cursor.toml 没有 TUI / Agents Window 的独立档位；Teams / Enterprise 的 zdr 已是 yes/default，依据仍是 Privacy Mode 与模型提供商的 ZDR 协议；个人档关于 BYOK 适用上游自己政策的说明已存在于 data-use 来源的 zdr 说明中。同次快照其余改动是导航新增「Teams vs Enterprise」「Controls by surface」、把「Admin & Ent」改为「Teams & Enterprise」，以及页尾日期由 December 1 改为 December 3，均与五个维度无关。
+"""
+summary_en = """
+The enterprise data governance page was updated (snapshot PR #1686, Last updated December 3, 2026). The opening sentence changed from "On the other surface: the Grok Build TUI's guarantee is Zero Data Retention, enforced at the team level. The enterprise overview compares the two." to "On the other surface: the Grok Build TUI's guarantee is Zero Data Retention, enforced at the team level, so no prompts, code, or responses persist at the inference layer. In the Agents Window, Privacy Mode is a team setting, on by default for Enterprise, that routes requests under zero-data-retention agreements with model providers. Neither covers requests sent with your own API keys."
+
+The addition is directly zdr-related: it makes the TUI's team-level ZDR explicit down to "no prompts, code, or responses persist at the inference layer", adds an Agents Window statement that Privacy Mode is a team setting on by default for Enterprise and routes requests under model providers' ZDR agreements, and states that neither guarantee covers requests sent with your own API key (BYOK).
+
+No tier verdict field changes. providers/cursor.toml has no separate TUI or Agents Window tier; Teams/Enterprise zdr is already yes/default on Privacy Mode plus the model providers' ZDR agreements; the individual tier's note that BYOK follows the upstream provider's policy already comes from the data-use source. The rest of this snapshot is navigation additions ("Teams vs Enterprise", "Controls by surface"), "Admin & Ent" renamed to "Teams & Enterprise", and the footer date moving from December 1 to December 3, all unrelated to the five dimensions.
+"""
+issue = "https://github.com/arcships/zdr-monitor/issues/1688"
