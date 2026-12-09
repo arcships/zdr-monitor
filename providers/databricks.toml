@@ -27,7 +27,7 @@ note = "Foundation Model APIs compliance and security 页（2026-11-19 版）。
 url = "https://docs.databricks.com/aws/en/machine-learning/model-serving/"
 channel = "developer_data"
 tier = "core"
-note = "Model Serving 官方文档（2026-09-11 版）。本家 retention/zdr 最实质的文档层来源：Data retention 节给出容器构建日志 ≤30 天、指标 ≤14 天、FM APIs 输入输出为防滥用可临时处理存储最多 30 天且与工作区同区域；Partner model provider data retention 节说明伙伴 provider 可能为安全目的保留，并分别列出 OpenAI（gpt-5.5 及以后，分类器判定违规的 coding/routing 客户内容）与 Anthropic（Fable 5 及以后 Mythos 类，全部客户）的保留例外；Security 节写明 paid accounts 下 Model Serving 不使用输入输出训练任何模型或改进任何 Databricks 服务；并确认 FM APIs 属 Designated Service。"
+note = "Model Serving 官方文档（2026-12-08 版）。本家 retention/zdr 最实质的文档层来源：Data retention 节给出容器构建日志 ≤30 天、指标 ≤14 天、FM APIs 输入输出为防滥用可临时处理存储最多 30 天且与工作区同区域；Partner model provider data retention 节说明伙伴 provider 可能为安全目的保留，并分别列出 OpenAI（gpt-5.5 及以后，分类器判定违规的 coding/routing 客户内容）与 Anthropic（Fable 5 及以后 Mythos 类，全部客户）的保留例外；Security 节写明 paid accounts 下 Model Serving 不使用输入输出训练任何模型或改进任何 Databricks 服务；并确认 FM APIs 属 Designated Service。2026-12-08 版在 Anthropic data retention 节新增：经 Anthropic EFS 项目批准的客户可在 Claude Fable 5.1 / 5.2 上改用零保留模型 system.ai.claude-fable-5-1-pre-efs-zdr / system.ai.claude-fable-5-2-pre-efs-zdr，Anthropic 不保留发送给这些模型的数据；范围限这两个 Anthropic 模型且需 EFS 批准，其余伙伴保留条款逐字未变。"
 
 [[source]]
 url = "https://docs.databricks.com/aws/en/resources/databricks-geos"
@@ -106,10 +106,15 @@ anchor = "serving-fmapi-abuse-retention"
 text_zh = "见顶层 zdr：docs 明文保留 → 无默认零保留"
 
 [[product.zdr.point]]
-text_zh = "无 ZDR 开关或申请渠道"
+text_zh = "无通用的 ZDR 开关或申请渠道；唯一限定例外见下条。"
 
 [[product.zdr.point]]
-text_zh = "博客/answers 站的 ZDR 表述为营销级，重查后判非矛盾（时效不同：均早于现行 docs 版本 2026-09-11），已判 drop。"
+text = "Customers approved for Anthropic's Enterprise Frontier Safeguards (EFS) program can avoid this retention for Claude Fable 5.1 and 5.2 by using the zero data retention models"
+text_zh = "限定例外（2026-12-08 新增）：EFS 批准的客户在 Claude Fable 5.1 / 5.2 上改用零保留模型后，Anthropic 不保留发送给这些模型的数据。该例外只覆盖 Anthropic 一跳与这两个模型，不覆盖 Databricks 自身为防滥用对输入输出的处理存储（本档主锚点），也不覆盖其他模型，故本档仍记 no。"
+anchor = "serving-anthropic-efs-zdr-models"
+
+[[product.zdr.point]]
+text_zh = "博客/answers 站的 ZDR 表述为营销级，重查后判非矛盾（时效不同：均早于现行 docs 版本 2026-12-08），已判 drop。"
 
 [product.retention]
 days = 30
@@ -224,10 +229,15 @@ mark = "no"
 anchor = "serving-partner-provider-retention"
 
 [[product.zdr.point]]
-text_zh = "伙伴 provider 明文可保留（安全目的）→ 该档零保留不成立。官方博客称 Kimi K3 有「comprehensive ZDR coverage」、answers 站称「providers do not retain prompts or responses」，但同一 docs 页的伙伴保留条款与之表述不一致，重查后判非矛盾（时效不同：两份营销表述 2026-08-06 / 2026-08-27 均早于现行 docs 版本 2026-09-11，属旧版，已判 drop）"
+text_zh = "伙伴 provider 明文可保留（安全目的）→ 该档零保留不成立。官方博客称 Kimi K3 有「comprehensive ZDR coverage」、answers 站称「providers do not retain prompts or responses」，但同一 docs 页的伙伴保留条款与之表述不一致，重查后判非矛盾（时效不同：两份营销表述 2026-08-06 / 2026-08-27 均早于现行 docs 版本 2026-12-08，属旧版，已判 drop）"
 
 [[product.zdr.point]]
 text_zh = "且 docs 是 developer_data 级、营销页是 official_blog 级，按优先级取 docs。"
+
+[[product.zdr.point]]
+text = "Customers approved for Anthropic's Enterprise Frontier Safeguards (EFS) program can avoid this retention for Claude Fable 5.1 and 5.2 by using the zero data retention models `system.ai.claude-fable-5-1-pre-efs-zdr` and `system.ai.claude-fable-5-2-pre-efs-zdr`. Anthropic doesn't retain data sent to these models"
+text_zh = "有限零保留路径（2026-12-08 新增）：经 Anthropic EFS 项目批准的客户，可在 Claude Fable 5.1 / 5.2 上改用零保留模型（system.ai.claude-fable-5-1-pre-efs-zdr、system.ai.claude-fable-5-2-pre-efs-zdr），Anthropic 不保留发送给这些模型的数据。范围仅限这两个 Anthropic 模型且需 EFS 批准；不覆盖 OpenAI 或其他 Anthropic 模型，也不改变 Databricks 自身为防滥用最多 30 天的处理存储，故本档 zdr 仍记 no，不据此改 mark。"
+anchor = "serving-anthropic-efs-zdr-models"
 
 [product.retention]
 object = "input_output"
@@ -258,6 +268,11 @@ anchor = "serving-openai-safety-retention"
 text = "For Anthropic's Fable 5 and future Mythos-class models, all customers are subject to data retention for safety purposes"
 text_zh = "Anthropic：Fable 5 及后续 Mythos 类模型，全部客户均受安全保留约束，期限指向 Anthropic 自身保留实践页（Databricks 未量化）。"
 anchor = "serving-anthropic-safety-retention"
+
+[[product.retention.point]]
+text = "Anthropic doesn't retain data sent to these models"
+text_zh = "对象：发送给上述零保留模型的请求数据；范围：EFS 批准的 Claude Fable 5.1 / 5.2。这是 Anthropic 一跳的明确不保留承诺；其余伙伴模型仍按上句为安全目的保留且期限未披露，Databricks 一跳的 30 天上限也不受影响，故本档 basis 仍为 undisclosed。"
+anchor = "serving-anthropic-efs-zdr-models"
 
 [[product.retention.point]]
 text_zh = "按多跳规则：任一跳更弱则全链更弱。伙伴侧保留期限未披露，故本档保留期记「未公布期限」（basis=undisclosed），不得按 Databricks 一跳的「30 天」陈述——30 天只覆盖 Databricks 这一跳，verdict 不再记 days。"
@@ -949,6 +964,23 @@ prefix = """
 """
 exact = "For Anthropic's Fable 5 and future Mythos-class models, all customers are subject to data retention for safety purposes"
 suffix = ", as described in Anthropic's [data retention practices](htt"
+
+[[anchor]]
+id = "serving-anthropic-efs-zdr-models"
+source_id = "bfbf9112e39762dd"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+prefix = """
+as described in Anthropic's data retention practices.
+
+"""
+exact = "Customers approved for Anthropic's Enterprise Frontier Safeguards (EFS) program can avoid this retention for Claude Fable 5.1 and 5.2 by using the zero data retention models `system.ai.claude-fable-5-1-pre-efs-zdr` and `system.ai.claude-fable-5-2-pre-efs-zdr`. Anthropic doesn't retain data sent to these models"
+suffix = """
+. See Anthropic Claude Fable 5.2 and Anthropic Claude Fable 5.1.
+
+## Additional resources
+"""
 
 [[anchor]]
 id = "serving-fmapi-designated-service"
