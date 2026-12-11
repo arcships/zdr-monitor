@@ -27,13 +27,19 @@ note = "《Baseten Data Processing Addendum》（页内 Last Updated: September 
 url = "https://www.baseten.co/security-practices/"
 channel = "contract"
 tier = "core"
-note = "《Baseten Security Practices》，页内标注 Last Updated: November 12, 2026，§首段自述「incorporated into the Baseten Terms and Conditions」，Terms §2.5 与 §12.9 亦将其纳入协议并优先于正文——因此与合同同级，不是营销页。这是 zdr 与 retention 的权威来源：ZERO DATA RETENTION 一节的 ZDR 范围句指向其下列表，按产品线分列 Model APIs / Dedicated Inference / Asynchronous Inference（并注明异步推理是 Dedicated Inference 的可选功能），另给出审计日志留存、终止后 30 天取回期、备份残余、部署形态与区域约束；Customer Model Weights 已从该清单移入 DATA RETENTION 的「Dedicated Inference (non-input/output data)」段。DATA RETENTION 一节单列 Training（含 Loops 与 Serverless Loops，写明请求/输出/checkpoint 的保留）与 Baseten Sandboxes。"
+note = "《Baseten Security Practices》，页内标注 Last Updated: December 10, 2026，§首段自述「incorporated into the Baseten Terms and Conditions」，Terms §2.5 与 §12.9 亦将其纳入协议并优先于正文——因此与合同同级，不是营销页。本版把产品级 ZDR 条款移入新设的《Zero Data Retention Policy》（Security Practices 的「Retention of Customer Content」一节将其纳入并构成其一部分）：Security Practices 只保留 ZDR 含义、运行 ZDR 的产品类型概述与「Products that Require Retention」（Training、Baseten Sandboxes），并给出审计日志留存（最多 4 年，且设计为不采集 Model Inputs/Outputs）、终止后 30 天取回期、备份残余、部署形态与区域约束。产品级 ZDR 默认档、异步保留、KV Cache 与 Model Weights 的具体口径见下一条 ZDR Policy 来源。"
+
+[[source]]
+url = "https://www.baseten.co/zdr-policy"
+channel = "contract"
+tier = "core"
+note = "《Baseten Zero Data Retention Policy》（页内 Last Updated: December 9, 2026）。Security Practices 的「Retention of Customer Content」一节明确将其纳入并构成 Security Practices 的一部分（Security Practices 又经 Terms §2.5/§12.9 纳入协议），因此与合同同级。定义 ZDR（含对 Dedicated Inference 的 Model Weights），点名 Model APIs 与 Dedicated Inference 默认运行 ZDR，把 Training 与 Baseten Sandboxes 列为不能运行 ZDR，并给出 Asynchronous Inference 默认 10 分钟/可选 72 小时、KV Cache 与 Model Weights 的默认不持久化及客户可选配置，以及客户修改默认 ZDR 配置的方式。"
 
 [[source]]
 url = "https://www.baseten.co/terms-and-conditions/"
 channel = "contract"
 tier = "core"
-note = "Baseten Labs, Inc. 主服务协议《Terms and Conditions》（Legal Hub 标 Last updated September 15, 2026；正文无生效日，日期取自 Legal Hub）。覆盖全部产品档位（§“Services” 定义为 Baseten 推理平台，含 deployment/optimization/orchestration/monitoring/training 与基础设施服务），对 Customer Models（客户自部署模型）与 Third-Party Products（Model Labs 模型）一并适用。§6.3 是 training 的合同层权威；§2.1 是 role 的自认条款；§2.5 是 ZDR 的合同层定义（把 Security Practices 的 ZDR 姿态转成合同义务）；§7.4 是终止后取回/删除；§6.4/§6.6 是「平台改进」的边界。§12.9 明确 Security Practices、DPA、SLA 均属协议组成部分并优先于正文。"
+note = "Baseten Labs, Inc. 主服务协议《Terms and Conditions》（Legal Hub 标 Last updated September 15, 2026；正文无生效日，日期取自 Legal Hub）。覆盖全部产品档位（§“Services” 定义为 Baseten 推理平台，含 deployment/optimization/orchestration/monitoring/training 与基础设施服务），对 Customer Models（客户自部署模型）与 Third-Party Products（Model Labs 模型）一并适用。§6.3 是 training 的合同层权威；§2.1 是 role 的自认条款；§2.5 是 ZDR 的合同层挂钩（把 Security Practices 指定的 ZDR 默认配置转成合同义务；2026-12 版由直接 no-log/no-save 改为按 Security Practices 的 ZDR 配置执行）；§7.4 是终止后取回/删除；§6.4/§6.6 是「平台改进」的边界。§12.9 明确 Security Practices、DPA、SLA 均属协议组成部分并优先于正文。"
 
 [[product]]
 id = "api"
@@ -51,8 +57,8 @@ text = "Same as the top level: Terms §6.3 covers Customer Content, \"including 
 text_zh = "同顶层：Terms §6.3 覆盖 Customer Content（含 Customer Models、Model Outputs、inference logs）"
 
 [[product.training.point]]
-text = "The \"Model APIs\" entry in the Security Practices states in the same paragraph that a ZDR posture applies to all model inputs or outputs. For the third-party model tier the vendor's supplemental Model Labs terms (SML) are cited as saying that customer content, prompts and request-level logs included, is not forwarded to the Model Lab — that document is not declared as a [[source]] in this file and has no snapshot, so it is recorded here as a sourcing gap and not as an anchor."
-text_zh = "Security Practices「Model APIs」条目同段即声明对全部 model inputs or outputs 持 ZDR。第三方模型档另有厂商的 Model Labs 补充条款（SML）：不向 Model Lab 转发客户内容（含 prompt 与请求级日志）；该文档尚未在本文件登记为 [[source]]、也没有快照，故记为溯源缺口，不作为锚点。"
+text = "The ZDR Policy names Model APIs as running in ZDR configurations by default, with ZDR defined over Model Inputs and Model Outputs; this complements but is not itself a training representation. For the third-party model tier the vendor's supplemental Model Labs terms (SML) are cited as saying that customer content, prompts and request-level logs included, is not forwarded to the Model Lab — that document is not declared as a [[source]] in this file and has no snapshot, so it is recorded here as a sourcing gap and not as an anchor."
+text_zh = "ZDR Policy 点名 Model APIs 默认运行 ZDR 配置，ZDR 定义覆盖 Model Inputs 与 Model Outputs；这补充了训练维度，但本身不是训练维度的表述。第三方模型档另有厂商的 Model Labs 补充条款（SML）：不向 Model Lab 转发客户内容（含 prompt 与请求级日志）；该文档尚未在本文件登记为 [[source]]、也没有快照，故记为溯源缺口，不作为锚点。"
 
 [[product.training.point]]
 text = "Boundary of the no-training commitment: \"Usage Information\" is technical and operational telemetry about the use and performance of the Services (latency, throughput, error rates, utilization, feature usage data), and §1 defines Customer Content to exclude it — so it is not the customer's inference inputs or outputs. Baseten may use it to operate, maintain, secure and improve the Services; beyond the direct operation of the customer's workloads, analytics, benchmarking and product development are allowed only in aggregated or de-identified form that cannot reasonably be used to identify Customer or to reveal Customer Content."
@@ -67,38 +73,46 @@ anchor = "baseten-tos-6-4-usage-information-limit"
 [product.zdr]
 mark = "yes"
 mode = "default"
-anchor = "baseten-security-practices-model-apis-zdr"
+anchor = "baseten-zdr-policy-model-apis-dedicated-default"
 
 [[product.zdr.point]]
-text = "This product is named in the Security Practices as operating under a ZDR posture for all model inputs or outputs, and ZDR is the default configuration (no application required)."
-text_zh = "该产品被 Security Practices 点名为对全部 model inputs or outputs 持 ZDR 姿态，且 ZDR 是默认配置（无需申请）。"
+text = "The ZDR Policy names Model APIs, together with Dedicated Inference, as running in ZDR configurations by default; ZDR is therefore the default for this product, with no application required."
+text_zh = "ZDR Policy 点名 Model APIs 与 Dedicated Inference 默认运行在 ZDR 配置下；本档因此默认即 ZDR，无需申请。"
 
 [[product.zdr.point]]
-text = "Scope limit on the ZDR commitment: Baseten is not in breach of these Security Practices (including the ZDR commitments) where logging, retention, storage, access, use or disclosure of Customer Content arises from (a) configurations, settings or deployment choices made by a customer or its authorized users; (b) model runtime code, packages, dependencies or other software provided or selected by a customer, including any vulnerability or compromise latent in a Customer Model or its supply chain; (c) a customer's election to enable any Third-Party Product; or (d) actions taken at a customer's written direction. This is an exception defining the scope of the commitment, not a withdrawal of it; mark stays yes."
-text_zh = "ZDR 承诺的适用边界（例外，非撤销）：若 Customer Content 的 logging、retention、storage、access、use 或 disclosure 源于 (a) 客户或其授权用户所作的配置、设置或部署选择；(b) 客户提供或选用的 model runtime code、packages、dependencies 等软件（含 Customer Model 或其供应链中的潜在漏洞）；(c) 客户自行开启任何 Third-Party Product；或 (d) 按客户书面指示采取的行动，则不构成 Baseten 违反 Security Practices（含 ZDR 承诺）。mark 仍为 yes。"
+text = "Contract hook: Terms §2.5 provides that certain products and features are designated in the Security Practices as running in ZDR configurations by default, and that Baseten will operate each such product and feature in accordance with its applicable ZDR configuration."
+text_zh = "合同层挂钩：Terms §2.5 规定，Security Practices 中被指定为默认运行 ZDR 配置的产品与功能，Baseten 将按其适用的 ZDR 配置运行。"
+anchor = "baseten-tos-2-5-zdr-posture"
+
+[[product.zdr.point]]
+text = "Scope limit on the ZDR commitment: Baseten is not in breach of these Security Practices (including with respect to ZDR configurations) to the extent that logging, retention, storage, access, use or disclosure of Customer Content arises from (a) configurations, settings or deployment choices made by a customer or its authorized users, including any customer election to modify a default ZDR configuration; (b) Model Code, packages, dependencies or other software provided or selected by a customer (other than software provided by Baseten as part of the Services), including any logging initiated by such code or software and any vulnerability or compromise latent in a Customer Model or its supply chain; (c) a customer's election to enable any Third-Party Product; or (d) actions taken at a customer's written direction. This is an exception defining the scope of the commitment, not a withdrawal of it; mark stays yes."
+text_zh = "ZDR 承诺的适用边界（例外，非撤销）：若 Customer Content 的 logging、retention、storage、access、use 或 disclosure 源于 (a) 客户或其授权用户所作的配置、设置或部署选择（含客户选择修改默认 ZDR 配置）；(b) 客户提供或选用的 Model Code、packages、dependencies 等软件（不含 Baseten 作为服务提供的软件），含该等代码或软件发起的 logging，以及 Customer Model 或其供应链中的潜在漏洞或失陷；(c) 客户自行开启任何 Third-Party Product；或 (d) 按客户书面指示采取的行动，则不构成 Baseten 违反 Security Practices（含 ZDR 配置）。mark 仍为 yes。"
 anchor = "baseten-security-practices-customer-controlled-factors"
 
 [[product.zdr.point]]
-text = "ZDR configuration is changeable at the customer's election: customers may elect to enable logging, traffic recording, retention, abuse monitoring or other changes to the applicable ZDR configuration for their workloads by written notice, and Baseten will promptly implement requested changes whenever technically supported for the applicable Service; where it cannot, it must promptly notify the customer with an explanation. This is what mode=default means here — a default the customer can have changed — and it does not mean Baseten may rewrite the default on its own."
-text_zh = "ZDR 配置可依客户选择变更：客户可书面选择开启 logging、traffic recording、retention、abuse monitoring 或对其负载适用的 ZDR 配置作其他变更，Baseten 在适用服务技术上支持时即迅速实现，不可实现时须迅速通知并说明原因。这解释了本档 mode=default 的成色——默认值可由客户选择改写——不等于厂商可自行变更默认值。"
-anchor = "baseten-security-practices-zdr-config-changes"
+text = "ZDR configuration is changeable at the customer's election: the ZDR Policy allows a customer, depending on the product or feature, to modify the default ZDR configuration for its workloads, either through configuration selections available within the products or by written request to Baseten — for example to enable logging, traffic recording, retention or abuse monitoring. Where technically supported, Baseten will provide reasonable assistance to implement the change; where it is not, Baseten will promptly notify the customer with an explanation. This is what mode=default means here — a default the customer can have changed — and it does not mean Baseten may rewrite the default on its own."
+text_zh = "ZDR 配置可依客户选择变更：ZDR Policy 允许客户视产品或功能，通过产品内配置选项或书面请求修改其负载的默认 ZDR 配置，例如开启 logging、traffic recording、retention 或 abuse monitoring。技术上支持时，Baseten 将提供合理协助实施；不支持时，Baseten 将迅速通知客户并说明原因。这解释了本档 mode=default 的成色——默认值可由客户选择改写——不等于厂商可自行变更默认值。"
+anchor = "baseten-zdr-policy-modify-default"
 
 [product.retention]
 object = "input_output"
 basis = "none"
-anchor = "baseten-security-practices-model-apis-zdr"
+anchor = "baseten-zdr-policy-zdr-definition"
 
 [[product.retention.point]]
-text = "Security Practices「Model APIs」：Baseten will not store, retain, or otherwise make a persistent copy of model inputs or outputs during a customer's use of the Model APIs"
+text = "ZDR Policy「Model APIs」：Model APIs runs in a ZDR configuration by default, and ZDR means Baseten does not log, record, or store Model Inputs or Model Outputs to persistent storage after the processing required to serve the applicable request."
+text_zh = "ZDR Policy「Model APIs」：Model APIs 默认运行 ZDR 配置；ZDR 指 Baseten 不在为服务请求所需处理之后，把 Model Inputs 或 Model Outputs log、record 或 store 到持久存储。"
+anchor = "baseten-zdr-policy-zdr-definition"
 
 [[product.retention.point]]
-text = "The same section defines ZDR as (a) not logging, recording or storing inference inputs or outputs, and (b) not saving inference inputs or outputs to persistent storage (hard disk, SSD, cloud storage, database) after real-time processing."
-text_zh = "同节把 ZDR 定义为 (a) 不 log/record/store inference inputs or outputs、(b) 不在实时处理之后把 inference inputs or outputs 保存到持久存储（硬盘、SSD、云存储、数据库）。"
+text = "The ZDR Policy defines ZDR as (a) not logging, recording or storing Model Inputs or Model Outputs to persistent storage (e.g. hard drives, solid-state drives, cloud storage, databases) after the processing required to serve the applicable request, and (b) in the case of Dedicated Inference, not storing Model Weights to persistent storage after the loading required to serve inference requests."
+text_zh = "ZDR Policy 把 ZDR 定义为 (a) 不在为服务请求所需处理之后，把 Model Inputs 或 Model Outputs log/record/store 到持久存储（如硬盘、SSD、云存储、数据库）；(b) 对 Dedicated Inference，不在为服务推理请求所需加载之后把 Model Weights 存入持久存储。"
+anchor = "baseten-zdr-policy-zdr-definition"
 
 [[product.retention.point]]
-text = "Async exception: the Security Practices describe Asynchronous Inference as an elective feature of Dedicated Inference — not a separate Model APIs product — so it does not apply to this tier. Where a Dedicated Inference customer enables it, model inputs get temporarily stored and queued for the duration of the request, can stay in queue for up to 72 hours before being processed and then deleted, and Model Outputs are not stored. The 72 hours is an upper bound."
-text_zh = "异步例外：Security Practices 现把 Asynchronous Inference 描述为 Dedicated Inference 的可选功能，而非独立的 Model APIs 产品，故不适用于本档。Dedicated Inference 客户启用时，模型输入在请求期间被暂存排队，最多 72 小时后处理并删除，且不存 Model Outputs；72 小时是上限。"
-anchor = "baseten-security-practices-async-72h"
+text = "Async exception: the ZDR Policy describes Asynchronous Inference as an elective feature of Dedicated Inference — not a separate Model APIs product — so it does not apply to this tier. Where a Dedicated Inference customer enables it, Model Inputs get temporarily stored and queued for the duration of the request, remain in queue for up to ten (10) minutes by default, or up to seventy-two (72) hours if the customer elects a longer period, and are automatically deleted once processed or when the period expires; Model Outputs are not stored. The 10-minute period is the default upper bound; 72 hours applies only where the customer opts into a longer period."
+text_zh = "异步例外：ZDR Policy 把 Asynchronous Inference 描述为 Dedicated Inference 的可选功能，而非独立的 Model APIs 产品，故不适用于本档。Dedicated Inference 客户启用时，Model Inputs 在请求期间被暂存排队，默认最多 10 分钟、客户选择更长期限时最多 72 小时，处理完成或期限届满即自动删除；不存 Model Outputs。10 分钟是默认上限，72 小时仅在客户选择更长期限时适用。"
+anchor = "baseten-zdr-policy-async-10min-72h"
 
 [[product.retention.point]]
 text = "Multi-hop caveat on this tier: Baseten Model APIs is where Third-Party Products are made available through managed API endpoints, and if a customer connects or enables Third-Party Products for use with the Services, the providers of those products may have access to Customer Content in connection with the interoperation, and Baseten will not be responsible for any use, disclosure, modification or deletion of Customer Content by them (Terms §4.4). The retention position above therefore covers only Baseten's own hop."
@@ -159,51 +173,60 @@ anchor = "baseten-tos-6-4-usage-information-limit"
 [product.zdr]
 mark = "yes"
 mode = "default"
-anchor = "baseten-security-practices-dedicated-inference-zdr"
+anchor = "baseten-zdr-policy-model-apis-dedicated-default"
 
 [[product.zdr.point]]
-text = "This product is named as operating under a ZDR posture for Customer Model inputs or outputs"
-text_zh = "该产品被点名对 Customer Model inputs or outputs 持 ZDR 姿态"
+text = "The ZDR Policy names Dedicated Inference, together with Model APIs, as running in ZDR configurations by default; for Dedicated Inference the ZDR definition covers Customer Model inputs and outputs (Model Inputs/Model Outputs) and Model Weights."
+text_zh = "ZDR Policy 点名 Dedicated Inference 与 Model APIs 默认运行在 ZDR 配置下；对 Dedicated Inference，ZDR 定义同时覆盖 Customer Model 的输入输出（Model Inputs/Model Outputs）与 Model Weights。"
 
 [[product.zdr.point]]
-text = "ZDR is the default configuration."
-text_zh = "ZDR 是默认配置。"
+text = "ZDR is the default configuration; no application is required."
+text_zh = "ZDR 是默认配置，无需申请。"
 
 [[product.zdr.point]]
-text = "Scope limit on the ZDR commitment: Baseten is not in breach of these Security Practices (including the ZDR commitments) where logging, retention, storage, access, use or disclosure of Customer Content arises from (a) configurations, settings or deployment choices made by a customer or its authorized users; (b) model runtime code, packages, dependencies or other software provided or selected by a customer, including any vulnerability or compromise latent in a Customer Model or its supply chain; (c) a customer's election to enable any Third-Party Product; or (d) actions taken at a customer's written direction. This is an exception defining the scope of the commitment, not a withdrawal of it; mark stays yes."
-text_zh = "ZDR 承诺的适用边界（例外，非撤销）：若 Customer Content 的 logging、retention、storage、access、use 或 disclosure 源于 (a) 客户或其授权用户所作的配置、设置或部署选择；(b) 客户提供或选用的 model runtime code、packages、dependencies 等软件（含 Customer Model 或其供应链中的潜在漏洞）；(c) 客户自行开启任何 Third-Party Product；或 (d) 按客户书面指示采取的行动，则不构成 Baseten 违反 Security Practices（含 ZDR 承诺）。mark 仍为 yes。"
+text = "Contract hook: Terms §2.5 provides that certain products and features are designated in the Security Practices as running in ZDR configurations by default, and that Baseten will operate each such product and feature in accordance with its applicable ZDR configuration."
+text_zh = "合同层挂钩：Terms §2.5 规定，Security Practices 中被指定为默认运行 ZDR 配置的产品与功能，Baseten 将按其适用的 ZDR 配置运行。"
+anchor = "baseten-tos-2-5-zdr-posture"
+
+[[product.zdr.point]]
+text = "Scope limit on the ZDR commitment: Baseten is not in breach of these Security Practices (including with respect to ZDR configurations) to the extent that logging, retention, storage, access, use or disclosure of Customer Content arises from (a) configurations, settings or deployment choices made by a customer or its authorized users, including any customer election to modify a default ZDR configuration; (b) Model Code, packages, dependencies or other software provided or selected by a customer (other than software provided by Baseten as part of the Services), including any logging initiated by such code or software and any vulnerability or compromise latent in a Customer Model or its supply chain; (c) a customer's election to enable any Third-Party Product; or (d) actions taken at a customer's written direction. This is an exception defining the scope of the commitment, not a withdrawal of it; mark stays yes."
+text_zh = "ZDR 承诺的适用边界（例外，非撤销）：若 Customer Content 的 logging、retention、storage、access、use 或 disclosure 源于 (a) 客户或其授权用户所作的配置、设置或部署选择（含客户选择修改默认 ZDR 配置）；(b) 客户提供或选用的 Model Code、packages、dependencies 等软件（不含 Baseten 作为服务提供的软件），含该等代码或软件发起的 logging，以及 Customer Model 或其供应链中的潜在漏洞或失陷；(c) 客户自行开启任何 Third-Party Product；或 (d) 按客户书面指示采取的行动，则不构成 Baseten 违反 Security Practices（含 ZDR 配置）。mark 仍为 yes。"
 anchor = "baseten-security-practices-customer-controlled-factors"
 
 [[product.zdr.point]]
-text = "ZDR configuration is changeable at the customer's election: customers may elect to enable logging, traffic recording, retention, abuse monitoring or other changes to the applicable ZDR configuration for their workloads by written notice, and Baseten will promptly implement requested changes whenever technically supported for the applicable Service; where it cannot, it must promptly notify the customer with an explanation. This is what mode=default means here — a default the customer can have changed — and it does not mean Baseten may rewrite the default on its own."
-text_zh = "ZDR 配置可依客户选择变更：客户可书面选择开启 logging、traffic recording、retention、abuse monitoring 或对其负载适用的 ZDR 配置作其他变更，Baseten 在适用服务技术上支持时即迅速实现，不可实现时须迅速通知并说明原因。这解释了本档 mode=default 的成色——默认值可由客户选择改写——不等于厂商可自行变更默认值。"
-anchor = "baseten-security-practices-zdr-config-changes"
+text = "ZDR configuration is changeable at the customer's election: the ZDR Policy allows a customer, depending on the product or feature, to modify the default ZDR configuration for its workloads, either through configuration selections available within the products or by written request to Baseten — for example to enable logging, traffic recording, retention or abuse monitoring. Where technically supported, Baseten will provide reasonable assistance to implement the change; where it is not, Baseten will promptly notify the customer with an explanation. This is what mode=default means here — a default the customer can have changed — and it does not mean Baseten may rewrite the default on its own."
+text_zh = "ZDR 配置可依客户选择变更：ZDR Policy 允许客户视产品或功能，通过产品内配置选项或书面请求修改其负载的默认 ZDR 配置，例如开启 logging、traffic recording、retention 或 abuse monitoring。技术上支持时，Baseten 将提供合理协助实施；不支持时，Baseten 将迅速通知客户并说明原因。这解释了本档 mode=default 的成色——默认值可由客户选择改写——不等于厂商可自行变更默认值。"
+anchor = "baseten-zdr-policy-modify-default"
 
 [product.retention]
 object = "input_output"
 basis = "none"
-anchor = "baseten-security-practices-dedicated-inference-zdr"
+anchor = "baseten-zdr-policy-zdr-definition"
 
 [[product.retention.point]]
-text = "Security Practices \"Dedicated Inference\": a Zero Data Retention posture for Customer Model inputs or outputs, with no persistent copy made"
-text_zh = "Security Practices「Dedicated Inference」：对 Customer Model inputs or outputs 持 ZDR、不做持久副本"
+text = "ZDR Policy「Dedicated Inference」: Dedicated Inference runs in a ZDR configuration by default; the ZDR definition covers Model Inputs/Model Outputs and, for Dedicated Inference, Model Weights, and bars logging, recording, storing or saving them to persistent storage after the processing or loading required to serve the request."
+text_zh = "ZDR Policy「Dedicated Inference」：Dedicated Inference 默认运行 ZDR 配置；ZDR 定义覆盖 Model Inputs/Model Outputs，并对 Dedicated Inference 覆盖 Model Weights，禁止在为服务请求所需处理或加载之后将其 log/record/store/save 到持久存储。"
+anchor = "baseten-zdr-policy-zdr-definition"
 
 [[product.retention.point]]
-text = "\"Dedicated Inference (non-input/output data)\": for thirty (30) days after the end of the subscription term the customer may retrieve remaining Customer Content (such as Customer Models), which is deleted once that period ends"
-text_zh = "「Dedicated Inference (non-input/output data)」：订阅期结束后 30 天内可取回剩余 Customer Content（如 Customer Models），期满即删除"
+text = "\"Return and Deletion of Customer Content\": for thirty (30) days after the end of the subscription term Baseten will provide the customer access to the Services to allow retrieval of remaining Customer Content (such as Customer Models); after that period Baseten will promptly delete all remaining Customer Content in its possession, unless retention is required by law."
+text_zh = "「Return and Deletion of Customer Content」：订阅期结束后 30 天内，Baseten 提供对 Services 的访问以取回剩余 Customer Content（如 Customer Models）；期满后 Baseten 将迅速删除其持有的全部剩余 Customer Content，法律要求保留的除外。"
+anchor = "baseten-security-practices-post-term-30-days"
 
 [[product.retention.point]]
-text = "\"Dedicated Inference (non-input/output data)\": Customer Model weights are loaded dynamically into GPU memory to serve inference requests and are not persisted to storage by default. Customers may load weights at runtime from a Customer-controlled source via supported configurations. Depending on the configuration selected by Customer (including use of the Baseten Delivery Network), weights may be stored and cached within Baseten's infrastructure as necessary to deploy and serve the Customer Model, and can be permanently deleted on request. The former \"Customer Model Weights\" entry is no longer in the ZDR product list; the page now treats weights as non-input/output data."
-text_zh = "「Dedicated Inference (non-input/output data)」：Customer Model weights 在服务推理请求时动态载入 GPU 内存、默认不持久化。客户可通过受支持的配置在运行时从客户控制的来源加载权重；视客户所选配置（包括使用 Baseten Delivery Network），权重可能按部署与推理需要在 Baseten 基础设施内被存储与缓存，并可按请求永久删除。原「Customer Model Weights」条已不在 ZDR 产品清单内，页面现把权重归为非输入输出数据。"
+text = "ZDR Policy「Model Weights」: by default Model Weights are not persisted to storage; they are loaded dynamically into GPU memory to serve inference requests, including when loaded at runtime from a customer-controlled source. Alternatively, to improve scaling and performance, a customer may select a configuration (e.g. the Baseten Delivery Network) in which Model Weights are stored and cached within Baseten's infrastructure as necessary to deploy and serve the Customer Model; those stored Model Weights can be permanently deleted on request."
+text_zh = "ZDR Policy「Model Weights」：Model Weights 默认不持久化；在服务推理请求时动态载入 GPU 内存，包括在运行时从客户控制的来源加载。客户也可为提高扩缩与性能选择某种配置（如 Baseten Delivery Network），由 Baseten 基础设施按部署与推理需要存储并缓存 Model Weights；这些已存储的权重可按请求永久删除。"
+anchor = "baseten-zdr-policy-weights-not-persisted"
 
 [[product.retention.point]]
-text = "The KV cache lives only in GPU memory and is not written to disk (docs/observability/security)."
-text_zh = "KV cache 只在 GPU 内存、不落盘（docs/observability/security）。"
+text = "ZDR Policy「KV Cache」: KV Caches are not written to persistent storage, but when held in memory they may be reused to serve subsequent requests; in all cases they are discarded as they are overwritten or when the server restarts. Where available, a customer may opt in to offloading KV Caches to local storage on inference servers."
+text_zh = "ZDR Policy「KV Cache」：KV Caches 不写入持久存储；留在内存时可能被复用于后续请求；无论何种情况，都会在覆写或服务器重启时丢弃。在支持的情况下，客户可选择把 KV Caches 卸载到推理服务器的本地存储。"
+anchor = "baseten-zdr-policy-kv-cache"
 
 [[product.retention.point]]
-text = "Async exception on this tier: the Security Practices describe Asynchronous Inference as an elective feature of Dedicated Inference. If the customer elects to enable it, model inputs get temporarily stored and queued for the duration of the request, can stay in queue for up to 72 hours before being processed and then deleted, and Model Outputs are not stored. It applies only where the customer turns asynchronous inference on; 72 hours is an upper bound, and the inputs are deleted once processed."
-text_zh = "本档的异步例外：Security Practices 把 Asynchronous Inference 描述为 Dedicated Inference 的可选功能。客户启用时，模型输入在请求期间被暂存排队，最多 72 小时后处理并删除，且不存 Model Outputs。仅在客户主动启用异步推理时适用；72 小时是上限，处理完即删除。"
-anchor = "baseten-security-practices-async-72h"
+text = "Async exception on this tier: the ZDR Policy describes Asynchronous Inference as an elective feature of Dedicated Inference. If the customer elects to enable it, Model Inputs get temporarily stored and queued for the duration of the request, remain in queue for up to ten (10) minutes by default, or up to seventy-two (72) hours if the customer elects a longer period, and are automatically deleted once processed or when the period expires; Model Outputs are not stored. It applies only where the customer turns asynchronous inference on; 10 minutes is the default upper bound, 72 hours only with the customer's longer-period election, and the inputs are deleted once processed."
+text_zh = "本档的异步例外：ZDR Policy 把 Asynchronous Inference 描述为 Dedicated Inference 的可选功能。客户启用时，Model Inputs 在请求期间被暂存排队，默认最多 10 分钟、客户选择更长期限时最多 72 小时，处理完成或期限届满即自动删除；不存 Model Outputs。仅在客户主动启用异步推理时适用；10 分钟是默认上限，72 小时仅在客户选择更长期限时适用，处理完即删除。"
+anchor = "baseten-zdr-policy-async-10min-72h"
 
 [[product.retention.point]]
 text = "A different object inside this dimension: Baseten's access and authentication-related security logs (access and actions taken by Baseten personnel, plus customer authentication events such as device type, IP addresses and abnormality detection) are stored for up to 4 years and cannot be deleted or modified, even by an administrator. That is an upper bound for that log class, not the retention rule for Customer Model inputs or outputs, which are covered by the ZDR posture above."
@@ -231,8 +254,8 @@ kind = "processor"
 anchor = "baseten-dpa-3-1-processor"
 
 [[product.role.point]]
-text = "Same as the top level. Baseten only provides the infrastructure layer that runs the customer's inference workloads (Security Practices \"Infrastructure-Only Processing\")."
-text_zh = "同顶层。Baseten 只提供基础设施层运行客户推理负载（Security Practices「Infrastructure-Only Processing」）。"
+text = "Same as the top level. Baseten only provides the infrastructure layer that runs the customer's inference workloads (Security Practices \"Processing of Customer Content\")."
+text_zh = "同顶层。Baseten 只提供基础设施层运行客户推理负载（Security Practices「Processing of Customer Content」）。"
 
 [[product]]
 id = "training"
@@ -255,12 +278,12 @@ text_zh = "Baseten 侧仍受 Terms §6.3 / DPA §9 约束不得用 Customer Cont
 
 [product.zdr]
 mark = "no"
-anchor = "baseten-security-practices-post-term-30-days"
+anchor = "baseten-zdr-policy-training-sandboxes-excluded"
 
 [[product.zdr.point]]
-text = "The scope of the ZDR posture in the Security Practices is worded as \"across the below inference products\"; the list that follows covers Model APIs, Dedicated Inference and Asynchronous Inference (the latter described as an elective feature of Dedicated Inference). Training (including Loops and Serverless Loops) sits in the separate \"DATA RETENTION\" section instead of that list, and that section describes storage-type data (requests queued until processed, outputs held temporarily for retrieval, and checkpoints retained until the customer deletes them). Customer Model Weights also moved out of the ZDR list into that section as non-input/output data. Request-level ZDR therefore does not apply to this tier — only the post-term retrieval window and the deletion commitment do."
-text_zh = "Security Practices 的 ZDR 姿态表述为「across the below inference products」；其后的清单包括 Model APIs、Dedicated Inference 与 Asynchronous Inference（后者被描述为 Dedicated Inference 的可选功能）。Training（含 Loops 与 Serverless Loops）不在该清单内，而是单列在「DATA RETENTION」一节，该节描述的是存储型数据（请求排队至处理、输出临时保存以便取回、checkpoint 保留至客户删除）。Customer Model Weights 也已从 ZDR 清单移入该节，归为非输入输出数据。即本档不适用请求级 ZDR，只有终止后取回期与删除承诺。"
-anchor = "baseten-security-practices-zdr-products"
+text = "The ZDR Policy states expressly that products that cannot run in a ZDR configuration, such as Training and Baseten Sandboxes, retain the Customer Content they require to function. Training (including through Loops and Serverless Loops) therefore has no request-level ZDR; the Security Practices separately describes its queue, output and checkpoint retention, and only the post-term retrieval window and deletion commitment apply."
+text_zh = "ZDR Policy 明确写明：不能运行 ZDR 配置的产品（如 Training 与 Baseten Sandboxes）会保留其运行所需的 Customer Content。故 Training（含 Loops 与 Serverless Loops）不适用请求级 ZDR；Security Practices 另述其请求、输出与 checkpoint 的保留，本档只适用终止后取回期与删除承诺。"
+anchor = "baseten-zdr-policy-training-sandboxes-excluded"
 
 [product.retention]
 object = "mixed"
@@ -268,18 +291,19 @@ basis = "until_termination"
 anchor = "baseten-security-practices-post-term-30-days"
 
 [[product.retention.point]]
-text = "Security Practices \"DATA RETENTION / Training (including Loops and Serverless Loops)\": training and sampling operations run asynchronously; requests (including training data and prompts) are temporarily queued until processed, and outputs are held temporarily for retrieval. The page says \"Each is deleted once a request is processed\" — most directly the requests; outputs are only described as temporarily held for retrieval, with no separate deletion deadline stated for them."
-text_zh = "Security Practices「DATA RETENTION / Training (including Loops and Serverless Loops)」：训练与采样异步运行；请求（含训练数据与 prompt）在处理前临时排队，输出临时保存以便取回。原文说「Each is deleted once a request is processed」——最直接指请求；输出只被描述为临时保存以便取回，原文未单列输出的删除期限。"
+text = "Security Practices \"Products that Require Retention / Training\": Training and sampling operations (including through Loops and Serverless Loops) run asynchronously; requests (including training data and prompts) are temporarily queued until processed, and outputs are held temporarily for retrieval. The page says \"Each is deleted once a request is processed\" — most directly the requests; outputs are only described as temporarily held for retrieval, with no separate deletion deadline stated for them."
+text_zh = "Security Practices「Products that Require Retention / Training」：训练与采样操作（含通过 Loops 与 Serverless Loops）异步运行；请求（含训练数据与 prompt）在处理前临时排队，输出临时保存以便取回。原文说「Each is deleted once a request is processed」——最直接指请求；输出只被描述为临时保存以便取回，原文未单列输出的删除期限。"
 anchor = "baseten-security-practices-training-queue-deleted"
 
 [[product.retention.point]]
-text = "\"Checkpoints and other Customer Models created through Loops and Serverless Loops are retained until the customer deletes them\" during the subscription, so their during-term retention is customer-controlled rather than a fixed 30 days. They are then subject to the post-termination retrieval and deletion terms below."
-text_zh = "「Checkpoints and other Customer Models created through Loops and Serverless Loops are retained until the customer deletes them」：订阅期内 checkpoint/模型的保留由客户控制，不是固定 30 天；其后适用下文的终止后取回与删除条款。"
+text = "\"Checkpoints and other Customer Models created through Loops and Serverless Loops are retained until the customer deletes them\", subject to the post-termination retrieval and deletion terms under \"Return and Deletion of Customer Content\" below — so their during-term retention is customer-controlled rather than a fixed 30 days."
+text_zh = "「Checkpoints and other Customer Models created through Loops and Serverless Loops are retained until the customer deletes them」，并受下文「Return and Deletion of Customer Content」的终止后取回与删除条款约束——订阅期内 checkpoint/模型的保留由客户控制，不是固定 30 天。"
 anchor = "baseten-security-practices-training-checkpoints-until-delete"
 
 [[product.retention.point]]
-text = "Post-termination: \"For thirty (30) days after the end of a customer's subscription term, Baseten will provide the customer access to the Services to allow retrieval of Customer Content. After such thirty (30) day period, Baseten will promptly delete all remaining Customer Content in its possession.\" — the object is the remaining Customer Content (training data and checkpoints included)."
-text_zh = "终止后：For thirty (30) days after the end of a customer's subscription term, Baseten will provide the customer access to the Services to allow retrieval of Customer Content. After such thirty (30) day period, Baseten will promptly delete all remaining Customer Content in its possession. —— 对象是剩余 Customer Content（含训练数据与 checkpoint）。"
+text = "Post-termination: \"For thirty (30) days after the end of a customer's subscription term, Baseten will provide the customer access to the Services to allow retrieval of remaining Customer Content (such as Customer Models). After such thirty (30) day period, Baseten will promptly delete all remaining Customer Content in its possession, unless retention is required by law.\" — the object is the remaining Customer Content (training data and checkpoints included)."
+text_zh = "终止后：For thirty (30) days after the end of a customer's subscription term, Baseten will provide the customer access to the Services to allow retrieval of remaining Customer Content (such as Customer Models). After such thirty (30) day period, Baseten will promptly delete all remaining Customer Content in its possession, unless retention is required by law. —— 对象是剩余 Customer Content（含训练数据与 checkpoint）。"
+anchor = "baseten-security-practices-post-term-30-days"
 
 [[product.retention.point]]
 text = "Residual backup copies are separately covered by a \"limited period\" (not quantified)."
@@ -313,8 +337,8 @@ mode = "default"
 anchor = "baseten-security-practices-infra-only-no-training"
 
 [[product.training.point]]
-text = "The same contractual provisions as at top level (Terms §6.3 / DPA §9 / Security Practices \"Infrastructure-Only Processing\") apply to this tier."
-text_zh = "同顶层合同（Terms §6.3 / DPA §9 / Security Practices「Infrastructure-Only Processing」）对本档同样适用。"
+text = "The same contractual provisions as at top level (Terms §6.3 / DPA §9 / Security Practices \"Processing of Customer Content\") apply to this tier."
+text_zh = "同顶层合同（Terms §6.3 / DPA §9 / Security Practices「Processing of Customer Content」）对本档同样适用。"
 
 [product.zdr]
 mark = "yes"
@@ -326,12 +350,12 @@ text = "On this tier \"no retention\" is guaranteed by the architecture (payload
 text_zh = "本档的「不保留」由架构保证（payload 不出客户环境）而非仅靠承诺"
 
 [[product.zdr.point]]
-text = "The Security Practices describe the ZDR posture as covering the inference products listed below (Model APIs, Dedicated Inference and Asynchronous Inference); Self-Hosted is not in that list, and it was not in the earlier versions of that list either. On this tier the basis is therefore the self-hosted documentation and the architecture (payloads stay in the customer's environment), not the Security Practices' ZDR product list."
-text_zh = "Security Practices 把 ZDR 姿态表述为覆盖其下列出的推理产品（Model APIs、Dedicated Inference、Asynchronous Inference）；Self-Hosted 不在该清单内，该清单此前的版本也不含它。故本档的依据是自托管文档与架构（payload 留在客户环境），不是 Security Practices 的 ZDR 产品清单。"
+text = "The ZDR Policy names Model APIs and Dedicated Inference as running in ZDR configurations by default and names Training and Baseten Sandboxes as products that cannot run in a ZDR configuration; Self-Hosted is not named in either group. On this tier the basis is therefore the self-hosted documentation and the architecture (payloads stay in the customer's environment), not the ZDR Policy's product list."
+text_zh = "ZDR Policy 点名 Model APIs 与 Dedicated Inference 默认运行 ZDR 配置，并把 Training 与 Baseten Sandboxes 列为不能运行 ZDR 配置的产品；Self-Hosted 两组都未提及。故本档的依据是自托管文档与架构（payload 留在客户环境），不是 ZDR Policy 的产品清单。"
 
 [[product.zdr.point]]
-text = "Scope limit on the ZDR commitment (the Security Practices clause is worded generally and is not restricted to the products listed under Zero Data Retention Products): Baseten is not in breach of these Security Practices (including the ZDR commitments) where logging, retention, storage, access, use or disclosure of Customer Content arises from (a) configurations, settings or deployment choices made by a customer or its authorized users; (b) model runtime code, packages, dependencies or other software provided or selected by a customer, including any vulnerability or compromise latent in a Customer Model or its supply chain; (c) a customer's election to enable any Third-Party Product; or (d) actions taken at a customer's written direction. This is an exception defining the scope of the commitment, not a withdrawal of it; mark stays yes."
-text_zh = "ZDR 承诺的适用边界（该条措辞是一般性的，未限定于 Zero Data Retention Products 清单内的产品；属例外而非撤销）：若 Customer Content 的 logging、retention、storage、access、use 或 disclosure 源于 (a) 客户或其授权用户所作的配置、设置或部署选择；(b) 客户提供或选用的 model runtime code、packages、dependencies 等软件（含 Customer Model 或其供应链中的潜在漏洞）；(c) 客户自行开启任何 Third-Party Product；或 (d) 按客户书面指示采取的行动，则不构成 Baseten 违反 Security Practices（含 ZDR 承诺）。mark 仍为 yes。"
+text = "Scope limit on the ZDR commitment (the Security Practices clause is worded generally and is not restricted to the products the ZDR Policy names as running in ZDR by default): Baseten is not in breach of these Security Practices (including with respect to ZDR configurations) to the extent that logging, retention, storage, access, use or disclosure of Customer Content arises from (a) configurations, settings or deployment choices made by a customer or its authorized users, including any customer election to modify a default ZDR configuration; (b) Model Code, packages, dependencies or other software provided or selected by a customer (other than software provided by Baseten as part of the Services), including any logging initiated by such code or software and any vulnerability or compromise latent in a Customer Model or its supply chain; (c) a customer's election to enable any Third-Party Product; or (d) actions taken at a customer's written direction. This is an exception defining the scope of the commitment, not a withdrawal of it; mark stays yes."
+text_zh = "ZDR 承诺的适用边界（该条措辞是一般性的，未限定于 ZDR Policy 点名默认运行 ZDR 的产品；属例外而非撤销）：若 Customer Content 的 logging、retention、storage、access、use 或 disclosure 源于 (a) 客户或其授权用户所作的配置、设置或部署选择（含客户选择修改默认 ZDR 配置）；(b) 客户提供或选用的 Model Code、packages、dependencies 等软件（不含 Baseten 作为服务提供的软件），含该等代码或软件发起的 logging，以及 Customer Model 或其供应链中的潜在漏洞或失陷；(c) 客户自行开启任何 Third-Party Product；或 (d) 按客户书面指示采取的行动，则不构成 Baseten 违反 Security Practices（含 ZDR 配置）。mark 仍为 yes。"
 anchor = "baseten-security-practices-customer-controlled-factors"
 
 [product.retention]
@@ -343,8 +367,8 @@ anchor = "baseten-docs-self-hosted-payload-retention"
 text = "docs/hosting-options/self-hosted「Payload retention」：Baseten doesn't store synchronous inference inputs or outputs"
 
 [[product.retention.point]]
-text = "Async inputs queue inside the customer's own infrastructure until the request is executed. The 72-hour queue ceiling quoted for asynchronous inference comes from the \"Asynchronous Inference\" entry of the Security Practices; on this tier the queueing itself happens inside the customer's own infrastructure rather than in Baseten's, so that entry is recorded here only as the source of the ceiling, not as a second registration of the same exception. Note that some platform data still passes through Baseten on this tier: model code and container images travel through the control plane, metrics and billing data are sent back, and logs and metrics stay in the customer's cluster but are queried remotely by Baseten — the page gives no retention period for that platform data, so its duration is recorded as unspecified."
-text_zh = "异步输入在客户自己的基础设施内排队直到请求执行。异步推理的 72 小时排队上限出自 Security Practices「Asynchronous Inference」条；本档的排队发生在客户自己的基础设施内而非 Baseten 侧，故这里只把该条记为上限的出处，不重复登记为同一例外。注意本档部分平台数据仍会经过 Baseten：model code 与 container image 经 control plane，metrics 与 billing 数据回传，logs 与 metrics 留在客户集群但 Baseten 远程查询——该页未给出这些平台数据的保留期限，故其期限记 unspecified。"
+text = "Async inputs queue inside the customer's own infrastructure until the request is executed. The ZDR Policy's \"Asynchronous Inference\" entry gives the queue ceiling: up to 10 minutes by default, or up to 72 hours if the customer elects a longer period. On this tier the queueing itself happens inside the customer's own infrastructure rather than in Baseten's, so that entry is recorded here only as the source of the ceiling, not as a second registration of the same exception. Note that some platform data still passes through Baseten on this tier: model code and container images travel through the control plane, metrics and billing data are sent back, and logs and metrics stay in the customer's cluster but are queried remotely by Baseten — the page gives no retention period for that platform data, so its duration is recorded as unspecified."
+text_zh = "异步输入在客户自己的基础设施内排队直到请求执行。ZDR Policy「Asynchronous Inference」条给出排队上限：默认最多 10 分钟，客户选择更长期限时最多 72 小时。本档的排队发生在客户自己的基础设施内而非 Baseten 侧，故这里只把该条记为上限的出处，不重复登记为同一例外。注意本档部分平台数据仍会经过 Baseten：model code 与 container image 经 control plane，metrics 与 billing 数据回传，logs 与 metrics 留在客户集群但 Baseten 远程查询——该页未给出这些平台数据的保留期限，故其期限记 unspecified。"
 
 [[product.retention.point]]
 text = "A different object inside this dimension: Baseten's access and authentication-related security logs (access and actions taken by Baseten personnel, plus customer authentication events such as device type, IP addresses and abnormality detection) are stored for up to 4 years and cannot be deleted or modified, even by an administrator. That is an upper bound for that log class, not the retention rule for inference payloads on this tier, which are covered by the self-hosted payload retention point above."
@@ -402,9 +426,9 @@ source_id = "318b903b7257ac8e"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = " incorporated by reference and shall apply (the \"**DPA**\"). "
-exact = "Where the Services or a product are designated as operating under a 'Zero Data Retention' posture in the Security Practices, Baseten will not log, record, or save Customer Content contained in inference inputs or outputs to persistent storage after real-time processing, subject to the limited exceptions described in the Security Practices."
-suffix = " For the avoidance of doubt, when Customer Content is in Cus"
+prefix = "the terms of the Data Processing Addendum, attached hereto as Exhibit A (the \"DPA\"), shall apply. "
+exact = "Certain products and features are designated in the Security Practices as running in Zero Data Retention (\"ZDR\") configurations by default. Baseten will operate each such product and feature in accordance with its applicable ZDR configuration, as described in (and subject to the customer-elected modifications and exceptions described in) the Security Practices."
+suffix = " For the avoidance of doubt, when Customer Content is in Customer"
 
 [[anchor]]
 id = "baseten-tos-7-4-portability-30-days"
@@ -433,68 +457,64 @@ suffix = """
 **6.5. Feedback.** If Customer or any Authorized User prov"""
 
 [[anchor]]
-id = "baseten-security-practices-zdr-products"
-source_id = "27db51c160a382cc"
+id = "baseten-zdr-policy-training-sandboxes-excluded"
+source_id = "ab6bca6e9b2340e8"
+topics = ["zdr", "retention"]
+
+[anchor.selector]
+prefix = ""
+exact = "Products that cannot run in a ZDR configuration, such as Training and Baseten Sandboxes, retain the Customer Content they require to function and are described in the Security Practices."
+suffix = ""
+
+[[anchor]]
+id = "baseten-zdr-policy-model-apis-dedicated-default"
+source_id = "ab6bca6e9b2340e8"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = """
-ement of any algorithms.
-
-**Zero Data Retention Products.** """
-exact = "Baseten adheres to a Zero Data Retention posture across the below inference products."
-suffix = " Product-specific details are set forth below."
+prefix = "Products that Run in ZDR by Default"
+exact = "Model APIs and Dedicated Inference run in ZDR configurations by default."
+suffix = "Products that cannot run in a ZDR configuration"
 
 [[anchor]]
-id = "baseten-security-practices-model-apis-zdr"
-source_id = "27db51c160a382cc"
+id = "baseten-zdr-policy-zdr-definition"
+source_id = "ab6bca6e9b2340e8"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = """
--specific details are set forth below.
-
-*   **Model APIs.** """
-exact = "Baseten's Model APIs product adheres to a Zero Data Retention posture for all model inputs or outputs. Baseten will not store, retain, or otherwise make a persistent copy of model inputs or outputs during a customer's use of the Model APIs."
-suffix = """
-
-*   **Dedicated Inference.**"""
+prefix = "The Meaning of ZDR"
+exact = "\"Zero Data Retention\" or \"ZDR\" describes a configuration in which Baseten does not (a) log, record, or store Model Inputs or Model Outputs to persistent storage (e.g., hard drives, solid-state drives, cloud storage, databases) after the processing required to serve the applicable request; or (b) in the case of Dedicated Inference, store Model Weights to persistent storage after the loading required to serve inference requests."
+suffix = "Three qualifications apply to this definition"
 
 [[anchor]]
-id = "baseten-security-practices-dedicated-inference-zdr"
-source_id = "27db51c160a382cc"
-topics = ["retention", "zdr"]
-
-[anchor.selector]
-prefix = """
-he provision of the Services.
-
-*   **Dedicated Inference.** """
-exact = "Baseten's Dedicated Inference product adheres to a Zero Data Retention posture for Customer Model inputs or outputs."
-suffix = " Baseten will not store, retain, or otherwise make a persist"
-
-[[anchor]]
-id = "baseten-security-practices-async-72h"
-source_id = "27db51c160a382cc"
+id = "baseten-zdr-policy-async-10min-72h"
+source_id = "ab6bca6e9b2340e8"
 topics = ["retention"]
 
 [anchor.selector]
-prefix = " duration of the request as described in the Documentation. "
-exact = "These model input requests can stay in queue for up to 72 hours before being processed and then deleted."
-suffix = """
- Asynchronous Inference does not store the Model Outputs.
-
-**ZDR Configuration Changes.**"""
+prefix = "Asynchronous Inference"
+exact = "These queued Model Inputs remain in queue for up to ten (10) minutes by default, or up to seventy-two (72) hours if the customer elects a longer period, and are automatically deleted once processed or when the period expires."
+suffix = ""
 
 [[anchor]]
-id = "baseten-security-practices-weights-not-persisted"
-source_id = "27db51c160a382cc"
+id = "baseten-zdr-policy-weights-not-persisted"
+source_id = "ab6bca6e9b2340e8"
 topics = ["retention"]
 
 [anchor.selector]
-prefix = "**Dedicated Inference (non-input/output data).** "
-exact = "Customer Model weights are loaded dynamically into GPU memory to serve inference requests and are not persisted to storage by default. Customers may load weights at runtime from a Customer-controlled source via supported configurations. Depending on the configuration selected by Customer (including use of the Baseten Delivery Network), Customer Model weights may be stored and cached within Baseten's infrastructure as necessary to deploy and serve the Customer Model, and can be permanently deleted on request."
-suffix = " For thirty (30) days after the end of a customer's subscription term"
+prefix = ""
+exact = "By default, Model Weights are not persisted to storage: they are loaded dynamically into GPU memory to serve inference requests, including when loaded at runtime from a customer-controlled source. Alternatively, to improve scaling and performance, a customer may select a configuration (e.g., the Baseten Delivery Network) in which Model Weights are stored and cached within Baseten's infrastructure as necessary to deploy and serve the Customer Model. Those stored Model Weights can be permanently deleted on request."
+suffix = ""
+
+[[anchor]]
+id = "baseten-zdr-policy-kv-cache"
+source_id = "ab6bca6e9b2340e8"
+topics = ["retention"]
+
+[anchor.selector]
+prefix = "KV Cache"
+exact = "KV Caches are not written to persistent storage but, when held in memory, they may be reused to serve subsequent requests. In all cases, KV Caches are discarded as they are overwritten or when the server restarts. Where available, a customer may opt in to offloading KV Caches to local storage on inference servers, as described in the Documentation."
+suffix = ""
 
 [[anchor]]
 id = "baseten-security-practices-audit-logs-4-years"
@@ -515,12 +535,9 @@ source_id = "27db51c160a382cc"
 topics = ["training"]
 
 [anchor.selector]
-prefix = "ustomer inference workloads in secure, isolated containers. "
+prefix = "Baseten processes Customer Content on behalf of its customers and not for its own purposes. "
 exact = "Baseten does not use Customer Content for model training, fine-tuning, or improvement of any algorithms."
-suffix = """
-
-
-**Zero Data Retention Products.** Baseten adheres to a Zer"""
+suffix = ""
 
 [[anchor]]
 id = "baseten-security-practices-multicloud-region-locking"
@@ -557,8 +574,8 @@ source_id = "27db51c160a382cc"
 topics = ["retention"]
 
 [anchor.selector]
-prefix = "Checkpoints and other Customer Models created through Loops and Serverless Loops are retained until the customer deletes them and are subject to the following post-termination retrieval and deletion terms. "
-exact = "For thirty (30) days after the end of a customer's subscription term, Baseten will provide the customer access to the Services to allow retrieval of Customer Content."
+prefix = "Checkpoints and other Customer Models created through Loops and Serverless Loops are retained until the customer deletes them, subject to the post-termination retrieval and deletion terms under “Return and Deletion of Customer Content” below. "
+exact = "For thirty (30) days after the end of a customer's subscription term, Baseten will provide the customer access to the Services to allow retrieval of remaining Customer Content (such as Customer Models)."
 suffix = " After such thirty (30) day period, Baseten will promptly de"
 
 [[anchor]]
@@ -567,8 +584,8 @@ source_id = "27db51c160a382cc"
 topics = ["retention"]
 
 [anchor.selector]
-prefix = "**Training (including Loops and Serverless Loops).** "
-exact = "Training and sampling operations run asynchronously and requests are temporarily queued (including training data and prompts) until processed, and outputs are held temporarily for retrieval. Each is deleted once a request is processed."
+prefix = "Training"
+exact = "Training and sampling operations (including through Loops and Serverless Loops) run asynchronously and requests are temporarily queued (including training data and prompts) until processed, and outputs are held temporarily for retrieval. Each is deleted once a request is processed."
 suffix = " Checkpoints and other Customer Models created through Loops and Serverless Loops are retained"
 
 [[anchor]]
@@ -578,8 +595,8 @@ topics = ["retention"]
 
 [anchor.selector]
 prefix = " Each is deleted once a request is processed. "
-exact = "Checkpoints and other Customer Models created through Loops and Serverless Loops are retained until the customer deletes them and are subject to the following post-termination retrieval and deletion terms."
-suffix = " For thirty (30) days after the end of a customer's subscription term, Baseten will"
+exact = "Checkpoints and other Customer Models created through Loops and Serverless Loops are retained until the customer deletes them, subject to the post-termination retrieval and deletion terms under “Return and Deletion of Customer Content” below."
+suffix = ""
 
 [[anchor]]
 id = "baseten-security-practices-backup-residual"
@@ -587,14 +604,9 @@ source_id = "27db51c160a382cc"
 topics = ["retention"]
 
 [anchor.selector]
-prefix = "ill promptly delete all Customer Content in its possession. "
+prefix = "unless retention is required by law. "
 exact = "Residual copies of Customer Content may remain in backups for a limited period until they are overwritten or purged in accordance with Baseten's regular backup retention and lifecycle processes."
-suffix = """
-
-
-## **INCIDENT MANAGEMENT**
-
-Baseten has an established and"""
+suffix = ""
 
 [[anchor]]
 id = "baseten-security-practices-subprocessor-notice-15-days"
@@ -734,21 +746,19 @@ source_id = "27db51c160a382cc"
 topics = ["zdr", "retention"]
 
 [anchor.selector]
-prefix = "**Customer-Controlled Factors.** "
-exact = "Baseten will not be in breach of these Security Practices (including the ZDR commitments) to the extent that any logging, retention, storage, access, use, or disclosure of Customer Content arises from (a) configurations, settings, or deployment choices made by a customer or its authorized users; (b) model runtime code, packages, dependencies, or other software provided or selected by a customer, including any vulnerability or compromise latent in a Customer Model or its supply chain; (c) a customer's election to enable any Third-Party Product; or (d) actions taken at a customer's written direction."
+prefix = "Customer-Controlled Factors"
+exact = "Baseten will not be in breach of these Security Practices (including with respect to ZDR configurations) to the extent that any logging, retention, storage, access, use, or disclosure of Customer Content arises from (a) configurations, settings, or deployment choices made by a customer or its authorized users, including any customer election to modify a default ZDR configuration; (b) Model Code, packages, dependencies, or other software provided or selected by a customer (other than software provided by Baseten as part of the Services), including any logging initiated by such code or software and any vulnerability or compromise latent in a Customer Model or its supply chain; (c) a customer's election to enable any Third-Party Product; or (d) actions taken at a customer's written direction."
 suffix = " Baseten will promptly notify the customer upon becoming aware of any such event"
 
 [[anchor]]
-id = "baseten-security-practices-zdr-config-changes"
-source_id = "27db51c160a382cc"
+id = "baseten-zdr-policy-modify-default"
+source_id = "ab6bca6e9b2340e8"
 topics = ["zdr"]
 
 [anchor.selector]
-prefix = "**ZDR Configuration Changes.** "
-exact = "Customers may elect to enable logging, traffic recording, retention, abuse monitoring, or other changes to the applicable ZDR configuration for their workloads by written notice, and Baseten will promptly implement requested changes whenever technically supported for the applicable Service. If Baseten cannot implement a requested change due to technical impossibility, it will promptly notify the customer with an explanation of why the configuration is not possible."
-suffix = """
-
-**Customer-Controlled Factors.**"""
+prefix = "Customer Choices to Modify Default ZDR Configurations"
+exact = "Depending on the product or feature, a customer may be able to modify the default ZDR configuration for its workloads, either through configuration selections available within the products or by written request to Baseten. For example, a customer may request to enable logging, traffic recording, retention, or abuse monitoring to support its own debugging, observability, or compliance needs. Where a requested modification is technically supported for the applicable product or feature, Baseten will provide reasonable assistance to implement it; where it is not, Baseten will promptly notify the customer with an explanation of why the configuration is not possible."
+suffix = ""
 
 [[anchor]]
 id = "baseten-tos-4-4-third-party-products-content-access"
