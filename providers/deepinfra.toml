@@ -27,7 +27,7 @@ note = "文档站《Data Privacy》页，标题即「How DeepInfra handles your 
 url = "https://docs.deepinfra.com/gpu-instances/overview.md"
 channel = "developer_data"
 tier = "core"
-note = "文档站《GPU Instances》总览页（专属部署档里 GPU 实例租用这一半）。本轮为补 private-models-and-gpu-instances 档的 retention 维度而抓取：全页唯一与数据处置有关的一句是容器销毁即永久丢失全部容器数据，没有任何请求级保留期、训练或区域表述。"
+note = "文档站《GPU Instances》总览页（专属部署档里 GPU 实例租用这一半）。2026-12-11 快照（#1743）起，该 URL 返回 docs 首页《What is DeepInfra》，llms.txt 也不再列出 GPU Instances 页；原页唯一与数据处置有关的一句「All container data is permanently lost when terminated. Save your work before stopping.」已随页面消失，现行快照为 docs 首页正文，已无 GPU Instances 页面内容可引用。按规则保留来源声明、不替换 URL；本来源不再承载 retention 锚点。"
 
 [[source]]
 url = "https://docs.deepinfra.com/private-models/overview.md"
@@ -247,7 +247,7 @@ searched = [
 text_zh = "该档是否适用合同 §7(b) 的「不用于训练」承诺未披露：条款文义以「Provider-run models」为界，客户自管模型是否在内无解"
 
 [[product.training.point]]
-text_zh = "docs 站无该档的独立数据处理页（llms.txt 的 private-models / gpu-instances 两节均为功能与部署文档）。按规则记 not_found：官方未就该档表态，不得反向解读为厂商承诺相反。"
+text_zh = "docs 站无该档的独立数据处理页：llms.txt 现列 private-models、sandboxes、agents 等功能与部署文档，2026-12-11 前曾有 gpu-instances 总览页，现已从索引移除。按规则记 not_found：官方未就该档表态，不得反向解读为厂商承诺相反。"
 
 [product.zdr]
 mark = "unknown"
@@ -264,13 +264,21 @@ text_zh = "该档能否适用合同 §7(b) 的 Zero Data Retention 承诺未披�
 [product.retention]
 object = "mixed"
 basis = "undisclosed"
-anchor = "deepinfra-docs-gpu-instances-container-data-lost-on-terminate"
+anchor = "deepinfra-docs-private-models-data-stays-on-dedicated-infra"
+searched = [
+  "https://deepinfra.com/terms",
+  "https://deepinfra.com/privacy",
+  "https://docs.deepinfra.com/account/data-privacy",
+  "https://docs.deepinfra.com/llms.txt",
+  "https://docs.deepinfra.com/gpu-instances/overview.md",
+  "https://docs.deepinfra.com/private-models/overview.md",
+]
 
 [[product.retention.point]]
-text_zh = "结论：本档没有请求级的量化保留期，官方只给出一条容器级的事实。(a) GPU 实例租用这一半：docs /gpu-instances/overview「All container data is permanently lost when terminated. Save your work before stopping.」——对象是客户自己写进容器的数据（经 SSH 上传的权重、数据集、训练产物、容器内日志），语境是默认，期限类型是事件触发：容器存续期间数据一直留在 DeepInfra 的机器上，销毁时永久丢失，何时销毁由客户决定，官方不另设期限。(b) 私有模型部署这一半：docs /private-models/overview 全页只有一句隔离性表述「data stays on dedicated infrastructure, not shared with other users」，讲的是不与其他租户共享，不是期限"
+text_zh = "结论：本档没有请求级的量化保留期。2026-12-11 快照（#1743）显示 GPU 实例租用这一半的原 docs 页已不存在：https://docs.deepinfra.com/gpu-instances/overview.md 现返回 docs 首页《What is DeepInfra》，llms.txt 也不再列出 GPU Instances 页，旧页唯一的数据处置句「All container data is permanently lost when terminated. Save your work before stopping.」随页面一起消失。该句原本也只是容器销毁即丢失的警告，不是保留期限，所以页面移除不改变 retention 结论。私有模型部署这一半仍只有隔离性表述「data stays on dedicated infrastructure, not shared with other users」，讲的是不与其他租户共享，不是期限。故 basis 维持 undisclosed；页面消失不等于厂商改为留存。"
 
 [[product.retention.point]]
-text_zh = "该页没有任何保留期表述。(c) 合同层为什么补不上：§7(b) 的「not retain, store, or log ... beyond the period strictly necessary」与 Zero Data Retention 承诺，对象都是 Customer Data，而 §7(b) 把 Customer Data 定义为「data, content, materials, or requests into the Provider-run models as part of the Services」——客户自管模型与自租 GPU 上的数据是否属「Provider-run models」在公开条款中无解，与本档 training / zdr 两维记 not_found 同因。(d) 推理请求正文：docs /account/data-privacy 的「不落盘、推理完成即从内存删除」以「the data you submit to our APIs」为限定语，本档私有部署自带的 OpenAI 兼容端点是否算在内，官方未表态。(e) 本轮查过 https://deepinfra.com/terms、https://deepinfra.com/privacy、https://docs.deepinfra.com/account/data-privacy、https://docs.deepinfra.com/llms.txt、https://docs.deepinfra.com/gpu-instances/overview.md、https://docs.deepinfra.com/private-models/overview.md，未找到任何针对本档的天数、区间或日志保留窗口。"
+text_zh = "该档没有任何保留期表述。(c) 合同层为什么补不上：§7(b) 的「not retain, store, or log ... beyond the period strictly necessary」与 Zero Data Retention 承诺，对象都是 Customer Data，而 §7(b) 把 Customer Data 定义为「data, content, materials, or requests into the Provider-run models as part of the Services」——客户自管模型与自租 GPU 上的数据是否属「Provider-run models」在公开条款中无解，与本档 training / zdr 两维记 not_found 同因。(d) 推理请求正文：docs /account/data-privacy 的「不落盘、推理完成即从内存删除」以「the data you submit to our APIs」为限定语，本档私有部署自带的 OpenAI 兼容端点是否算在内，官方未表态。(e) 2026-12-11 复核：https://deepinfra.com/terms、https://deepinfra.com/privacy、https://docs.deepinfra.com/account/data-privacy、https://docs.deepinfra.com/llms.txt、https://docs.deepinfra.com/private-models/overview.md 均未给出本档的天数、区间或日志保留窗口；原 https://docs.deepinfra.com/gpu-instances/overview.md 已返回 docs 首页，已无法据该页核对容器数据处置。"
 
 [product.processing_region]
 codes = ["US"]
@@ -280,10 +288,10 @@ anchor = "deepinfra-privacy-processing-in-united-states"
 text_zh = "结论：美国，未披露任何可选区域。(a) 依据与 api 档同源，适用性靠公司级口径承接：隐私政策「Your data may be transferred, stored, and processed outside of your jurisdiction, specifically in the United States」——该句写在 Deep Infra Inc.（Delaware）的公司级隐私政策里，对象是「your data」，没有按产品档位设限"
 
 [[product.processing_region.point]]
-text_zh = "合同 §5(a) 又把数据处理整体指向这份隐私政策（「such processing is governed by Provider's privacy policy ... incorporated by reference」），故本档落在其中。(b) 本档自身文档没有区域信息：/gpu-instances/overview 与 /private-models/overview 全页不出现 region / location / data center 字样"
+text_zh = "合同 §5(a) 又把数据处理整体指向这份隐私政策（「such processing is governed by Provider's privacy policy ... incorporated by reference」），故本档落在其中。(b) 本档自身文档没有区域信息：/private-models/overview 全页不出现 region / location / data center 字样；原 /gpu-instances/overview 页已于 2026-12-11 从文档站移除，该 URL 现返回的 docs 首页同样没有区域表述，故不再作为本档的现行文档依据"
 
 [[product.processing_region.point]]
-text_zh = "创建容器的接口请求体只有 name、gpu_config、container_image、cloud_init_user_data 四个字段，没有区域参数——即文档层既未披露具体机房，也未提供区域选择能力。(c) 反向的口子：合同 §6(b) 允许 Provider 随时「substitute, reconfigure, upgrade, maintain, replace, relocate, or use alternate Provider-controlled infrastructure」，未限定地域。(d) 不确定性（本条为承接推断，非本档单独表态）：官方没有针对专属部署 / GPU 租用的区域声明，这里是「公司级隐私政策未排除本档」的读法"
+text_zh = "原 GPU Instances 页曾列出创建容器的请求体只有 name、gpu_config、container_image、cloud_init_user_data 四个字段，没有区域参数——即文档层既未披露具体机房，也未提供区域选择能力；该页已于 2026-12-11 移除，这条观察只能作为历史记录，现行 docs 已无法复核。(c) 反向的口子：合同 §6(b) 允许 Provider 随时「substitute, reconfigure, upgrade, maintain, replace, relocate, or use alternate Provider-controlled infrastructure」，未限定地域。(d) 不确定性（本条为承接推断，非本档单独表态）：官方没有针对专属部署 / GPU 租用的区域声明，这里是「公司级隐私政策未排除本档」的读法"
 
 [[product.processing_region.point]]
 text_zh = "此前查过的 deepinfra.com/dpa 无公开 DPA；现行 §5(a) 把 https://trust.deepinfra.com 的 DPA 并入合同，但本轮未抓该页快照，无 DPA 正文可核对数据所在地条款。"
@@ -554,30 +562,6 @@ suffix = """
 ## Bulk inference APIs
 
 When using our bulk inference API"""
-
-[[anchor]]
-id = "deepinfra-docs-gpu-instances-container-data-lost-on-terminate"
-source_id = "8586eb2e21f4c93b"
-topics = ["retention"]
-
-[anchor.selector]
-prefix = """
-2. Click **Terminate**
-3. Type `confirm` and click **Terminate**
-
-<Warning>
-  """
-exact = "All container data is permanently lost when terminated. Save your work before stopping."
-suffix = """
-
-</Warning>
-
-## HTTP API
-
-### Create a container
-
-```bash theme={null}
-curl -X POST"""
 
 [[anchor]]
 id = "deepinfra-docs-private-models-data-stays-on-dedicated-infra"
