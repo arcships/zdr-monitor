@@ -3,35 +3,19 @@
 All Pages
 Skip to main content
 # Generative AI Regions
-Learn where OCI Generative AI provides local model processing and how to access the service from regions with no local model processing.
-Oracle hosts its OCI services in regions and availability domains. A region is a localized geographic area, and an availability domain is one or more data centers in that region.
-**Important**
-See Generative AI Models by Region for model availability in the regions that serve inference requests. For regions with no local model processing, see Commercial Regions (OC1) Without Local Model Processing.
-## Commercial Regions (OC1) with Local Model Processing
-The following table lists the OC1 regions with local model processing in Generative AI. Available models and serving modes vary by region. To use an on-demand model that isn't available locally, create a routing profile for that model and select regions where it is available. Use the profile from your current region in the Playground or through a supported inference API.
-| Region Name | Location | Region Identifier | Region Key |
-| **Brazil East (Sao Paulo)** | Sao Paulo | `sa-saopaulo-1` | `GRU` |
-| **Germany Central (Frankfurt)** | Frankfurt | `eu-frankfurt-1` | `FRA` |
-| **India South (Hyderabad)** | Hyderabad | `ap-hyderabad-1` | `HYD` |
-| **Japan Central (Osaka)** | Osaka | `ap-osaka-1` | `KIX` |
-| **Saudi Arabia Central (Riyadh)** | Riyadh | `me-riyadh-1` | `RUH` |
-| **UAE Central (Abu Dhabi)** | Abu Dhabi | `me-abudhabi-1` | `AUH` |
-| **UAE East (Dubai)** | Dubai | `me-dubai-1` | `DXB` |
-| **UK South (London)** | London | `uk-london-1` | `LHR` |
-| **US East (Ashburn)** | Ashburn | `us-ashburn-1` | `IAD` |
-| **US Midwest (Chicago)** | Chicago | `us-chicago-1` | `ORD` |
-| **US West (Phoenix)** | Phoenix | `us-phoenix-1` | `PHX` |
-Learn About Regions and Availability Domains.
-## Commercial Regions (OC1) Without Local Model Processing
-For the OC1 regions with no local model processing in Generative AI, see Commercial Regions (OC1) Without Local Model Processing. For on-demand inference, this list includes UAE Central (Abu Dhabi). Abu Dhabi also provides local model processing for dedicated AI clusters. For all OCI commercial regions, see the OCI regions table and see entries with the realm key `OC1`.
-In a region with no local model processing, create a routing profile for the on-demand model you want to use and select target regions where it is available. Select the profile in your region's Playground or reference it in an API request to run the model in a selected target region. The Chat API, OCI Chat Completions API, and OCI Responses API are supported when the selected model supports the API. Regional API endpoints support IPv6.
-For supported features, limitations, and routing instructions, see Regions with no Local Model Processing.
-## Government Region (OC4)
-| **UK Gov South (London)** | London | `uk-gov-london-1` | `LTN` |
-Learn about Oracle UK Sovereign Cloud.
-## Sovereign Region (OC19)
-| **EU Sovereign Central (Frankfurt)** | Frankfurt | `eu-frankfurt-2` | `STR` |
-Learn about Oracle EU Sovereign Cloud.
+Find regions for OCI-hosted foundation models, externally hosted models, imported models, and agents and applications.
+Regional availability depends on the model's hosting location and the features your application uses. Select an option to find supported regions, access methods, and model processing locations.
+Select a Model Type or Use Case
+| Model Type or Use Case | Where to Find Regional Information |
+| Models by Region | Compare availability for Cohere, Meta Llama, OpenAI gpt-oss, Google Gemini, and xAI Grok. The tables group OCI-hosted and externally hosted models and show access modes by region. |
+| Regions without local on-demand model hosting | Use a routing profile to access an OCI-hosted model in another region. Direct access to externally hosted models depends on the provider and model. |
+| Externally hosted models: routing and processing | Google and xAI host these models. OCI Generative AI sends inference requests to the provider. Check both OCI access regions and provider processing information:
+Google Gemini Regions · xAI Grok Regions
+| Imported models | Select the catalog for OC1, OC2, OC3, OC4, or OC19, then check hardware availability. The model must be supported in the realm and have a compatible unit shape in the region. |
+| Agents and applications | Find model, tool, and project-memory availability for applications using the OCI Responses API and OCI Chat Completions API. |
+## Region Names and Identifiers
+Use the region identifier when configuring an API or CLI request. Each model-region page lists the relevant identifiers. For the OCI region inventory, see OCI Regions.
+Government and sovereign model availability is listed separately by realm: OC2 , OC3 , OC4 , and OC19 . For imported models, use the realm catalogs.
 ## Services that Call into the Generative AI Service
 Some OCI services call the Generative AI service. The following table lists the calling and destination regions for those service integrations.
 There are OCI services which document (in the “*Oracle PaaS and IaaS Universal Credits Service Descriptions*”) that they make calls into the OCI Generative AI Service. For a given call into the OCI Generative AI Service, if the Calling Region and Destination Region are not the same, then a cross-region call will be made.
@@ -46,11 +30,10 @@ OCI region offering OCI Generative AI Service
 | Japan | `KIX`, `NRT` | `KIX` |
 | Saudi Arabia | `RUH` | `RUH` |
 | UAE | `DXB` | `DXB` |
+| UAE | `AUH` | `AUH` |
 | UK | `CWL`, `LHR` | `LHR` |
-| USA | `PHX`, `IAD`, `SJC`, `ORD` | `ORD` |
+| USA | `IAD` | `IAD` |
+| USA | `SJC`, `ORD` | `ORD` |
+| USA | `PHX` | `PHX` |
 - Generative AI Regions
-- Commercial Regions (OC1) with Local Model Processing
-- Commercial Regions (OC1) Without Local Model Processing
-- Government Region (OC4)
-- Sovereign Region (OC19)
 - Services that Call into the Generative AI Service
