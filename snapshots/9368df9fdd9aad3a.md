@@ -19,7 +19,7 @@ An agent is a software component that runs on your systems to gather data types 
 Tip
 Find out how to configure the Grafana Alloy agent to collect and send your data to Cockpit.
 ## Alert manager
-Scaleway's regionalized alert manager allows you to handle firing alerts. The alert manager triggers a notification or initiates an automated action (e.g. emails or webhook calls) if a criteria you have configured on your applications' metrics and logs is met. You can configure the alert manager to route your notifications to the relevant team.
+The Scaleway regional alert manager handles firing alerts. When the metrics or logs of your applications meet a condition you have configured, the alert manager sends a notification, such as an email or a webhook call. You can configure the alert manager to route your notifications to the relevant team.
 Important
 Scaleway does not support the **Grafana alert manager** on the Grafana interface. You must select the **Scaleway Alerting** alert manager if you want to manage your alerts configuration from the Grafana interface.
 ## Alerting rules
@@ -38,7 +38,7 @@ Tokens are regionalized secret keys that allow you to authenticate against the e
 ## Contacts
 Contacts define who gets notified when an alert is triggered or resolved. Contacts can include email addresses, Slack channels, on-call systems, or phone numbers for text messages. When an alert fires, all configured contacts are notified.
 ## Custom data
-Custom data is any data (metrics, logs or traces) that you may push to Cockpit. It can be data collected from your applications hosted at Scaleway or elsewhere.
+Custom data is any data (metrics, logs, or traces) that you may push to Cockpit. It can be data collected from your applications hosted at Scaleway or elsewhere.
 ## Data exports
 Data exports allow you to automatically forward Scaleway metrics and logs from Cockpit to external tools. Only products integrated into Cockpit are eligible, and keep in mind that not all products provide logs. Exports start **from the moment they are created**, meaning data collected beforehand is not included in the export. Exports are configured **per data source** (per region/Project). To export data from multiple regions or Projects, you must create one export per data source. You can also create multiple exports per data source if you want to send data to different export destinations.
 ## Data sources
@@ -58,17 +58,17 @@ An endpoint is the point of entry in a communication channel when two systems ar
 - A Tempo-compatible endpoint responsible for dealing with traces
 Important
 - Having the default configuration on your agents might lead to more of your resources' metrics being sent, a high consumption and a high bill at the end of the month.
-- Sending metrics, logs and traces for Scaleway resources or personal data using an external path is a billable feature. In addition, any data that you push yourself is billed, even if you send data from Scaleway products. Refer to the product pricing for more information.
+- Sending metrics, logs and traces for Scaleway resources or personal data using an external path is a billable feature. In addition, any data that you push yourself is billed, even if you send data from Scaleway products. Refer to the product pricing (External link) for more information.
 ## Export destination
 Export destinations are external endpoints or tools where Cockpit sends your metrics and logs. Cockpit supports the following destinations:
 - Datadog: requires your Datadog website URL and API key.
 - OpenTelemetry endpoints: any OTLP/HTTP-compatible URL. You can add custom headers (tokens, metadata).
 You can create several exports per data source to send data to different tools or environments.
 ## Loki
-Loki is the log aggregation system used by Grafana to store and query your logs.
+Loki is the log aggregation system used by Grafana (External link) to store and query your logs.
 ## Logs
 Logs are a data type that provides a record of all events and errors taking place during the lifecycle of your resources. They represent an excellent source of visibility if you want to know when a problem occurred, or which events correlate with it.
-You can push logs with any Loki-compatible agent such as Promtail, Fluentd, Fluent Bit or Logstash.
+You can push logs with any Loki-compatible agent such as Promtail (External link), Fluentd (External link), Fluent Bit (External link) or Logstash (External link).
 ## Preconfigured alerts
 Preconfigured alerts are regionalized alerting rules provided by Scaleway for certain products. These alerts help you detect behaviors considered abnormal on the supported metrics of your Scaleway resources. You can select and enable which preconfigured alerts you are interested in from the Scaleway console, or via the Scaleway API. The thresholds and evaluation duration are provided as sane default, meeting most use cases, and cannot be modified.
 Note
@@ -76,9 +76,9 @@ Note
 - Find out which Scaleway products are integrated into Cockpit in the dedicated documentation.
 ## Metric
 A metric is a lifecycle-related numerical representation of data (e.g. disk usage and CPU usage) measured over intervals of time. Metrics give you a bird's eye view of your infrastructure.
-You can push metrics with any Prometheus-compatible agent such as Prometheus, Grafana or OpenTelemetry Collector.
+You can push metrics with any Prometheus-compatible agent such as Prometheus (External link), Grafana (External link) or OpenTelemetry Collector (External link).
 ## Mimir
-Grafana Mimir is an open source software project that allows you to store your metrics by providing long-term storage for Prometheus.
+Grafana Mimir (External link) is an open source software project that allows you to store your metrics by providing long-term storage for Prometheus (External link).
 ## Preconfigured dashboards
 A preconfigured dashboard is a set of one or more panels that Scaleway sets up and updates for you to visualize the metrics and logs associated with your Scaleway products.
 ## Recording rules
@@ -102,18 +102,37 @@ A sample is a unique measuring point on a time series.
 ## Scaleway data
 Scaleway data is the observability data (metrics and/or logs) that is natively collected by all Scaleway products, integrated with Cockpit. Refer to the dedicated documentation page to find out which resources are integrated with Cockpit.
 ## Tempo
-Tempo is Grafana's open source tracing tool that allows you to search for traces, generate metrics from them, and link your tracing data with logs and metrics. Tempo can be used with open-source tracing protocols such as Jaeger, Zipkin, and OpenTelemetry.
+Tempo is Grafana's open source (External link) tracing tool that allows you to search for traces, generate metrics from them, and link your tracing data with logs and metrics. Tempo can be used with open-source tracing protocols such as Jaeger (External link), Zipkin (External link), and OpenTelemetry (External link).
 Scaleway only supports the OpenTelemetry HTTP push path.
 ## Time series
 A time series is a sequence of numerical data points in successive order, that tracks the value of a parameter over time. Example of parameter: the disk usage of a machine hosting a database, expressed in percentage.
 ## Traces
 Traces are detailed records of your **requests' behavior**, as they move through distributed systems such as microservices and containers.
 Traces are an effective way to identify performance issues and bottlenecks in your environments, as they break down what happens within a request and provide information such as the moment a request starts and finishes, the events that occur, and their duration, as well as additional context.
-You can push traces with the Tempo-compatible agent supported by Scaleway: OpenTelemetry.
-Open Image over content
-Close current Lightbox
-Scaleway only supports the OpenTelemetry agent for pushing traces.
+You can push traces with the Tempo-compatible agent supported by Scaleway: OpenTelemetry (External link).
+## Trace collection workflow in Cockpit
+Expand diagram
+minus
+plus
+Services push traces to an OpenTelemetry Collector, which collects and forwards them to Observability Cockpit via OTLP/HTTP.
+direction: right
+service-a: Service A
+service-b: Service B
+service-c: Service C
+agent: Agent
+cockpit: Observability Cockpit {
+icon: scw:cockpit
+service-c -> agent: Push traces
+service-b -> agent: Push traces
+service-a -> agent: Push traces
+agent -> cockpit: Collects and pushes traces
+Recenter
+Download diagram
+Download
+Close expanded diagram
+Scaleway only supports the OpenTelemetry (External link) agent for pushing traces.
 **Still need help?**
 Create a support ticket
 Back to page top
-CancelNo Results
+Search the docs
+Cancel
