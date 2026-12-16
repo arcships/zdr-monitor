@@ -74,6 +74,13 @@ The table below indicates when application state is stored for each endpoint. Ze
 | `/v1/live/sessions` | No | 30 days | None, or 30 days if stored | Yes, with limitations below | No |
 | `/v1/realtime` | No | 30 days | None | Yes | No |
 #### `/v1/chat/completions`
+The `store` parameter controls whether the API saves a chat completion for later retrieval, distillation, or evals. It doesn’t change abuse monitoring retention.
+If you omit `store`, the API uses the **API call logging** setting for your project in Data controls. Set `store: false` to skip saving a completion for a specific request, even when the project setting would otherwise save it.
+| API call logging setting | Effective value when you omit `store` |
+| Enabled per call (default for new organizations) | `false` |
+| Enabled for all projects | `true` |
+| Enabled for selected projects | `true` for selected projects, `false` for others |
+| Disabled | `false`, even if you send `store: true` |
 - OpenAI stores audio output as application state for up to 24 hours. You can reuse the audio ID in multi-turn conversations for 1 hour after generation.
 - When Zero Data Retention is enabled for an organization, the `store` parameter will always be treated as `false`, even if the request attempts to set the value to `true`.
 - See image and file inputs.
@@ -86,6 +93,7 @@ The table below indicates when application state is stored for each endpoint. Ze
 - See image and file inputs.
 - MCP servers (used with the remote MCP server tool) are third-party services, and data sent to an MCP server is subject to their data retention policies.
 - Hosted containers used by Hosted Shell and Code Interpreter may write temporary application state to the container filesystem (backed by ephemeral block storage) while the container is active. Container data is deleted when the container expires or is explicitly deleted.
+- Hosted video processing uses a temporary copy of the uploaded video. With Zero Data Retention enabled, OpenAI deletes this copy after each read. The Files API keeps the original upload until you delete it or it expires.
 - For server-side compaction, no data is retained when `store="false"`.
 - We support Skills in two form factors, both local execution and hosted container-based execution. Hosted skills follow the same container lifecycle as hosted shell: mounted skills and container files remain available while the container is active and are discarded when the container expires or is deleted.
 - Data transmitted to third-party services over network connections is subject to their data retention policies.
