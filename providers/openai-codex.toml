@@ -36,7 +36,7 @@ url = "https://help.openai.com/en/articles/7730893-data-controls-faq"
 fetch = "jina"
 channel = "enterprise_privacy_faq"
 tier = "core"
-note = "Data controls in ChatGPT。消费档训练控制权威页:个人 Free/Plus/Pro 默认开启数据共享,可在 Settings > Data controls 关闭 Improve the model for everyone;「Trusted Access on personal accounts」写明 Daybreak 等会话期间即使关闭该开关仍可能用内容改进模型。2026-11-17 轮 Codex 小节由「Manage model training for Codex tasks」改名为「Manage model training for Codex conversations」,删除独立「Include environments」开关段,改为说明个人 ChatGPT 账号可在网页端 Settings > Data controls > Improve the model for everyone 查看或修改训练偏好,并写明 Business/Enterprise/Edu 默认不用于训练。Codex 对话受 ChatGPT 训练偏好覆盖仍由 5722486 的「Either option is sufficient for ChatGPT conversations and Codex tasks」等现行文本支撑。此前「When Improve the model for everyone is off...won’t be used to train」与「previously opted out through OpenAI Support」两处已于 2026-10-31 轮删除。临时会话 30 天删除未变。2026-11-27 轮 Codex 小节第 3 步由「Select **Improve the model for everyone** to review or change your preference.」改为「Select **Improve the model for everyone** to change whether your chats help train the model.」;同页 Web (signed in) 分步说明改为 profile menu 与「Turn off **Improve the model for everyone**」,Trusted Access、Managed workspaces 与 Business/Enterprise/Edu 默认不训练等条款未变,语义不变,锚点 openai-codex-data-controls-preference-steps 随引文改绑。覆盖消费档,不覆盖 API 档"
+note = "Data controls in ChatGPT。消费档训练控制权威页:个人 Free/Plus/Pro 默认开启数据共享,可在 Settings > Data controls 关闭 Improve the model for everyone;「Trusted Access on personal accounts」2026-12-08 轮由「During Daybreak sessions ... even when “Improve the model for everyone” is off」改为 Daybreak Blue 有独立、默认开启且可关闭的模型改进开关（可单独退出），并同一轮新增安全分类器标记交互即使开关关闭仍可用于改进系统/模型级防护的例外。2026-11-17 轮 Codex 小节由「Manage model training for Codex tasks」改名为「Manage model training for Codex conversations」,删除独立「Include environments」开关段,改为说明个人 ChatGPT 账号可在网页端 Settings > Data controls > Improve the model for everyone 查看或修改训练偏好,并写明 Business/Enterprise/Edu 默认不用于训练。Codex 对话受 ChatGPT 训练偏好覆盖仍由 5722486 的「Either option is sufficient for ChatGPT conversations and Codex tasks」等现行文本支撑。此前「When Improve the model for everyone is off...won’t be used to train」与「previously opted out through OpenAI Support」两处已于 2026-10-31 轮删除。临时会话 30 天删除未变。2026-11-27 轮 Codex 小节第 3 步由「Select **Improve the model for everyone** to review or change your preference.」改为「Select **Improve the model for everyone** to change whether your chats help train the model.」;同页 Web (signed in) 分步说明改为 profile menu 与「Turn off **Improve the model for everyone**」,Trusted Access、Managed workspaces 与 Business/Enterprise/Edu 默认不训练等条款未变,语义不变,锚点 openai-codex-data-controls-preference-steps 随引文改绑。覆盖消费档,不覆盖 API 档"
 
 [[source]]
 url = "https://help.openai.com/en/articles/8983778-how-are-files-vs-chats-retained"
@@ -96,9 +96,14 @@ text_zh = "使用个人 ChatGPT 账号的用户可在网页端 Settings > Data c
 anchor = "openai-codex-data-controls-preference-steps"
 
 [[product.training.point]]
-text = "The opt-out is not absolute: for Trusted Access programs such as Daybreak Blue, \"During Daybreak sessions on your personal account, we may use content from your interactions to improve our models even when “Improve the model for everyone” is off\". Outside a Trusted Access session the setting still applies to the account’s other activity"
-text_zh = "退出并非绝对:对 Daybreak Blue 等 Trusted Access 项目,厂商写明「During Daybreak sessions on your personal account, we may use content from your interactions to improve our models even when “Improve the model for everyone” is off」;非该类会话期间,该设置仍适用于账号的其他活动"
+text = "Daybreak Blue, a Trusted Access program, has a separate model-improvement setting: it is on by default, and the user can turn it off to opt out of having Daybreak Blue interactions used to improve models. The \"Improve the model for everyone\" setting still applies to the account’s other activity outside a Daybreak Blue session"
+text_zh = "Trusted Access 项目 Daybreak Blue 有独立的模型改进开关：默认开启，用户可关闭以退出「用 Daybreak Blue 交互改进模型」。在非 Daybreak Blue 会话期间，「Improve the model for everyone」设置仍适用于账号的其他活动"
 anchor = "openai-codex-personal-trusted-access-exception"
+
+[[product.training.point]]
+text = "A separate carve-out survives the opt-out: interactions flagged by OpenAI’s safety classifiers may be used to improve system- and model-level safeguards, including when the model-improvement setting is off (context: safety-classifier-flagged interactions)"
+text_zh = "另有一项不随退出而消失的例外：被 OpenAI 安全分类器标记的交互，即使模型改进开关已关闭，也可能被用于改进系统级与模型级安全防护（语境=安全分类器标记的交互）"
+anchor = "openai-codex-safety-classifier-exception"
 
 [product.zdr]
 mark = "unknown"
@@ -174,9 +179,14 @@ text_zh = "使用个人 ChatGPT 账号的用户可在网页端 Settings > Data c
 anchor = "openai-codex-data-controls-preference-steps"
 
 [[product.training.point]]
-text = "The opt-out is not absolute: for Trusted Access programs such as Daybreak Blue, \"During Daybreak sessions on your personal account, we may use content from your interactions to improve our models even when “Improve the model for everyone” is off\". Outside a Trusted Access session the setting still applies to the account’s other activity"
-text_zh = "退出并非绝对:对 Daybreak Blue 等 Trusted Access 项目,厂商写明「During Daybreak sessions on your personal account, we may use content from your interactions to improve our models even when “Improve the model for everyone” is off」;非该类会话期间,该设置仍适用于账号的其他活动"
+text = "Daybreak Blue, a Trusted Access program, has a separate model-improvement setting: it is on by default, and the user can turn it off to opt out of having Daybreak Blue interactions used to improve models. The \"Improve the model for everyone\" setting still applies to the account’s other activity outside a Daybreak Blue session"
+text_zh = "Trusted Access 项目 Daybreak Blue 有独立的模型改进开关：默认开启，用户可关闭以退出「用 Daybreak Blue 交互改进模型」。在非 Daybreak Blue 会话期间，「Improve the model for everyone」设置仍适用于账号的其他活动"
 anchor = "openai-codex-personal-trusted-access-exception"
+
+[[product.training.point]]
+text = "A separate carve-out survives the opt-out: interactions flagged by OpenAI’s safety classifiers may be used to improve system- and model-level safeguards, including when the model-improvement setting is off (context: safety-classifier-flagged interactions)"
+text_zh = "另有一项不随退出而消失的例外：被 OpenAI 安全分类器标记的交互，即使模型改进开关已关闭，也可能被用于改进系统级与模型级安全防护（语境=安全分类器标记的交互）"
+anchor = "openai-codex-safety-classifier-exception"
 
 [product.zdr]
 mark = "unknown"
@@ -475,7 +485,17 @@ topics = ["training"]
 
 [anchor.selector]
 prefix = ""
-exact = "During Daybreak sessions on your personal account, we may use content from your interactions to improve our models even when “Improve the model for everyone” is off."
+exact = "Daybreak Blue has a separate model improvement setting, similar to the one in ChatGPT. It is on by default, and you can turn it off to opt out of having your Daybreak Blue interactions used to improve our models."
+suffix = ""
+
+[[anchor]]
+id = "openai-codex-safety-classifier-exception"
+source_id = "c5bdc32bca931e70"
+topics = ["training"]
+
+[anchor.selector]
+prefix = ""
+exact = "For this reason, we may use interactions flagged by our safety classifiers to improve system- and model-level safeguards, including when the setting is off."
 suffix = ""
 
 [[anchor]]
