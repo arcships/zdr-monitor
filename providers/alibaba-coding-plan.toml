@@ -47,7 +47,7 @@ url = "https://www.alibabacloud.com/help/en/model-studio/regions"
 fetch = "browser"
 channel = "developer_data"
 tier = "core"
-note = "国际站百炼『Regions and endpoints』（2026-09-17 更新）。三层机制：地域决定接入点与数据存储位置；service deployment scope 决定**推理执行位置**（可选 Global，合规要求下选带地理边界的 scope）；用户静态数据始终留在所选地域。本快照全篇无「Coding Plan」字样，ap-southeast-1 只出现在通用端点示例与地域表，故本文件不把 Coding Plan 专属端点（coding-intl.dashscope.aliyuncs.com）或控制台订阅页固定 ap-southeast-1 当作本来源的证据——那两句属未取到快照的观察，见 coding-plan-personal 的 processing_region point。"
+note = "国际站百炼『Region and service deployment scope』（2026-12-08 更新，旧标题『Regions and service deployment scopes』）。三层机制：地域决定接入点与数据存储位置；service deployment scope 决定**推理执行位置**（可选 Global，合规要求下选带地理边界的 scope）；用户静态数据始终留在所选地域。本快照全篇无「Coding Plan」字样，ap-southeast-1 只出现在通用接入域名示例与地域表，故本文件不把 Coding Plan 专属端点（coding-intl.dashscope.aliyuncs.com）或控制台订阅页固定 ap-southeast-1 当作本来源的证据——那两句属未取到快照的观察，见 coding-plan-personal 的 processing_region point。"
 
 [[source]]
 url = "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio"
@@ -147,8 +147,8 @@ codes = ["selected"]
 anchor = "regions-request-data-stored-in-region"
 
 [[product.processing_region.point]]
-text = "developer_data (high): the Regions documentation — \"Regions determine the **access point and data storage location**\", \"Request data is stored in that region.\", \"Your static data always remains in the selected region.\" — the storage location and access point are set by the selected region, which is what codes=[\"selected\"] records"
-text_zh = "产品文档层（developer_data，高）：地域文档「Regions determine the access point and data storage location」「Request data is stored in that region.」「Your static data always remains in the selected region.」（锚点 regions-static-data-in-region）——数据存放地与接入点由所选 region 决定，这才是 codes=[\"selected\"] 的原文依据。本档无 provider 级（顶层）processing_region 判定块，机制描述即本档该锚点所指页面。"
+text = "developer_data (high): the Regions documentation — \"The region determines the **access point and data storage location**\", \"the request data is stored in that region\", \"users' static data always remains in the selected region\" — the storage location and access point are set by the selected region, which is what codes=[\"selected\"] records"
+text_zh = "产品文档层（developer_data，高）：地域文档「The region determines the access point and data storage location」「the request data is stored in that region」「users' static data always remains in the selected region」（锚点 regions-static-data-in-region）——数据存放地与接入点由所选 region 决定，这才是 codes=[\"selected\"] 的原文依据。本档无 provider 级（顶层）processing_region 判定块，机制描述即本档该锚点所指页面。"
 anchor = "regions-static-data-in-region"
 
 [[product.processing_region.point]]
@@ -162,8 +162,8 @@ text_zh = "**边界**（国际站 Product Terms §4.48.1(g)(viii)）：Member Co
 anchor = "pt-region-facilities-country"
 
 [[product.processing_region.point]]
-text = "**Boundary**: the storage location and the inference execution location are two different variables. Regions doc — \"Service deployment scope: Determines the **inference execution location**. If you have data compliance requirements, select a scope with specific geographic boundaries. Otherwise, select the Global scope for a larger inference resource pool\" — with the Global scope selected, inference nodes may execute across geographic boundaries, so \"data stays in the selected region\" holds for storage and static data, not for inference execution"
-text_zh = "**边界**：存储地与推理执行地是两个变量。地域文档「Service deployment scope: Determines the inference execution location. If you have data compliance requirements, select a scope with specific geographic boundaries. Otherwise, select the Global scope for a larger inference resource pool」——选 Global scope 时推理可跨地理边界执行，故「数据留在所选 region」只对存储与静态数据成立，对推理执行不成立（Global 不是存储地，本档不把它写成 code）。"
+text = "**Boundary**: the storage location and the inference execution location are two different variables. Regions doc — \"Service deployment scope: determines **where inference runs**. If you have data compliance requirements, choose a deployment scope with a specific geographic boundary; if you have no compliance requirements, choose the Global deployment scope (with a larger inference resource pool)\" — with the Global scope selected, inference nodes may execute across geographic boundaries, so \"data stays in the selected region\" holds for storage and static data, not for inference execution"
+text_zh = "**边界**：存储地与推理执行地是两个变量。地域文档「Service deployment scope: determines where inference runs. If you have data compliance requirements, choose a deployment scope with a specific geographic boundary; if you have no compliance requirements, choose the Global deployment scope (with a larger inference resource pool)」——选 Global scope 时推理可跨地理边界执行，故「数据留在所选 region」只对存储与静态数据成立，对推理执行不成立（Global 不是存储地，本档不把它写成 code）。"
 anchor = "regions-deployment-scope-inference"
 
 [product.role]
@@ -290,8 +290,8 @@ codes = ["selected"]
 anchor = "regions-request-data-stored-in-region"
 
 [[product.processing_region.point]]
-text = "developer_data (high): the Regions documentation — \"Regions determine the **access point and data storage location**\", \"Request data is stored in that region.\", \"Your static data always remains in the selected region.\" — the storage location is the region the customer selects, which is what codes=[\"selected\"] records"
-text_zh = "①**产品文档层（国际站）**——地域文档「Regions determine the access point and data storage location」「Request data is stored in that region.」「Your static data always remains in the selected region.」（锚点 regions-static-data-in-region）：接入点与数据存储位置由所选 region 决定，请求数据存储在所选地域。codes=[\"selected\"] 的原文依据就是这一组，不是下面 4.48.1(viii)。"
+text = "developer_data (high): the Regions documentation — \"The region determines the **access point and data storage location**\", \"the request data is stored in that region\", \"users' static data always remains in the selected region\" — the storage location is the region the customer selects, which is what codes=[\"selected\"] records"
+text_zh = "①**产品文档层（国际站）**——地域文档「The region determines the access point and data storage location」「the request data is stored in that region」「users' static data always remains in the selected region」（锚点 regions-static-data-in-region）：接入点与数据存储位置由所选 region 决定，请求数据存储在所选地域。codes=[\"selected\"] 的原文依据就是这一组，不是下面 4.48.1(viii)。"
 anchor = "regions-static-data-in-region"
 
 [[product.processing_region.point]]
@@ -300,8 +300,8 @@ text_zh = "②**合同层（国际站）**——DPA §6.1「You decide where to 
 anchor = "dpa-region-selected-region"
 
 [[product.processing_region.point]]
-text = "**Boundary — Global scope is an inference variable, not a storage region**: \"Service deployment scope: Determines the **inference execution location**. If you have data compliance requirements, select a scope with specific geographic boundaries. Otherwise, select the Global scope for a larger inference resource pool\" — storage location and inference execution location are two different variables, and with the Global scope selected inference may cross geographic boundaries. Global is therefore not written into codes"
-text_zh = "③**边界——Global 是推理变量，不是存储地**：「Service deployment scope: Determines the inference execution location. If you have data compliance requirements, select a scope with specific geographic boundaries. Otherwise, select the Global scope for a larger inference resource pool」（锚点 regions-deployment-scope-inference）——存储地与推理执行地是两个变量，选 Global scope 时推理可跨地理边界执行，故 Global 不写进 codes。"
+text = "**Boundary — Global scope is an inference variable, not a storage region**: \"Service deployment scope: determines **where inference runs**. If you have data compliance requirements, choose a deployment scope with a specific geographic boundary; if you have no compliance requirements, choose the Global deployment scope (with a larger inference resource pool)\" — storage location and inference execution location are two different variables, and with the Global scope selected inference may cross geographic boundaries. Global is therefore not written into codes"
+text_zh = "③**边界——Global 是推理变量，不是存储地**：「Service deployment scope: determines where inference runs. If you have data compliance requirements, choose a deployment scope with a specific geographic boundary; if you have no compliance requirements, choose the Global deployment scope (with a larger inference resource pool)」（锚点 regions-deployment-scope-inference）——存储地与推理执行地是两个变量，选 Global scope 时推理可跨地理边界执行，故 Global 不写进 codes。"
 anchor = "regions-deployment-scope-inference"
 
 [[product.processing_region.point]]
@@ -665,16 +665,9 @@ source_id = "37925467448c9361"
 topics = ["processing_region"]
 
 [anchor.selector]
-prefix = """
-int.
-
-A complete model invocation flow is as follows:
-
-1.   """
-exact = "Your application sends a request to the selected **region** through the endpoint. Request data is stored in that region"
-suffix = """
-.
-2.   The region forwards the request to inference nodes wi"""
+prefix = "A complete model invocation involves the following steps:"
+exact = "The application sends the request to the selected **region** through the access domain, and the request data is stored in that region"
+suffix = "The access region forwards the request to inference nodes within the"
 
 [[anchor]]
 id = "regions-deployment-scope-inference"
@@ -682,14 +675,9 @@ source_id = "37925467448c9361"
 topics = ["processing_region"]
 
 [anchor.selector]
-prefix = """
- location**. Choose a nearby region to reduce latency.
-
-*   """
-exact = "Service deployment scope: Determines the **inference execution location**. If you have data compliance requirements, select a scope with specific geographic boundaries. Otherwise, select the Global scope for a larger inference resource pool"
-suffix = """
-.
-*   Endpoint: Affects **concurrency limits, timeouts, and """
+prefix = "The region determines the **access point and data storage location**. Choosing a nearby region reduces latency."
+exact = "Service deployment scope: determines **where inference runs**. If you have data compliance requirements, choose a deployment scope with a specific geographic boundary; if you have no compliance requirements, choose the Global deployment scope (with a larger inference resource pool)"
+suffix = "Access domain: affects **service guarantees such as concurrency limits and timeouts**."
 
 [[anchor]]
 id = "regions-static-data-in-region"
@@ -697,12 +685,9 @@ source_id = "37925467448c9361"
 topics = ["processing_region"]
 
 [anchor.selector]
-prefix = " region for storage and then sent back to your application. "
-exact = "Your static data always remains in the selected region."
-suffix = """
-
-
-![Image 1: image](https://help-static-aliyun-doc.aliyuncs."""
+prefix = "The inference result returns to the access region for storage and is then returned to the application ("
+exact = "users' static data always remains in the selected region"
+suffix = ")."
 
 [[anchor]]
 id = "dpa-region-selected-region"
