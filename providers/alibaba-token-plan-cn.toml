@@ -24,7 +24,13 @@ note = "百炼模型页 glm-5.3(国内站,更新时间 2026-09-15)。同上,推�
 url = "https://help.aliyun.com/zh/model-studio/model-telemetry"
 channel = "developer_data"
 tier = "core"
-note = "百炼「监控告警」(国内站,平台级文档,未点名 Token Plan)。区分保留对象:审计日志默认开启、存平台侧、不含 Prompt/Response;推理日志默认关闭、需手动开启、开启后含完整 Prompt/Response 且写入用户自有 SLS 日志库。上一轮未收录,本轮新发现,作 retention 的对象区分旁证。"
+note = "百炼「模型监控」(国内站,平台级文档,未点名 Token Plan)。2026-12-02 快照由原「监控告警」页改版而来：日志章节迁至「模型日志」页,日志投递随之迁出,监控数据投递留在本页;本页保留监控指标、告警与监控数据投递。「百炼平台默认在平台侧存储监控指标,无需投递即可在控制台查看」用于 retention 的平台侧默认存储旁证。审计/推理日志的对象区分改以 model-log 页为锚点。"
+
+[[source]]
+url = "https://help.aliyun.com/zh/model-studio/model-log"
+channel = "developer_data"
+tier = "core"
+note = "百炼「模型日志」(国内站,平台级文档,未点名 Token Plan)。原「监控告警」页的日志/数据投递章节迁至本页,载明审计日志默认开启、存平台侧、不含 Prompt/Response;推理日志默认关闭、需手动开启、含完整 Prompt/Response 且写入用户自有 SLS 日志库。用于 retention 的对象区分旁证。"
 
 [[source]]
 url = "https://help.aliyun.com/zh/model-studio/regions"
@@ -455,28 +461,23 @@ suffix = """
 
 [[anchor]]
 id = "retention-audit-log-default-platform-side"
-source_id = "b340c5aef286d905"
+source_id = "02f023b6c572d96b"
 topics = ["retention"]
 
 [anchor.selector]
-prefix = """
-表中的**查看详情**打开告警详情侧边面板；详情侧边面板的状态仅有**已恢复**与**告警中**两种。
-
-## 日志
-
-"""
+prefix = "百炼平台默认记录审计日志，可开启推理日志记录完整 Prompt/Response，并支持将日志投递至日志服务（SLS）日志库；调用时可通过自定义请求头在审计日志中关联业务标识。"
 exact = "百炼平台默认记录审计日志（存储在平台侧，无需配置），记录每次模型调用的请求信息但不包含 Prompt/Response。"
-suffix = "推理日志记录完整的 Prompt/Response 与中间步骤，需手动开启，并依赖日志投递将日志写入自有的日志服务（SL"
+suffix = "推理日志记录完整的 Prompt/Response 与中间步骤，需手动开启，并依赖日志投递将日志写入自有的日志服务（SLS）日志库。"
 
 [[anchor]]
 id = "retention-inference-log-optin-full-prompt"
-source_id = "b340c5aef286d905"
+source_id = "02f023b6c572d96b"
 topics = ["retention", "training"]
 
 [anchor.selector]
 prefix = "百炼平台默认记录审计日志（存储在平台侧，无需配置），记录每次模型调用的请求信息但不包含 Prompt/Response。"
 exact = "推理日志记录完整的 Prompt/Response 与中间步骤，需手动开启，并依赖日志投递将日志写入自有的日志服务（SLS）日志库"
-suffix = "（日志投递见[数据投递](https://help.aliyun.com/zh/model-studio/model-t"
+suffix = "## 审计日志"
 
 [[anchor]]
 id = "retention-telemetry-platform-side-default"
@@ -484,15 +485,9 @@ source_id = "b340c5aef286d905"
 topics = ["retention"]
 
 [anchor.selector]
-prefix = """
-
-推理日志记录完整 Prompt/Response，适合复现异常请求、调试模型输出与排查偶发问题。
-
-## 数据投递
-
-"""
-exact = "百炼平台默认在平台侧存储监控指标与审计日志，无需投递即可在控制台查看。"
-suffix = "如需将监控指标或日志投递到自有云产品（用于长期留存或对接自有运维系统，会产生云产品费用），开启对应的数据投递：监控数据投"
+prefix = ""
+exact = "百炼平台默认在平台侧存储监控指标，无需投递即可在控制台查看。"
+suffix = ""
 
 [[anchor]]
 id = "role-deepseek-v4-pro-inference-provider"
