@@ -12,13 +12,13 @@ doc = "https://docs.z.ai/legal-agreement/terms-of-use"
 url = "https://docs.z.ai/legal-agreement/privacy-policy"
 channel = "consumer_privacy"
 tier = "core"
-note = "Z.AI 国际站 Privacy Policy（Last Update: September 29, 2025；控制者 JINGSHENG HENGXING TECHNOLOGY PTE.LTD，新加坡），同页末尾内嵌 Data Processing Addendum for API Services（DPA）。文档自身划了两条 scope：隐私政策本体『only applies to individual users and does not apply to content that we process on behalf of customers of our business offerings』→ 覆盖个人档（Lite/Pro/Max）：§1 公司为 controller、§7 保留期（input 随账户存续）、§8 处理地新加坡；DPA『governs the processing of the data provided by business and enterprises users（“Customers”）through API Services』→ 只覆盖企业/API 档：§1 客户为 controller、公司为 processor，§3(a) 新加坡，§4(b) 内容实时处理不存服务器，§4(c) 其他 Customer Data 终止后删除。同一 URL 覆盖两套档位口径，档位差异写入 scope_note 与 products[]。channel 判为 consumer_privacy：该 URL 是面向 individual users 的隐私政策本体，企业 DPA 只是同页内嵌章节。"
+note = "Z.AI 国际站 Privacy Policy（Last Update: December 5, 2026；控制者 JINGSHENG HENGXING TECHNOLOGY PTE.LTD，新加坡），同页末尾内嵌 Data Processing Addendum for API Services（DPA）。2026-12-05 版把服务拆成 Consumer Services 与 Business Services：API Services 属 Business Services，Additional Terms 对任何使用 API Services 的主体（自然人、独资经营者或组织）都适用。隐私政策本体 §3.1.1 允许用 Consumer User 的 inputs/outputs/files 改进产品并训练/优化模型（可退出），§3.1.2 明说这套 Consumer Services 训练不适用于 Business Services；API Services 则另写『We will not train models on End User Content except …』。§7 不再写『input 随账户存续』，改为 personal data 按需保留、account information 在账户活跃期保留；DPA 覆盖 Business Users 使用 API Services 的数据：§3(a) 新加坡，§4(b) API inputs/outputs 仅在必要范围保留，零保留须另行书面协议，§4(c) 其余 Business User Data 在最短必要期限届满后删除。同一 URL 覆盖消费档与 Business/API 档两套口径，档位差异写入 products[]。channel 判为 consumer_privacy：该 URL 是 Privacy Policy 本体，企业 DPA 只是同页内嵌章节。"
 
 [[source]]
 url = "https://docs.z.ai/legal-agreement/terms-of-use"
 channel = "contract"
 tier = "core"
-note = "Z.AI 国际站 Terms of Use（Last Update: April 14, 2026；签约主体 JINGSHENG HENGXING TECHNOLOGY PTE.LTD，新加坡；适用范围自述为『as a user of the Z.ai accessible via z.ai/model-api』）。本页同时内嵌 Additional Terms for API Services。本档（GLM Coding Plan）没有独立条款页，subscription-terms §4.1 要求订阅者遵守 Terms of Use，故 ToU 是本档的合同层。页内并存两套训练口径：§IV.3(a)『For individual users, we reserve the right to process any User Content to improve our existing Services and/or to develop new products and services』并授权把非个人数据的 User Content 用于开发改进 ML/AI 技术、可存储于境外；§IV.5 对 individual users 又授予『unconditional, irrevocable … perpetual, worldwide license』；而 §IV.7 与 Additional Terms §3(b) 的『不训练』只写给『enterprises and developers using API Services』，Additional Terms 并声明其对该类使用优先于 ToU。本档被 subscription-terms §4.3 定义为 Personal-Use Only 的自然人个人订阅，落哪一套无厂商明文。"
+note = "Z.AI 国际站 Terms of Use（Last Update: December 5, 2026；签约主体 JINGSHENG HENGXING TECHNOLOGY PTE.LTD，新加坡）。2026-12-05 版把用户分为 Consumer User / Business User，Business Services 包括 API Services 以及 business/team/enterprise plan 下的功能；API Services 的 Additional Terms 明说对自然人、独资经营者或组织都适用，并在冲突时优先。页内训练口径：§IV.3(a) 只对 Consumer Users，仍保留处理 User Content 以改进 Services/products 的权利，并同意把非个人数据用于开发改进 ML/AI、可存境外；§IV.5 只写 Consumer Users 可用 User Content 提供服务，旧版的 perpetual/worldwide 许可已删除；§IV.7 只对 Business Users using API Services，写『We will not train models on such User Content, except …』。§XII.1 新增：双方另行签署的关于保留/使用（含训练限制或零数据保留）的书面协议优先于本 Terms 与 Additional Terms。本档（GLM Coding Plan）没有独立条款页，subscription-terms §4.1 要求订阅者遵守 Terms of Use，故 ToU 是本档的合同层；本档被 subscription-terms §4.3 定义为 Personal-Use Only 的自然人个人订阅，落哪一套无厂商明文。"
 
 [[product]]
 id = "coding-plan-personal"
@@ -28,47 +28,50 @@ plan_level = "individual"
 
 [product.training]
 mark = "no"
+mode = "opt_out"
 anchor = "tou-training-individual-reserve"
 
 [[product.training.point]]
-text_zh = "个人档（Lite/Pro/Max）没有『不训练』承诺。ToU §IV.3(a) 对 individual users 明文『we reserve the right to process any User Content to improve our existing Services and/or to develop new products and services』，并授权把非个人数据的 User Content 用于开发改进 ML/AI 技术"
+text_zh = "个人档（Lite/Pro/Max）没有『不训练』承诺。隐私政策 §3.1.1 明说 Consumer Services 可用『some of your inputs, responses generated for you, files you ask us to read or process』改进产品并『train and refine our models』；ToU §IV.3(a) 对 Consumer Users 仍保留处理 User Content 以改进 Services/products 的权利，并同意把非个人数据用于开发改进 ML/AI、可存境外。"
 
 [[product.training.point]]
-text_zh = "§IV.5 再授予 unconditional/irrevocable/perpetual/worldwide 许可。§IV.7 与 Additional Terms §3(b) 的『We will not use End User Content to develop or improve Services』只写给『enterprises and developers using API Services』，而本档被 subscription-terms §4.3 定义为仅授权自然人的个人订阅。隐私政策 §3 的『train and improve our models』一行只把 Account/Communication/Log/Usage/Device/Cookies 列为处理对象，未列 User Content，与 ToU §IV.3(a) 的授权不一致——两文并存时合同层（ToU）优先，故按 ToU 判。ZCode（官方支持工具第一名）的隐私政策反其道：训练 opt-in 且默认关闭，说明 Z.AI 生态内不同产品口径不同，不能互推。"
+text = "An opt-out now exists, but it does not turn the default into a no-train promise: privacy policy §3.1.1 『You can opt out of this use at any time through your Z.ai settings or by emailing user_feedback@z.ai. Opting out does not affect your ability to use Consumer Services.』 The default is still that Consumer Services inputs/outputs may be used to train and refine models, so mark stays no with mode=opt_out."
+text_zh = "出现了退出通道，但不把默认口径变成「不训练」：隐私政策 §3.1.1『You can opt out of this use at any time through your Z.ai settings or by emailing user_feedback@z.ai. Opting out does not affect your ability to use Consumer Services.』默认仍是 Consumer Services 的 inputs/outputs 可被用于训练和优化模型，故 mark 仍为 no，mode=opt_out。"
+anchor = "pp-consumer-training-opt-out"
 
 [[product.training.point]]
-text = "Qualification that is not limited to individual users: ToU §IV.3(b) 『We may collect performance and usage metrics and data pertaining to your access and/or utilization of the Services … We retain the right to use such metrics and data to enhance the quality, functionality, and other aspects of the Services and their underlying technologies.』 Unlike §IV.3(a) in the same paragraph it carries no 『For individual users』 limiter, so on its face it covers ToU users generally; its object is performance/usage metrics and technical data rather than User Content, which is why it does not by itself decide a tier's verdict."
-text_zh = "一条不限 individual users 的限定：ToU §IV.3(b)『We may collect performance and usage metrics and data pertaining to your access and/or utilization of the Services … We retain the right to use such metrics and data to enhance the quality, functionality, and other aspects of the Services and their underlying technologies.』同段 §IV.3(a) 有『For individual users』限定而 b) 没有，文面上对 ToU 用户普遍成立；对象是性能/使用指标与技术数据而非 User Content，故它本身不决定某一档的结论。"
+text = "Qualification that is not limited to Consumer Users: ToU §IV.3(b) 『We may collect technical and operational metrics about your access to and use of the Services, such as model versions invoked, request timestamps, token counts, latency, status codes, error and crash reports, and similar diagnostic data necessary to operate, secure, maintain, and improve the quality, reliability, and performance of the Services.』 Unlike §IV.3(a) it carries no 『For Consumer Users』 limiter, so on its face it covers ToU users generally; its object is technical/operational metrics rather than User Content, which is why it does not by itself decide a tier's verdict."
+text_zh = "一条不限 Consumer Users 的限定：ToU §IV.3(b)『We may collect technical and operational metrics about your access to and use of the Services, such as model versions invoked, request timestamps, token counts, latency, status codes, error and crash reports, and similar diagnostic data necessary to operate, secure, maintain, and improve the quality, reliability, and performance of the Services.』同段 §IV.3(a) 有『For Consumer Users』限定而 b) 没有，文面上对 ToU 用户普遍成立；对象是技术/运营指标而非 User Content，故它本身不决定某一档的结论。"
 anchor = "tou-training-metrics-improve"
 
 [product.zdr]
 mark = "no"
-anchor = "pp-retention-input-account"
+anchor = "pp-retention-as-needed"
 
 [[product.zdr.point]]
-text_zh = "个人档既无 ZDR 产品能力也无 ZDR 承诺：隐私政策 §7 明示 input 随账户保留，ToU §IV.3(a)(i) 明文授权『utilization and storage of User Content that does not constitute personal data』，§IV.5 还授予永久存储许可。厂商公开文档（含 llms.txt 全量索引、WebSearch 中英文）里不存在面向 Coding Plan 的零保留页面或申请入口。DPA §4(b) 的『不存服务器』只对 business/enterprises API Customers 成立，scope 不覆盖个人订阅。"
+text_zh = "个人档既无 ZDR 产品能力也无 ZDR 承诺：隐私政策 §7 只说 personal data『retain … as long as it is needed to provide our Services』、account information 在账户活跃期保留；ToU §IV.3(a) 仍授权『utilization and storage of User Content that does not constitute personal data』并同意境外存储。旧版『input 随账户存续』句与 §IV.5 的永久许可已在 2026-12-05 版删除。厂商公开文档（含 llms.txt 全量索引、WebSearch 中英文）里不存在面向 Consumer Services/Coding Plan 的零保留页面或申请入口。DPA §4(b) 只对 Business Users 使用 API Services 成立，且新文本也不再默认零保留——零保留须另行签署书面协议。ToU §XII.1 也说若双方另行书面协议包含零保留安排则优先，但未给出面向 Consumer Services 的申请入口或产品化方案，故个人档仍判 no。"
 
 [[product.zdr.point]]
-text = "Related conditional exception: ToU §IV.3(c) 『notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation』. It is user-side feature triggered (public sharing), not the default state, and it makes 「content stays only with the vendor until the account is deleted」 an incomplete description."
-text_zh = "相关条件例外：ToU §IV.3(c)『notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation』。由用户侧功能（公开分享）触发，非默认状态；它使「内容只存在厂商处直到注销」这一描述不完整。"
+text = "Related conditional exception: ToU §IV.3(c) 『notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation』. It is user-side feature triggered (public sharing), not the default state, and it makes 「content stays only with the vendor until the retention period ends」 an incomplete description."
+text_zh = "相关条件例外：ToU §IV.3(c)『notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation』。由用户侧功能（公开分享）触发，非默认状态；它使「内容只存在厂商处直到保留期结束」这一描述不完整。"
 anchor = "tou-public-sharing-unrestricted"
 
 [product.retention]
 object = "mixed"
 basis = "as_needed"
-anchor = "pp-retention-input-account"
+anchor = "pp-retention-as-needed"
 
 [[product.retention.point]]
-text_zh = "对象=用户输入/User Content。隐私政策 §7：『when we process your personal data to provide you with the Services, we retain it as long as you have an account. This includes your account information, input.』——期限类型是『账户存续期』（非下限也非固定上限），账户删除或违约时另行处理（违约时仍按需保留）。§2.1 对 User Content 另有『processed in real-time』措辞，但那是处理方式，不回答留存，与 §7 不冲突。上下文/KV 缓存是另一对象：help/faq 明说缓存保留时长『has not yet been announced』，cache.md 只有『reasonable time limits』。企业/API 档口径完全不同（DPA §4(b) 内容不落盘、§4(c) 终止后删除），不可套到个人档。"
+text_zh = "对象=个人数据/User Content。隐私政策 §7：『We retain personal data for as long as it is needed to provide our Services and for the other purposes outlined in this Privacy Policy.』——期限类型是按需（既非固定天数也非下限）；同节另说 account information 在账户活跃期间保留，User Content 文件存于 Cloud、可查看/管理/删除。旧版『input 随账户存续』的具体句已删除，不能再用『账户存续期』描述输入内容。上下文/KV 缓存是另一对象：help/faq 明说缓存保留时长『has not yet been announced』，cache.md 只有『reasonable time limits』。Business/API 档口径不同（DPA §4(b) 仅在必要范围保留、§4(c) 最短必要期限届满后删除），不可套到个人档。"
 
 [[product.retention.point]]
-text = "A deletion trigger that exists on top of 「account lifetime」: privacy policy §5 『You also are able to delete individual conversations, which will be removed immediately from your conversation history and automatically deleted from our back-end.』 Context = user-initiated deletion, so it is not a default zero-retention configuration; basis stays as_needed because this sentence describes a deletion trigger, not a period type."
-text_zh = "「账户存续」之外还有一条删除通道：隐私政策 §5『You also are able to delete individual conversations, which will be removed immediately from your conversation history and automatically deleted from our back-end.』语境=用户主动删除（非默认零保留），故不改变 basis=as_needed——该句讲的是删除触发，不是期限类型。"
+text = "A deletion trigger that exists on top of as-needed retention: privacy policy §5 『You also are able to delete individual conversations, which will be removed immediately from your conversation history and automatically deleted from our back-end.』 Context = user-initiated deletion, so it is not a default zero-retention configuration; basis stays as_needed because this sentence describes a deletion trigger, not a period type."
+text_zh = "「按需保留」之外还有一条删除通道：隐私政策 §5『You also are able to delete individual conversations, which will be removed immediately from your conversation history and automatically deleted from our back-end.』语境=用户主动删除（非默认零保留），故不改变 basis=as_needed——该句讲的是删除触发，不是期限类型。"
 anchor = "pp-delete-individual-conversations"
 
 [[product.retention.point]]
-text = "Conditional exception that goes beyond account lifetime: ToU §IV.3(c) 『notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation』. Triggered by the user turning on a public-sharing feature (not the default state); the clause says so itself with notwithstanding any other provision."
-text_zh = "超出「账户存续期」的条件例外：ToU §IV.3(c)『notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation』——触发条件是用户启用公开分享功能（非默认状态），条款自述 notwithstanding any other provision。"
+text = "Conditional exception that goes beyond as-needed retention: ToU §IV.3(c) 『notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation』. Triggered by the user turning on a public-sharing feature (not the default state); the clause says so itself with notwithstanding any other provision."
+text_zh = "超出「按需保留」的条件例外：ToU §IV.3(c)『notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation』——触发条件是用户启用公开分享功能（非默认状态），条款自述 notwithstanding any other provision。"
 anchor = "tou-public-sharing-unrestricted"
 
 [product.processing_region]
@@ -76,7 +79,7 @@ codes = ["SG"]
 anchor = "pp-region-singapore"
 
 [[product.processing_region.point]]
-text_zh = "隐私政策 §8：『We generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore.』ToU §IV.3(a)(ii) 对 individual users 另行取得『processing and storage of such User Content in locations outside of the jurisdiction where you access or use the Services』的同意，即个人档存在跨境存储的合同授权（具体地点未列明）。企业/API 档同一结论，依据 DPA §3(a)。"
+text_zh = "隐私政策 §8：『We generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore.』ToU §IV.3(a)(ii) 对 Consumer Users 另行取得『processing and storage of such User Content in locations outside of the jurisdiction where you access or use the Services』的同意，即个人档存在跨境存储的合同授权（具体地点未列明）。Business/API 档同一结论，依据 DPA §3(a)。"
 
 [[product.processing_region.point]]
 text = "The same section's own safeguard sentence, which is the exit from a hard residency reading: privacy policy §8 『We implement appropriate safeguards to ensure that your personal data remains protected in line with this Privacy Policy and applicable laws, and we only transfer your data abroad in compliance with applicable laws and legally recognized transfer mechanisms.』 Singapore is stated as 「generally」, not as an exclusive processing location."
@@ -88,7 +91,7 @@ kind = "controller"
 anchor = "pp-controller"
 
 [[product.role.point]]
-text_zh = "隐私政策 §1：『JINGSHENG HENGXING TECHNOLOGY PTE.LTD is the controller and is responsible for the processing of your Personal Data』——个人档是控制者角色，不是受托处理方（与 API 档相反，DPA §1 下客户是 controller、公司是 processor）。购买页 z.ai/subscribe 页脚也只指向这份面向 individual users 的隐私政策。"
+text_zh = "隐私政策 §1：『JINGSHENG HENGXING TECHNOLOGY PTE.LTD is the controller and is responsible for the processing of your Personal Data』——个人档是控制者角色，不是受托处理方（与 API 档相反，DPA 前言下 Business User 是 controller、公司是 processor）。购买页 z.ai/subscribe 页脚也只指向这份面向 Consumer Users 的隐私政策。"
 
 [[product]]
 id = "coding-plan-team"
@@ -107,12 +110,12 @@ searched = [
 ]
 
 [[product.training.point]]
-text = "The only two no-train sentences in the public text are scoped to API Services: Additional Terms §3(b) 『We will not use End User Content to develop or improve Services, unless you explicitly agree to such use.』 and the same-purpose sentence in ToU §IV.7, which is addressed to 『For enterprises and developers using API Services』. Additional Terms self-describes its scope as 『The use of API services (“API Services”) by business and developers on Z.ai platform』. The Team tier is a seat subscription of the Coding Plan; the vendor never states that this subscription is an API Services use under the Additional Terms or the DPA. No sentence in either snapshot therefore promises this tier that its content is not used for training, so the verdict is unknown, not yes."
-text_zh = "厂商公开文本里仅有的两句「不训练」都自限在 API Services 上：Additional Terms §3(b)『We will not use End User Content to develop or improve Services, unless you explicitly agree to such use.』与 ToU §IV.7 的同旨句（写给『For enterprises and developers using API Services』）；Additional Terms 的 scope 句自述为『The use of API services (“API Services”) by business and developers on Z.ai platform』。Team 档是 Coding Plan 的席位订阅，厂商没有一句把该订阅写成 Additional Terms 或 DPA 意义上的 API Services 使用，故两份快照里都没有一句为本档承诺「不训练」，结论按保守假设记 unknown，不记 yes。"
+text = "The no-train sentences remain scoped to API Services: privacy policy §3.1.2 『We will not train models on End User Content except to the extent necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback or troubleshooting requests you submit.』, DPA §4(b) 『The Company will not use such data to train models except as necessary to prevent abuse, maintain the safety and security of the Services, improve its safety mechanisms, or address feedback or troubleshooting requests submitted by the Business User.』, Additional Terms §3(b) 『We will not train models on End User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback or troubleshooting requests you submit.』, and ToU §IV.7, addressed to 『For Business Users using API Services』. The 2026-12-05 definitions do bring team-plan features inside 『Business Services』 (『the API Services and any features made available to organizations under a business, team, or enterprise plan』), and privacy policy §3.1.2 says the Consumer Services training described above does not apply to Business Services; but every operative no-train promise is still API-Services-specific, and the vendor never states that a Coding Plan Team seat subscription is an API Services use under the Additional Terms or the DPA. No sentence therefore promises this tier that its content is not used for training, so the verdict stays unknown, not yes."
+text_zh = "「不训练」的句子仍自限在 API Services 上：隐私政策 §3.1.2『We will not train models on End User Content except to the extent necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback or troubleshooting requests you submit.』、DPA §4(b)『The Company will not use such data to train models except as necessary to prevent abuse, maintain the safety and security of the Services, improve its safety mechanisms, or address feedback or troubleshooting requests submitted by the Business User.』、Additional Terms §3(b)『We will not train models on End User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback or troubleshooting requests you submit.』，以及写给『For Business Users using API Services』的 ToU §IV.7。2026-12-05 的定义确实把 team plan 下的功能纳入『Business Services』（『the API Services and any features made available to organizations under a business, team, or enterprise plan』），隐私政策 §3.1.2 也说前述 Consumer Services 训练不适用于 Business Services；但所有操作性「不训练」承诺仍只写给 API Services，厂商没有一句说 Coding Plan Team 席位订阅就是 Additional Terms 或 DPA 意义上的 API Services 使用，故没有一句为本档承诺「不训练」，结论仍记 unknown，不记 yes。"
 
 [[product.training.point]]
-text = "A clause that is not limited to individual users, recorded as a qualification: ToU §IV.3(b) 『We may collect performance and usage metrics and data pertaining to your access and/or utilization of the Services … We retain the right to use such metrics and data to enhance the quality, functionality, and other aspects of the Services and their underlying technologies.』 Unlike §IV.3(a) in the same paragraph it carries no 『For individual users』 limiter, so on its face it covers ToU users generally. Its object is performance/usage metrics and technical data rather than User Content, so it is not an independent finding on this tier either way; whether it reaches the Team tier rests on the same unconfirmed tier mapping."
-text_zh = "一条不限 individual users、作为限定记录的条款：ToU §IV.3(b)『We may collect performance and usage metrics and data pertaining to your access and/or utilization of the Services … We retain the right to use such metrics and data to enhance the quality, functionality, and other aspects of the Services and their underlying technologies.』同段 §IV.3(a) 有『For individual users』限定而 b) 没有，文面上对 ToU 用户普遍成立。其对象是性能/使用指标与技术数据而非 User Content，故不构成本档训练与否的独立结论；它是否落到本档，同样依赖那个未获厂商确认的档位映射。"
+text = "A clause that is not limited to Consumer Users, recorded as a qualification: ToU §IV.3(b) 『We may collect technical and operational metrics about your access to and use of the Services, such as model versions invoked, request timestamps, token counts, latency, status codes, error and crash reports, and similar diagnostic data necessary to operate, secure, maintain, and improve the quality, reliability, and performance of the Services.』 Unlike §IV.3(a) in the same paragraph it carries no 『For Consumer Users』 limiter, so on its face it covers ToU users generally. Its object is technical/operational metrics rather than User Content, so it is not an independent finding on this tier either way; whether it reaches the Team tier rests on the same unconfirmed tier mapping."
+text_zh = "一条不限 Consumer Users、作为限定记录的条款：ToU §IV.3(b)『We may collect technical and operational metrics about your access to and use of the Services, such as model versions invoked, request timestamps, token counts, latency, status codes, error and crash reports, and similar diagnostic data necessary to operate, secure, maintain, and improve the quality, reliability, and performance of the Services.』同段 §IV.3(a) 有『For Consumer Users』限定而 b) 没有，文面上对 ToU 用户普遍成立。其对象是技术/运营指标而非 User Content，故不构成本档训练与否的独立结论；它是否落到本档，同样依赖那个未获厂商确认的档位映射。"
 
 [[product.training.point]]
 text = "Why nothing is bound here: the only quotable no-train sentences are the API Services ones above, and binding one to this dimension would present the unconfirmed tier mapping as the vendor's own wording. The auxiliary material also has no snapshot to quote — the devpack/teamplan.md entitlement page (which lists 『Data is not used for model training by default』 as a Team-tier feature) is not part of this provider's snapshots, and neither is the subscription-terms document whose §4.3 makes the individual tier Personal-Use Only."
@@ -120,77 +123,77 @@ text_zh = "本档为什么没有绑引文：可引的「不训练」只有上面
 
 [product.zdr]
 mark = "yes"
-mode = "default"
-anchor = "dpa-no-store-realtime"
+mode = "by_contract"
+anchor = "dpa-zdr-by-agreement"
 
 [[product.zdr.point]]
-text = "The clause itself, for the record: DPA §4(b) 『The Company do not store any of the content the Customer or its End Users provide or generate while using our Services. This includes any texts, or other data you input. This information is processed in real-time to provide the Customer and End Users with the API Service and is not saved on our servers.』 For API business customers this is the default behaviour, not an application-based feature — there is no request form and no switch, hence mode=default."
-text_zh = "条款原文（备查）：DPA §4(b)『The Company do not store any of the content the Customer or its End Users provide or generate while using our Services. This includes any texts, or other data you input. This information is processed in real-time to provide the Customer and End Users with the API Service and is not saved on our servers.』对 API 企业客户是默认行为而非申请制功能——没有申请入口、没有开关，故 mode=default。"
+text = "The clause itself, for the record: DPA §4(b) 『The Company retains Business User Data in API inputs and outputs only to the extent necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or violations of its policies, comply with applicable law or valid legal process, or address feedback or troubleshooting requests submitted by the Business User. … If the Company and the Business User have entered into a separate written agreement that specifies different storage or retention terms, including zero data retention, those terms govern the storage and retention of the data covered by that agreement.』 Zero retention is therefore no longer the default behaviour; it is a contractual option that requires a separate written agreement, hence mode=by_contract."
+text_zh = "条款原文（备查）：DPA §4(b)『The Company retains Business User Data in API inputs and outputs only to the extent necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or violations of its policies, comply with applicable law or valid legal process, or address feedback or troubleshooting requests submitted by the Business User. … If the Company and the Business User have entered into a separate written agreement that specifies different storage or retention terms, including zero data retention, those terms govern the storage and retention of the data covered by that agreement.』零保留不再是默认行为，而是须另行签署书面协议的合同选项，故 mode=by_contract。"
 
 [[product.zdr.point]]
-text = "Scope chain, step by step: the DPA states 『This Data Processing Addendum (“DPA”) governs the processing of the data provided by business and enterprises users (“Customers”) through API Services』, and what brings it in is Additional Terms §2(a) 『We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.』 That is the first ring of the tier inference this cell rests on."
-text_zh = "Scope 链条逐环看：DPA 自述『This Data Processing Addendum (“DPA”) governs the processing of the data provided by business and enterprises users (“Customers”) through API Services』，而把它引入的是 Additional Terms §2(a)『We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.』——这是本格所依赖的档位推断的第一环。"
+text = "Scope chain, step by step: the DPA states 『This Data Processing Addendum (“DPA”) governs the processing of the data by JINGSHENG HENGXING TECHNOLOGY PTE.LTD on behalf of Business Users in connection with their use of the API Services on Z.ai.』, and what brings it in is Additional Terms §2(a) 『We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.』 That is the first ring of the tier inference this cell rests on."
+text_zh = "Scope 链条逐环看：DPA 自述『This Data Processing Addendum (“DPA”) governs the processing of the data by JINGSHENG HENGXING TECHNOLOGY PTE.LTD on behalf of Business Users in connection with their use of the API Services on Z.ai.』，而把它引入的是 Additional Terms §2(a)『We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.』——这是本格所依赖的档位推断的第一环。"
 
 [[product.zdr.point]]
-text = "Explicit premise rather than a footnote: the vendor nowhere writes that a Coding Plan Team seat subscription is an API Services use or a DPA “Customer”. Whether §4(b) reaches this tier is this ledger's inference from the fact that the DPA is the only business-facing data-processing annex Z.AI publishes and the Team tier is the self-serve business subscription. If that mapping fails, this cell falls back to the personal-tier reading (input kept for the life of the account, privacy policy §7) and the verdict becomes no. Z.AI publishes no ZDR application page and no ZDR document."
-text_zh = "这是显式前提，不是脚注：厂商从未写过 Coding Plan 的 Team 席位订阅构成 API Services 使用或 DPA 意义上的 Customer。§4(b) 是否落到本档，是本台账据「DPA 是 Z.AI 公开文档里唯一面向企业客户的数据处理附件、Team 档是面向企业的自助订阅」所作的推断。若该映射不成立，本格退回个人档口径（隐私政策 §7：input 随账户存续）并记为 no。Z.AI 没有 ZDR 申请入口，也没有 ZDR 文档页。"
+text = "Explicit premise rather than a footnote: the vendor nowhere writes that a Coding Plan Team seat subscription is an API Services use or a DPA “Business User”. Whether §4(b) reaches this tier is this ledger's inference from the fact that the DPA is the only business-facing data-processing annex Z.AI publishes and the Team tier is the self-serve business subscription. If that mapping fails, this cell falls back to the personal-tier reading (privacy policy §7: personal data retained as long as needed) and the verdict becomes no. Z.AI publishes no self-serve ZDR application page; ZDR appears only as a possible separate written agreement."
+text_zh = "这是显式前提，不是脚注：厂商从未写过 Coding Plan 的 Team 席位订阅构成 API Services 使用或 DPA 意义上的 Business User。§4(b) 是否落到本档，是本台账据「DPA 是 Z.AI 公开文档里唯一面向企业客户的数据处理附件、Team 档是面向企业的自助订阅」所作的推断。若该映射不成立，本格退回个人档口径（隐私政策 §7：personal data 按需保留）并记为 no。Z.AI 没有自助 ZDR 申请入口；ZDR 只作为可能的另行书面协议出现。"
 
 [product.retention]
 object = "input_output"
-basis = "none"
-anchor = "dpa-no-store-realtime"
+basis = "as_needed"
+anchor = "dpa-retention-as-needed"
 
 [[product.retention.point]]
-text = "Object = the request content itself (User Content / End User Content): DPA §4(b) says the content the Customer or its End Users provide or generate while using the Services is processed in real-time and is not saved on our servers, so basis=none. This cell answers only how long the request content is kept; the other object is the next point."
-text_zh = "对象=请求内容本身（User Content / End User Content）：DPA §4(b) 写明 Customer 及其 End User 使用服务时提供或生成的内容实时处理、不存服务器，故 basis=none。本格只回答请求内容留多久，另一类对象见下一条。"
+text = "Object = the request content itself (User Content / End User Content): DPA §4(b) now says the Company retains Business User Data in API inputs and outputs only to the extent necessary for the listed purposes, so the request content is retained as needed rather than never retained, hence basis=as_needed. Zero retention requires a separate written agreement (see the zdr cell). This cell answers only how long the request content is kept; the other object is the next point."
+text_zh = "对象=请求内容本身（User Content / End User Content）：DPA §4(b) 现在写 Company 仅在列明目的所必要的范围内保留 API inputs and outputs，故请求内容是按需保留而非不留存，basis=as_needed。零保留须另行签署书面协议（见 zdr 格）。本格只回答请求内容留多久，另一类对象见下一条。"
 
 [[product.retention.point]]
-text = "The second object is not covered by 「not retained」: DPA §4(c) 『For Customer Data other than those provided under Section 4(b), Company will temporarily store such data for the purposes of providing the API Services or in compliance with applicable laws.』 followed by 『The Company will delete such data after the termination of the Terms unless otherwise required by applicable laws.』 That is an event-triggered rule — temporary storage, deletion on termination, with a legal carve-out. Neither a fixed number of days nor a lower bound."
-text_zh = "第二类对象不适用「不留存」：DPA §4(c)『For Customer Data other than those provided under Section 4(b), Company will temporarily store such data for the purposes of providing the API Services or in compliance with applicable laws.』接着写『The Company will delete such data after the termination of the Terms unless otherwise required by applicable laws.』——事件触发：临时存储、协议终止后删除、法律要求例外；既非固定天数，也非下限。"
+text = "The second object has a duration rule rather than a termination trigger: DPA §4(c) 『For Business User Data other than those provided under Section 4(b), Company will temporarily store such data for the purposes of providing the API Services or in compliance with applicable laws.』 followed by 『The Company will delete Business User Data once the minimum period necessary to fulfill the purpose for which it was retained has elapsed unless otherwise required by applicable laws.』 That is an as-needed rule — temporary storage, deletion once the minimum necessary period has elapsed, with a legal carve-out. Neither a fixed number of days nor a lower bound."
+text_zh = "第二类对象是期限规则，不再以协议终止为触发点：DPA §4(c)『For Business User Data other than those provided under Section 4(b), Company will temporarily store such data for the purposes of providing the API Services or in compliance with applicable laws.』接着写『The Company will delete Business User Data once the minimum period necessary to fulfill the purpose for which it was retained has elapsed unless otherwise required by applicable laws.』——按需保留：临时存储、最短必要期限届满后删除、法律要求例外；既非固定天数，也非下限。"
 anchor = "dpa-delete-after-termination"
 
 [[product.retention.point]]
-text = "Scope chain for this cell: the DPA is brought in by Additional Terms §2(a) 『We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.』 and self-limits to 『business and enterprises users (“Customers”) through API Services』."
-text_zh = "本格的 scope 链条：DPA 借 Additional Terms §2(a)『We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.』引入，并自限为『business and enterprises users (“Customers”) through API Services』。"
+text = "Scope chain for this cell: the DPA is brought in by Additional Terms §2(a) 『We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.』 and self-limits to 『Business Users in connection with their use of the API Services on Z.ai』."
+text_zh = "本格的 scope 链条：DPA 借 Additional Terms §2(a)『We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.』引入，并自限为『Business Users in connection with their use of the API Services on Z.ai』。"
 anchor = "tou-additional-dpa"
 
 [[product.retention.point]]
-text = "Explicit premise: whether a Coding Plan Team seat subscription counts as an API Services use and a DPA “Customer” is not stated by the vendor — that mapping is this ledger's inference (the DPA is the only business-facing data-processing annex Z.AI publishes, and the Team tier is the self-serve business subscription). If the mapping fails, this cell falls back to the personal-tier reading: input retained for as long as the account exists (privacy policy §7), basis=as_needed."
-text_zh = "显式前提：Coding Plan 的 Team 席位订阅是否算 API Services 使用、是否算 DPA 的 Customer，厂商无明文，该映射是本台账的推断（DPA 是 Z.AI 公开文档里唯一面向企业客户的数据处理附件，Team 档是面向企业的自助订阅）。映射不成立时本格退回个人档口径：input 随账户存续（隐私政策 §7），basis=as_needed。"
+text = "Explicit premise: whether a Coding Plan Team seat subscription counts as an API Services use and a DPA “Business User” is not stated by the vendor — that mapping is this ledger's inference (the DPA is the only business-facing data-processing annex Z.AI publishes, and the Team tier is the self-serve business subscription). If the mapping fails, this cell falls back to the personal-tier reading: personal data retained as long as needed (privacy policy §7), basis=as_needed."
+text_zh = "显式前提：Coding Plan 的 Team 席位订阅是否算 API Services 使用、是否算 DPA 的 Business User，厂商无明文，该映射是本台账的推断（DPA 是 Z.AI 公开文档里唯一面向企业客户的数据处理附件，Team 档是面向企业的自助订阅）。映射不成立时本格退回个人档口径：personal data 按需保留（隐私政策 §7），basis=as_needed。"
 
 [product.processing_region]
 codes = ["SG"]
 anchor = "dpa-region-singapore"
 
 [[product.processing_region.point]]
-text = "DPA §3(a): 『Company generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore.』 Same conclusion as §8 of the personal-tier privacy policy, on a different clause."
-text_zh = "DPA §3(a)：『Company generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore.』与个人档隐私政策 §8 同结论，依据条款不同。"
+text = "DPA §3(a): 『The Company generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore.』 Same conclusion as §8 of the personal-tier privacy policy, on a different clause."
+text_zh = "DPA §3(a)：『The Company generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore.』与个人档隐私政策 §8 同结论，依据条款不同。"
 
 [[product.processing_region.point]]
-text = "Singapore is 「generally」, not an exclusive commitment, and the next subsection opens the exit: DPA §3(b) 『Company implements appropriate safeguards to ensure that the Customer Data will only transfer Customer Data abroad in compliance with applicable Data Protection Laws and legally recognized transfer mechanisms.』 Transfer abroad is therefore permitted under safeguards — the codes cell records the disclosed processing location, not a residency guarantee."
-text_zh = "新加坡是 generally 而非排他约定，紧接的 §3(b) 就留了出口：『Company implements appropriate safeguards to ensure that the Customer Data will only transfer Customer Data abroad in compliance with applicable Data Protection Laws and legally recognized transfer mechanisms.』——在合规保障与合法传输机制下可向境外传输。codes 记的是已披露的处理地，不是驻留承诺。"
+text = "Singapore is 「generally」, not an exclusive commitment, and the next subsection opens the exit: DPA §3(b) 『The Company will transfer Business User Data across borders only in compliance with applicable Data Protection Laws and will use a legally recognized transfer mechanism where required.』 Transfer abroad is therefore permitted under safeguards — the codes cell records the disclosed processing location, not a residency guarantee."
+text_zh = "新加坡是 generally 而非排他约定，紧接的 §3(b) 就留了出口：『The Company will transfer Business User Data across borders only in compliance with applicable Data Protection Laws and will use a legally recognized transfer mechanism where required.』——在合规保障与合法传输机制下可向境外传输。codes 记的是已披露的处理地，不是驻留承诺。"
 anchor = "dpa-region-transfer-abroad"
 
 [[product.processing_region.point]]
-text = "Explicit premise: §3(a)/(b) speak of the Company's processing of Customer Data under the DPA, which self-limits to 『business and enterprises users (“Customers”) through API Services』. Whether the Team seat subscription falls inside that scope is not stated by the vendor; the mapping is this ledger's inference."
-text_zh = "显式前提：§3(a)/(b) 讲的是 Company 在 DPA 下对 Customer Data 的处理，而 DPA 自限为『business and enterprises users (“Customers”) through API Services』。Team 席位订阅是否落在这个 scope 里厂商无明文，该映射是本台账的推断。"
+text = "Explicit premise: §3(a)/(b) speak of the Company's processing of Business User Data under the DPA, which self-limits to 『Business Users in connection with their use of the API Services on Z.ai』. Whether the Team seat subscription falls inside that scope is not stated by the vendor; the mapping is this ledger's inference."
+text_zh = "显式前提：§3(a)/(b) 讲的是 Company 在 DPA 下对 Business User Data 的处理，而 DPA 自限为『Business Users in connection with their use of the API Services on Z.ai』。Team 席位订阅是否落在这个 scope 里厂商无明文，该映射是本台账的推断。"
 
 [product.role]
 kind = "processor"
 anchor = "dpa-role-processor"
 
 [[product.role.point]]
-text = "DPA preamble: 『Customer is the person that determines the purposes and means for which Customer Data (as defined below) is processed (a “Data Controller”), whereas Company processes Customer Data in accordance with the Data Controller’s instructions and on behalf of the Data Controller (as a “Data Processor”).』"
-text_zh = "DPA 前言：『Customer is the person that determines the purposes and means for which Customer Data (as defined below) is processed (a “Data Controller”), whereas Company processes Customer Data in accordance with the Data Controller’s instructions and on behalf of the Data Controller (as a “Data Processor”).』"
+text = "DPA preamble: 『Business User is the person that determines the purposes and means for which Business User Data (as defined below) is processed (a “Data Controller”), whereas Company processes Business User Data in accordance with the Data Controller’s instructions and on behalf of the Data Controller (as a “Data Processor”).』"
+text_zh = "DPA 前言：『Business User is the person that determines the purposes and means for which Business User Data (as defined below) is processed (a “Data Controller”), whereas Company processes Business User Data in accordance with the Data Controller’s instructions and on behalf of the Data Controller (as a “Data Processor”).』"
 
 [[product.role.point]]
-text = "Same direction in the operative clause: DPA §1(a) 『Process Customer Data only 1) on Customer’s behalf for the purpose of providing and supporting API Services』 (the 「1)」 is verbatim in the source, where the list mixes 1) and (ii))."
-text_zh = "同一方向的义务条款：DPA §1(a)『Process Customer Data only 1) on Customer’s behalf for the purpose of providing and supporting API Services』（原文此处即写作「1)」，同一列表里混用了 1) 与 (ii)，照录）。"
+text = "Same direction in the operative clause: DPA §1(a) 『Process Business User Data only (i) on Business User’s behalf for the purpose of providing and supporting API Services』."
+text_zh = "同一方向的义务条款：DPA §1(a)『Process Business User Data only (i) on Business User’s behalf for the purpose of providing and supporting API Services』。"
 anchor = "dpa-processor-obligation"
 
 [[product.role.point]]
-text = "Explicit premise: this role is stated for DPA “Customers” — 『business and enterprises users (“Customers”) through API Services』 — and the vendor nowhere says a Coding Plan Team seat subscription is such a Customer; that mapping is this ledger's inference. If it fails, this cell falls back to the personal-tier reading: the privacy policy §1 makes JINGSHENG HENGXING TECHNOLOGY PTE.LTD the controller of the user's Personal Data."
-text_zh = "显式前提：该角色是写给 DPA 的 Customer（『business and enterprises users (“Customers”) through API Services』）的，厂商没有一句说 Coding Plan 的 Team 席位订阅就是这种 Customer，该映射是本台账的推断。映射不成立时本格退回个人档口径：隐私政策 §1 由 JINGSHENG HENGXING TECHNOLOGY PTE.LTD 作为个人数据的 controller。"
+text = "Explicit premise: this role is stated for DPA “Business Users” using API Services — 『Business Users in connection with their use of the API Services on Z.ai』 — and the vendor nowhere says a Coding Plan Team seat subscription is such a Business User use of API Services; that mapping is this ledger's inference. If it fails, this cell falls back to the personal-tier reading: the privacy policy §1 makes JINGSHENG HENGXING TECHNOLOGY PTE.LTD the controller of the user's Personal Data."
+text_zh = "显式前提：该角色是写给使用 API Services 的 DPA Business User（『Business Users in connection with their use of the API Services on Z.ai』）的，厂商没有一句说 Coding Plan 的 Team 席位订阅就是这种 Business User 的 API Services 使用，该映射是本台账的推断。映射不成立时本格退回个人档口径：隐私政策 §1 由 JINGSHENG HENGXING TECHNOLOGY PTE.LTD 作为个人数据的 controller。"
 
 [[product.role.point]]
 text_zh = "个人档恰相反（隐私政策 §1 公司为 controller）。"
@@ -201,9 +204,9 @@ source_id = "e2783173cd2583ac"
 topics = ["role", "training"]
 
 [anchor.selector]
-prefix = "ternal organizational use, or for the benefit of end users. "
-exact = "If you are enterprises or developers using the API services (“API Services”) available on Z.ai, you are also subject to the Additional Terms for API Services (“Additional Terms”)."
-suffix = "**Please ensure that you carefully read and fully understand"
+prefix = ""
+exact = "If you access or use the API services (“API Services”) available on Z.ai, you are also subject to the Additional Terms for API Services (“Additional Terms”). These Additional Terms apply whenever you access or use API Services, regardless of whether you are a natural person, a sole proprietor, or an organization."
+suffix = ""
 
 [[anchor]]
 id = "tou-training-individual-reserve"
@@ -211,9 +214,9 @@ source_id = "e2783173cd2583ac"
 topics = ["training", "zdr"]
 
 [anchor.selector]
-prefix = "nd acknowledge that:a) Service Improvement and Development. "
-exact = "For individual users, we reserve the right to process any User Content to improve our existing Services and/or to develop new products and services, including for our internal business operations and for the benefit of other customers."
-suffix = " You hereby explicitly authorize and consent to our: (i) uti"
+prefix = "You further agree and acknowledge that: a) Service Improvement and Development. "
+exact = "For Consumer Users, we reserve the right to process any User Content to improve our Services and/or products."
+suffix = " You hereby consent to our: (i) uti"
 
 [[anchor]]
 id = "tou-training-individual-authorize-i"
@@ -221,8 +224,8 @@ source_id = "e2783173cd2583ac"
 topics = ["training", "zdr"]
 
 [anchor.selector]
-prefix = "business operations and for the benefit of other customers. "
-exact = "You hereby explicitly authorize and consent to our: (i) utilization and storage of User Content that does not constitute personal data for the purpose of developing and improving our machine learning and artificial intelligence technologies"
+prefix = "For Consumer Users, we reserve the right to process any User Content to improve our Services and/or products. "
+exact = "You hereby consent to our: (i) utilization and storage of User Content that does not constitute personal data for the purpose of developing and improving our machine learning and artificial intelligence technologies"
 suffix = "; and (ii) processing and storage of such User Content in lo"
 
 [[anchor]]
@@ -233,7 +236,7 @@ topics = ["processing_region"]
 [anchor.selector]
 prefix = "hine learning and artificial intelligence technologies; and "
 exact = "(ii) processing and storage of such User Content in locations outside of the jurisdiction where you access or use the Services."
-suffix = "b) Data Collection and Usage. We may collect performance and"
+suffix = "b) Data Collection and Usage. We may collect technical and"
 
 [[anchor]]
 id = "tou-training-individual-may-use"
@@ -244,18 +247,8 @@ topics = ["training"]
 prefix = """
 users or any Third Party.
 5.   **Our Use of User Content.** """
-exact = "For individual users, we may use User Content to provide, maintain, develop, and improve our Services, comply with laws, enforce our terms, and ensure Service safety."
+exact = "For Consumer Users, we may use User Content to provide, maintain, develop, and improve our Services, comply with laws, enforce our terms, and ensure Service safety."
 suffix = " Contact us with any concerns about our use of User Content."
-
-[[anchor]]
-id = "tou-training-individual-perpetual-license"
-source_id = "e2783173cd2583ac"
-topics = ["retention", "training", "zdr"]
-
-[anchor.selector]
-prefix = "Contact us with any concerns about our use of User Content. "
-exact = "You grant us and our affiliates an unconditional, irrevocable, non-exclusive, royalty-free, fully transferable, sub-licensable, perpetual, worldwide license"
-suffix = " to access, use, host, modify, communicate, reproduce, adapt"
 
 [[anchor]]
 id = "tou-api-no-train"
@@ -263,9 +256,9 @@ source_id = "e2783173cd2583ac"
 topics = ["training", "zdr"]
 
 [anchor.selector]
-prefix = "h applicable law, enforce our policies, and prevent abuse. ["
-exact = "We will not use End User Content to develop or improve Services, unless you explicitly agree to such use."
-suffix = "]c) You are responsible for all End User Content. You warran"
+prefix = ""
+exact = "We will not train models on End User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback or troubleshooting requests you submit."
+suffix = ""
 
 [[anchor]]
 id = "tou-api-vii-no-train"
@@ -273,16 +266,9 @@ source_id = "e2783173cd2583ac"
 topics = ["training"]
 
 [anchor.selector]
-prefix = """
-ghts cannot be waived, you agree not to assert them.
-7.   **"""
-exact = "For enterprises and developers using API Services, we will not use your User Content for developing or improving Services unless you explicitly agree to such use. Please refer to Additional Terms for further details."
-suffix = """
-**
-
-## V. IP Rights and Usage Terms
-
-1.   Each party retains"""
+prefix = ""
+exact = "For Business Users using API Services, we will only use User Content submitted through API Services as necessary to provide the API Services, comply with applicable law, enforce our policies, prevent abuse, operate, maintain and improve the Services. We will not train models on such User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback and troubleshooting requests you submit."
+suffix = ""
 
 [[anchor]]
 id = "tou-additional-terms-scope"
@@ -290,16 +276,9 @@ source_id = "e2783173cd2583ac"
 topics = ["role", "training"]
 
 [anchor.selector]
-prefix = """
-riate action.
-
-* * *
-
-## Additional Terms for API Services
-
-"""
-exact = "The use of API services (**“API Services”**) by business and developers on Z.ai platform is also governed by these Additional Terms for API Services (**“Additional Terms”**)."
-suffix = " Terms that are not defined in these Additional Terms have t"
+prefix = ""
+exact = "The use of API services (**“API Services”**) by Business Users on Z.ai platform is also governed by these Additional Terms for API Services (**“Additional Terms”**)."
+suffix = ""
 
 [[anchor]]
 id = "tou-additional-terms-prevail"
@@ -307,14 +286,9 @@ source_id = "e2783173cd2583ac"
 topics = ["role", "training"]
 
 [anchor.selector]
-prefix = "hese Additional Terms have the meanings given in the Terms. "
-exact = "For business and developers’ use of API Services, in case any inconsistency exists between the Terms and Additional Terms, the Additional Terms shall prevail."
-suffix = """
-
-
-### 1. Use API Services
-
-a) We grant you a non-exclusive r"""
+prefix = ""
+exact = "For Business Users’ use of API Services, in case any inconsistency exists between the Terms and Additional Terms, the Additional Terms shall prevail."
+suffix = ""
 
 [[anchor]]
 id = "tou-additional-dpa"
@@ -337,14 +311,14 @@ suffix = """
 a) You and End User might provide"""
 
 [[anchor]]
-id = "pp-scope-individual-only"
+id = "pp-consumer-business-scope"
 source_id = "75c8212bfb23dbb5"
 topics = ["retention", "role", "training", "zdr"]
 
 [anchor.selector]
-prefix = "r services on Z.ai (together referred to as the “Services”)."
-exact = "This Privacy Policy only applies to individual users and does not apply to content that we process on behalf of customers of our business offerings."
-suffix = " If you are enterprises or developers using the API Services"
+prefix = ""
+exact = "You may use the same account to access both Consumer Services and Business Services. You are a Consumer User when you use Consumer Services and a Business User when you use Business Services. The API services available on Z.ai (“API Services”) are Business Services."
+suffix = ""
 
 [[anchor]]
 id = "pp-user-content-definition"
@@ -352,11 +326,9 @@ source_id = "75c8212bfb23dbb5"
 topics = ["retention", "training"]
 
 [anchor.selector]
-prefix = """
-or inquiries and the contents of any messages you send.
-*   """
-exact = "**User Content.** This includes any text prompts, images, or other data you input."
-suffix = " This information is processed in real-time to provide you w"
+prefix = "such as proof of identity or age, contact details, feedback or inquiries and the contents of any messages you send. "
+exact = "**User Content.** This includes text prompts, images, files, and other content you provide to the Services, including content you submit for use with connected apps and services, as well as website content, application code, and deployment settings you submit for publishing and hosting."
+suffix = " We process this information to provide the features you choose to use."
 
 [[anchor]]
 id = "pp-purpose-train-models"
@@ -364,11 +336,9 @@ source_id = "75c8212bfb23dbb5"
 topics = ["training"]
 
 [anchor.selector]
-prefix = " and Network Information Cookies and Similar Technologies | "
-exact = "Where necessary for our legitimate interests and those of third parties and broader society, including in developing, improving, or promoting our Services, such as when we train and improve our models."
-suffix = """
- |
-| To communicate with you, including to send you informat"""
+prefix = ""
+exact = "Where necessary for our legitimate interests and those of third parties and broader society, including in developing, improving, or promoting our Services, including when we train and improve our models using data from Consumer Users’ use of Consumer Services. See “Service Improvement and Model Training” below for the scope of this use, how Consumer Users can opt out, and the separate rules for Business Services."
+suffix = ""
 
 [[anchor]]
 id = "pp-public-info-train"
@@ -393,19 +363,19 @@ source_id = "75c8212bfb23dbb5"
 topics = ["role"]
 
 [anchor.selector]
-prefix = "ANSON ROAD, #26-03, INTERNATIONAL PLAZA, SINGAPORE 0759903. "
+prefix = "ANSON ROAD, #26-03, INTERNATIONAL PLAZA, SINGAPORE 079903. "
 exact = "JINGSHENG HENGXING TECHNOLOGY PTE.LTD is the controller and is responsible for the processing of your Personal Data as described in this Privacy Policy."
 suffix = " If you have any questions about how we use your personal da"
 
 [[anchor]]
-id = "pp-retention-input-account"
+id = "pp-retention-as-needed"
 source_id = "75c8212bfb23dbb5"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = "we use it, and any legal requirements, among other factors. "
-exact = "For instance, when we process your personal data to provide you with the Services, we retain it as long as you have an account. This includes your account information, input."
-suffix = " If you violate any of our terms, policies, or guidelines, w"
+prefix = ""
+exact = "We retain personal data for as long as it is needed to provide our Services and for the other purposes outlined in this Privacy Policy."
+suffix = ""
 
 [[anchor]]
 id = "pp-region-singapore"
@@ -418,19 +388,14 @@ exact = "We generally provide the Services from Singapore, and our group compani
 suffix = " As a result, your personal data is generally processed in S"
 
 [[anchor]]
-id = "dpa-scope-business-customers"
+id = "dpa-scope-business-users"
 source_id = "75c8212bfb23dbb5"
 topics = ["retention", "role", "zdr"]
 
 [anchor.selector]
-prefix = """
-dback@z.ai).
-
-## Data Processing Addendum for API Services
-
-"""
-exact = "This Data Processing Addendum (“DPA”) governs the processing of the data provided by business and enterprises users (“Customers”) through API Services"
-suffix = " offered by JINGSHENG HENGXING TECHNOLOGY PTE.LTD, along wit"
+prefix = ""
+exact = "This Data Processing Addendum (“DPA”) governs the processing of the data by JINGSHENG HENGXING TECHNOLOGY PTE.LTD on behalf of Business Users in connection with their use of the API Services on Z.ai."
+suffix = ""
 
 [[anchor]]
 id = "dpa-role-processor"
@@ -438,8 +403,8 @@ source_id = "75c8212bfb23dbb5"
 topics = ["role"]
 
 [anchor.selector]
-prefix = "Data (as defined below) is processed (a “Data Controller”), "
-exact = "whereas Company processes Customer Data in accordance with the Data Controller’s instructions and on behalf of the Data Controller (as a “Data Processor”)"
+prefix = "Business User is the person that determines the purposes and means for which Business User Data (as defined below) is processed (a “Data Controller”), "
+exact = "whereas Company processes Business User Data in accordance with the Data Controller’s instructions and on behalf of the Data Controller (as a “Data Processor”)"
 suffix = ". “Data Controller” and “Data Processor” also mean the equiv"
 
 [[anchor]]
@@ -448,24 +413,29 @@ source_id = "75c8212bfb23dbb5"
 topics = ["processing_region"]
 
 [anchor.selector]
-prefix = """
- agreed mechanisms.
-
-### 3. International Data Transfer
-
-a) """
-exact = "Company generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore."
-suffix = " As a result, Customer Data is generally processed in Singap"
+prefix = "a) "
+exact = "The Company generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore."
+suffix = " As a result, Business User Data is generally processed in Singap"
 
 [[anchor]]
-id = "dpa-no-store-realtime"
+id = "dpa-retention-as-needed"
 source_id = "75c8212bfb23dbb5"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = " Customer’s behalf or until the termination of the Terms.b) "
-exact = "The Company do not store any of the content the Customer or its End Users provide or generate while using our Services. This includes any texts, or other data you input. This information is processed in real-time to provide the Customer and End Users with the API Service and is not saved on our servers."
-suffix = "c) For Customer Data other than those provided under Section"
+prefix = "b) "
+exact = "The Company retains Business User Data in API inputs and outputs only to the extent necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or violations of its policies, comply with applicable law or valid legal process, or address feedback or troubleshooting requests submitted by the Business User."
+suffix = " The Company will not use such data to train models except"
+
+[[anchor]]
+id = "dpa-zdr-by-agreement"
+source_id = "75c8212bfb23dbb5"
+topics = ["retention", "zdr"]
+
+[anchor.selector]
+prefix = ""
+exact = "If the Company and the Business User have entered into a separate written agreement that specifies different storage or retention terms, including zero data retention, those terms govern the storage and retention of the data covered by that agreement."
+suffix = ""
 
 [[anchor]]
 id = "pp-delete-individual-conversations"
@@ -493,8 +463,8 @@ source_id = "75c8212bfb23dbb5"
 topics = ["processing_region"]
 
 [anchor.selector]
-prefix = "As a result, Customer Data is generally processed in Singapore. b) "
-exact = "Company implements appropriate safeguards to ensure that the Customer Data will only transfer Customer Data abroad in compliance with applicable Data Protection Laws and legally recognized transfer mechanisms."
+prefix = "As a result, Business User Data is generally processed in Singapore. b) "
+exact = "The Company will transfer Business User Data across borders only in compliance with applicable Data Protection Laws and will use a legally recognized transfer mechanism where required."
 suffix = ""
 
 [[anchor]]
@@ -504,7 +474,7 @@ topics = ["role"]
 
 [anchor.selector]
 prefix = "As a Data Processor, the Company agrees to: a) "
-exact = "Process Customer Data only 1) on Customer’s behalf for the purpose of providing and supporting API Services"
+exact = "Process Business User Data only (i) on Business User’s behalf for the purpose of providing and supporting API Services"
 suffix = "; (ii) in compliance with the written instructions received"
 
 [[anchor]]
@@ -513,8 +483,8 @@ source_id = "e2783173cd2583ac"
 topics = ["training"]
 
 [anchor.selector]
-prefix = "Data Collection and Usage. "
-exact = "We may collect performance and usage metrics and data pertaining to your access and/or utilization of the Services, which may include, but is not limited to, model versions, inferences, upload times, as well as processing, diagnostic, and other technical data. We retain the right to use such metrics and data to enhance the quality, functionality, and other aspects of the Services and their underlying technologies."
+prefix = "b) Data Collection and Usage. "
+exact = "We may collect technical and operational metrics about your access to and use of the Services, such as model versions invoked, request timestamps, token counts, latency, status codes, error and crash reports, and similar diagnostic data necessary to operate, secure, maintain, and improve the quality, reliability, and performance of the Services."
 suffix = " c) Public Sharing of User Content."
 
 [[anchor]]
@@ -534,7 +504,15 @@ topics = ["retention"]
 
 [anchor.selector]
 prefix = "ing the API Services or in compliance with applicable laws. "
-exact = "The Company will delete such data after the termination of the Terms unless otherwise required by applicable laws."
-suffix = """
+exact = "The Company will delete Business User Data once the minimum period necessary to fulfill the purpose for which it was retained has elapsed unless otherwise required by applicable laws."
+suffix = ""
 
-"""
+[[anchor]]
+id = "pp-consumer-training-opt-out"
+source_id = "75c8212bfb23dbb5"
+topics = ["training"]
+
+[anchor.selector]
+prefix = ""
+exact = "You can opt out of this use at any time through your Z.ai settings or by emailing user_feedback@z.ai. Opting out does not affect your ability to use Consumer Services."
+suffix = ""
