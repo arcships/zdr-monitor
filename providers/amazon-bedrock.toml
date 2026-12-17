@@ -15,7 +15,7 @@ note = "Amazon Bedrock 产品 FAQ 的 Security / Customization 段。覆盖 api 
 url = "https://aws.amazon.com/service-terms/"
 channel = "contract"
 tier = "core"
-note = "AWS Service Terms 全文。§1.14 数据保护(并入 AWS DPA 与 SCC)、§50.1 Amazon Bedrock 属『AI Services』、§50.3 服务改进清单(不含 Bedrock)、§50.12 Bedrock 专项(§50.12.1 第三方模型为 Third-Party Content、§50.12.2 滥用检测保留 30 天、§50.12.4 定制模型不被模型商/AWS 访问)。合同层覆盖 api 档。"
+note = "AWS Service Terms 全文。§1.14 数据保护(并入 AWS DPA 与 SCC)、§50.1 Amazon Bedrock 属『AI Services』、§50.3 服务改进清单(不含 Bedrock)、§50.12 Bedrock 专项(§50.12.1 第三方模型为 Third-Party Content、§50.12.2 滥用检测保留 30 天、§50.12.4 定制模型不被模型商/AWS 访问、§50.12.7 Bedrock Gateway 预览的 External Endpoint 由运营方在 AWS 之外处理)。合同层覆盖 api 档。"
 
 [[source]]
 url = "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf"
@@ -33,7 +33,7 @@ note = "Amazon Bedrock 用户指南「Abuse detection」页。覆盖 api 档的�
 url = "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
 channel = "developer_data"
 tier = "core"
-note = "Amazon Bedrock 用户指南「Data retention」页。覆盖 api 档(Bedrock 托管推理,含 bedrock-runtime 与 bedrock-mantle 端点、Messages/Chat Completions/Responses API)的保留模式与 ZDR 配置机制;不含 Bedrock Marketplace 第三方 endpoint,也不含 Claude Platform on AWS。#1409 快照改写 EFS/EDC 段、删除 cross-Region 保留落点句,并新增「Where retained inputs and outputs are stored」小节。#1575 快照新增 OpenAI PSP 段、GPT-6 Cyber 示例、Responses API 状态存储说明,并把存储位置句的结尾改为「see each program's page」。"
+note = "Amazon Bedrock 用户指南「Data retention」页。覆盖 api 档(Bedrock 托管推理,含 bedrock-runtime 与 bedrock-mantle 端点、Messages/Chat Completions/Responses API)的保留模式与 ZDR 配置机制;不含 Bedrock Marketplace 第三方 endpoint,也不含 Claude Platform on AWS。#1409 快照改写 EFS/EDC 段、删除 cross-Region 保留落点句,并新增「Where retained inputs and outputs are stored」小节。#1575 快照新增 OpenAI PSP 段、GPT-6 Cyber 示例、Responses API 状态存储说明,并把存储位置句的结尾改为「see each program's page」。#1643 快照把 GPT-6 Cyber 的 ZDR 句由「获批后仍可用 none」改为「ZDR isn't available for GPT-6 Cyber」,并在 OpenAI 段加入同一例外。"
 
 [[source]]
 url = "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html"
@@ -165,8 +165,8 @@ text_zh = "OpenAI Private Safety Processing(PSP)会为已获批 ZDR 的 OpenAI �
 anchor = "zdr-psp-preserves-zdr"
 
 [[product.zdr.point]]
-text = "GPT-6 Cyber requires data retention, so under `none` it is unavailable unless the account is approved for ZDR on that model: \"If your effective mode is `none`, the model is unavailable unless your account is approved for ZDR on it.\" Its `allowed_modes` are `default`, `aws_review`, and `provider_data_share`; it does not require human review but does require retention."
-text_zh = "GPT-6 Cyber 要求数据保留,所以在 `none` 模式下除非账号就该模型获批 ZDR,否则不可用:「If your effective mode is `none`, the model is unavailable unless your account is approved for ZDR on it.」其 `allowed_modes` 为 `default`、`aws_review` 与 `provider_data_share`:不要求人工审查,但要求保留。"
+text = "GPT-6 Cyber requires data retention, and ZDR is not available for it: \"Zero data retention (ZDR) isn't available for GPT-6 Cyber. If your effective mode is `none`, the model is unavailable, even if your account is approved for ZDR on other OpenAI models.\" Its `allowed_modes` are `default`, `aws_review`, and `provider_data_share`; it does not require human review but does require retention."
+text_zh = "GPT-6 Cyber 要求数据保留,且不对它提供 ZDR:「Zero data retention (ZDR) isn't available for GPT-6 Cyber. If your effective mode is `none`, the model is unavailable, even if your account is approved for ZDR on other OpenAI models.」其 `allowed_modes` 为 `default`、`aws_review` 与 `provider_data_share`:不要求人工审查,但要求保留。"
 anchor = "zdr-gpt-6-cyber-none-unavailable"
 
 [product.retention]
@@ -258,6 +258,11 @@ anchor = "processing-region-efs-edc-storage-options"
 text = "Optional path outside any geography: with a global inference profile, requests may be processed in other supported AWS commercial Regions. It has to be chosen explicitly (global profile ARN plus the three-part IAM policy, or a deny SCP to switch it off), and AWS tells organizations with data residency or compliance requirements to assess whether Global cross-Region inference fits their compliance framework."
 text_zh = "可选路径,不受 geography 限制:使用 global inference profile 时请求可能在全球其他受支持的商业 Region 处理。需显式选用(global profile ARN + 三段式 IAM 策略,禁用则用 deny SCP),官方要求有数据驻留或合规要求的组织自行评估是否适用。"
 anchor = "cri-global-may-process-in-other-regions"
+
+[[product.processing_region.point]]
+text = "Optional external-endpoint path: Amazon Bedrock Gateway (Preview) can be configured to send requests to an endpoint not managed by AWS, including one in your own AWS account. The contract states that \"Your Content and associated metadata that a gateway sends to an External Endpoint will be processed by its operator, which may be outside of AWS in a location of the operator's choosing, and you authorize AWS to transfer that Content and associated metadata to that operator for processing.\" This applies only when a gateway is configured to use such an External Endpoint; the default Bedrock path and its Region controls are unchanged."
+text_zh = "可选的外部 endpoint 路径:Amazon Bedrock Gateway(预览)可配置为把请求发送到不由 AWS 管理的 endpoint,包括你自己 AWS 账号内托管的一个。合同写明「Your Content and associated metadata that a gateway sends to an External Endpoint will be processed by its operator, which may be outside of AWS in a location of the operator's choosing, and you authorize AWS to transfer that Content and associated metadata to that operator for processing.」这只在网关被配置为使用此类 External Endpoint 时成立;默认 Bedrock 路径及其 Region 控制不变。"
+anchor = "processing-region-gateway-external-endpoint-operator"
 
 [product.role]
 kind = "processor"
@@ -401,7 +406,7 @@ source_id = "45084a6538d274c1"
 topics = ["zdr", "retention"]
 
 [anchor.selector]
-exact = "If your effective mode is `none`, the model is unavailable unless your account is approved for ZDR on it."
+exact = "Zero data retention (ZDR) isn't available for GPT-6 Cyber. If your effective mode is `none`, the model is unavailable, even if your account is approved for ZDR on other OpenAI models."
 
 [[anchor]]
 id = "retention-responses-store-default-all-models"
@@ -697,6 +702,14 @@ topics = ["training"]
 prefix = "**1.20.**"
 exact = "We may use information about how you use and interact with the Services to improve those Services."
 suffix = "**1.21**"
+
+[[anchor]]
+id = "processing-region-gateway-external-endpoint-operator"
+source_id = "e50c57a33d690ba0"
+topics = ["processing_region"]
+
+[anchor.selector]
+exact = "you acknowledge that Your Content and associated metadata that a gateway sends to an External Endpoint will be processed by its operator, which may be outside of AWS in a location of the operator’s choosing, and you authorize AWS to transfer that Content and associated metadata to that operator for processing"
 
 [[anchor]]
 id = "role-aws-processor-1-1"
