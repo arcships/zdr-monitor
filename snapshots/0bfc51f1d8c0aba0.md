@@ -1,5 +1,6 @@
 <!-- https://www.kimi.ai/help/kimi-api/api-data-security -->
-DownloadTry Kimi online
+Download
+DownloadTry Kimi
 # Data processing & security
 User data security and privacy protection FAQ for Kimi API.
 Kimi API takes user data security and privacy protection very seriously.
@@ -13,7 +14,7 @@ Kimi API employs multiple measures to safeguard your private data:
 | **Not Used for Training** | API data is not used for model training |
 | **Access Control** | API Key authentication for authorized access only |
 | **Compliance Certifications** | Platform has obtained relevant security certifications |
-For higher security requirements, contact the sales team to learn about enterprise-grade security solutions.
+For higher security requirements, learn about Zero Data Retention (ZDR) for enterprise customers, or contact the sales team to learn about enterprise-grade security solutions.
 ## Content safety review
 Kimi API includes a built-in content safety review mechanism:
 - The system automatically detects and filters prohibited content (illegal activity, violence, explicit material, etc.)
@@ -28,4 +29,3 @@ Include your API Key in the request header and provide the file ID to delete it.
 You can also view and delete uploaded files on the file management page in the console.
 Was this article helpful?
 YesNo
-Data processing & security - Kimi Help Center
