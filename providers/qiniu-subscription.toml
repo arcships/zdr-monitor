@@ -87,8 +87,8 @@ text_zh = "权威层级与合同实际写了什么:与 AI 类服务保留直接�
 anchor = "qiniu-ua-cn-ai-retention"
 
 [[product.zdr.point]]
-text = "Log layer, in the same FAQ block: immediately after the no-storage sentence comes \"所有 API 调用都有详细日志，可追溯查询\". Conversation content not being stored and call logs being kept coexist; per the request-log export doc the log fields are metadata (id, model_id, masked api_key, start/end time, server_type, code, errors, usage, cost) and contain no prompt/response body."
-text_zh = "日志层,在同一 FAQ 段落里:紧接「不存储对话内容」之后写『所有 API 调用都有详细日志，可追溯查询』。对话内容不存与调用日志留存可以并存;据请求日志导出接口文档,日志字段为元数据(id、model_id、脱敏 api_key、起止时间、server_type、code、errors、用量、费用),不含 prompt/response 正文。"
+text = "Log layer, in the same FAQ block: immediately after the no-storage sentence comes \"所有 API 调用都有详细日志，可追溯查询\". Conversation content not being stored and call logs being kept coexist; per the request-log export doc (v4) the log fields are metadata (id, model_id, api_key_id, start_time, end_time, server_type, stream, code, errors, state, usage, bo_usage, usage_fee, client_ip, user_agent, client_disconnected, client_disconnected_duration_ms) and contain no prompt/response body; v4 returns api_key_id and does not return an api_key field."
+text_zh = "日志层,在同一 FAQ 段落里:紧接「不存储对话内容」之后写『所有 API 调用都有详细日志，可追溯查询』。对话内容不存与调用日志留存可以并存;据请求日志导出接口文档(v4),日志字段为元数据(id、model_id、api_key_id、start_time、end_time、server_type、stream、code、errors、state、usage、bo_usage、usage_fee、client_ip、user_agent、client_disconnected、client_disconnected_duration_ms),不含 prompt/response 正文;v4 返回 api_key_id,不返回 api_key 字段。"
 anchor = "qiniu-apidocs-audit-log"
 
 [[product.zdr.point]]
@@ -109,8 +109,8 @@ text = "Contract layer, object = AI service data: §4.8 excludes AI-type service
 text_zh = "合同层,对象=AI 类服务数据:§4.8 把 AI 类服务排除在通用 30 天保留期之外,并约定政策未公布时「服务终止即删除」。合同承诺的是终止时删除,不是零留存——数据在服务期内留存、服务终止时删除。§4.8 所引用的「AI 服务数据政策」在本档已登记的来源中未见公布,服务期内的留存期限以该政策为准。该条不区分计费方式,订阅档同受此约束。"
 
 [[product.retention.point]]
-text = "Object = request logs (metadata): the request-log export doc states \"日志保留周期约为 30 天（以实际配置为准），请及时下载所需数据。\" and lists the log fields as id, model_id, masked api_key, start/end time, server_type, code, errors, state, usage and cost — metadata only, no prompt/response body. This is the log layer, a different object both from the conversation content and from account personal information."
-text_zh = "对象=请求日志(元数据):请求日志导出接口文档写『日志保留周期约为 30 天（以实际配置为准），请及时下载所需数据。』,并列出日志字段为 id、model_id、脱敏 api_key、起止时间、server_type、code、errors、state、用量与费用——只有元数据,不含 prompt/response 正文。这是日志层,与对话内容、账号个人信息都不是同一个对象。"
+text = "Object = request logs (metadata): the request-log export doc (v4) states \"日志保留周期约为 30 天（以实际配置为准），请及时下载所需数据。\" and lists the log fields as id, model_id, api_key_id, start_time, end_time, server_type, stream, code, errors, state, usage, bo_usage, usage_fee, client_ip, user_agent, client_disconnected and client_disconnected_duration_ms — metadata only, no prompt/response body; v4 no longer returns an api_key field. This is the log layer, a different object both from the conversation content and from account personal information."
+text_zh = "对象=请求日志(元数据):请求日志导出接口文档(v4)写『日志保留周期约为 30 天（以实际配置为准），请及时下载所需数据。』,并列出日志字段为 id、model_id、api_key_id、start_time、end_time、server_type、stream、code、errors、state、usage、bo_usage、usage_fee、client_ip、user_agent、client_disconnected、client_disconnected_duration_ms——只有元数据,不含 prompt/response 正文;v4 不返回 api_key 字段。这是日志层,与对话内容、账号个人信息都不是同一个对象。"
 anchor = "qiniu-log-retention-30d"
 
 [[product.retention.point]]
