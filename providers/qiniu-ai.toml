@@ -21,7 +21,7 @@ note = "官方 API 文档站『Claude 模型缓存功能使用指南 (Cache Cont
 url = "https://developer.qiniu.com/aitokenapi/13420/log-download-api"
 channel = "developer_data"
 tier = "core"
-note = "开发者中心『请求日志下载』接口文档(最近更新 2026-07-09)。披露 API 请求日志(monitor_log)的保留周期与字段清单,覆盖按量 API 档与企业订阅档的日志侧"
+note = "开发者中心『请求日志下载』接口文档(v4)。披露 API 请求日志(monitor_log)的保留周期与字段清单,覆盖按量 API 档与企业订阅档的日志侧"
 
 [[source]]
 url = "https://www.qiniu.com/agreements/privacy-right"
@@ -78,7 +78,7 @@ anchor = "qiniu-apidocs-no-content-storage"
 text_zh = "七牛**没有**独立的 ZDR 产品/申请流程,只有帮助文档的『不存储对话内容和敏感信息』承诺(developer_data,非合同)。三条支撑与三条例外:支撑=①上述 FAQ 承诺"
 
 [[product.zdr.point]]
-text_zh = "②请求日志字段清单无 prompt/response(仅元数据):请求日志下载接口的响应字段表只列 id/model_id/api_key(脱敏)/start_time/end_time/server_type/code/errors/state/usage/计费字段"
+text_zh = "②请求日志字段清单无 prompt/response(仅元数据):请求日志下载接口(v4)的响应字段表只列 id/model_id/api_key_id/start_time/end_time/server_type/stream/code/errors/state/usage/bo_usage/usage_fee/client_ip/user_agent/client_disconnected/client_disconnected_duration_ms(v4 不返回 api_key 字段)"
 anchor = "qiniu-log-fields-metadata"
 
 [[product.zdr.point]]
@@ -100,7 +100,7 @@ text_zh = "分三层,不要混:(1) **AI 类服务的对话内容**:帮助文档�
 anchor = "qiniu-apidocs-no-content-storage"
 
 [[product.retention.point]]
-text_zh = "(2) **请求日志(元数据)**:接口文档明示『日志保留周期约为 30 天(以实际配置为准)』——对象=请求日志,语境=默认,期限类型=典型区间(约 30 天,不是删除上限),且日志字段只有 model_id/api_key(脱敏)/start_time/end_time/server_type/code/errors/usage/费用,**不含 prompt/response 内容**"
+text_zh = "(2) **请求日志(元数据)**:接口文档明示『日志保留周期约为 30 天(以实际配置为准)』——对象=请求日志,语境=默认,期限类型=典型区间(约 30 天,不是删除上限),且日志字段只有 id/model_id/api_key_id/start_time/end_time/server_type/stream/code/errors/state/usage/bo_usage/usage_fee/client_ip/user_agent/client_disconnected/client_disconnected_duration_ms(v4 不返回 api_key),**不含 prompt/response 内容**"
 anchor = "qiniu-log-retention-30d"
 
 [[product.retention.point]]
@@ -118,8 +118,8 @@ text_zh = "(5) **欠费冻结是另一条有量化期限的删除机制**(用户
 anchor = "qiniu-ua-cn-freeze-30d"
 
 [[product.retention.point]]
-text = "The same FAQ section that promises no storage of conversation content also states that every API call has detailed logs. \"Detailed logs\" there means call metadata: the log export API field list (id, model_id, masked api_key, start_time, end_time, server_type, code, errors, state, usage, billing fields) contains no prompt or response body, so the two statements do not conflict."
-text_zh = "(6) FAQ『不存储敏感数据』同一节另写『所有 API 调用都有详细日志，可追溯查询』:此处『详细日志』指调用元数据——请求日志下载接口的字段表只有 id/model_id/api_key(脱敏)/start_time/end_time/server_type/code/errors/state/usage/费用,**不含 prompt/response 正文**。两句并排不构成矛盾"
+text = "The same FAQ section that promises no storage of conversation content also states that every API call has detailed logs. \"Detailed logs\" there means call metadata: the v4 log export API field list (id, model_id, api_key_id, start_time, end_time, server_type, stream, code, errors, state, usage, bo_usage, usage_fee, client_ip, user_agent, client_disconnected, client_disconnected_duration_ms; no api_key field) contains no prompt or response body, so the two statements do not conflict."
+text_zh = "(6) FAQ『不存储敏感数据』同一节另写『所有 API 调用都有详细日志，可追溯查询』:此处『详细日志』指调用元数据——请求日志下载接口(v4)的字段表只有 id/model_id/api_key_id/start_time/end_time/server_type/stream/code/errors/state/usage/bo_usage/usage_fee/client_ip/user_agent/client_disconnected/client_disconnected_duration_ms,**不含 prompt/response 正文**。两句并排不构成矛盾"
 anchor = "qiniu-apidocs-audit-log"
 
 [product.processing_region]
