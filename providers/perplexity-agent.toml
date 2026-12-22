@@ -9,7 +9,7 @@ doc = "https://perplexity.ai/hub/legal/perplexity-api-terms-of-service"
 url = "https://docs.perplexity.ai/docs/agent-api/conversation-state"
 channel = "developer_data"
 tier = "core"
-note = "Agent API 文档「Conversation state」页。这是本档唯一直接描述服务端会话状态处理方式的官方文字：状态服务端持久化、store:false 不关闭持久化、有 ZDR 协议者需先向客户团队确认 stateful 功能。它没有给出任何保留期限、自动过期时间或删除接口说明。旧记录的两条引文都出自本页。"
+note = "Agent API 文档「Conversation state」页。这是本档唯一直接描述服务端会话状态处理方式的官方文字：状态服务端持久化、store:false 只隐藏检索而不关闭持久化。2026-12-22 快照(#1878)把旧句「If your account has a Zero Data Retention (ZDR) agreement with Perplexity, check with your account team before relying on stateful features」改写为明确规则：启用 ZDR 的组织发送 store:true 或 previous_response_id 会返回 HTTP 400（not supported when zero data retention is enabled），须省略 store 或设为 false 并在 input 中重放历史轮次。它没有给出任何保留期限、自动过期时间或删除接口说明。"
 
 [[source]]
 url = "https://docs.perplexity.ai/docs/resources/faq"
@@ -65,11 +65,16 @@ anchor = "perplexity-agent-api-tos-3-3-usage-data"
 [product.zdr]
 mark = "yes"
 mode = "by_agreement"
-anchor = "perplexity-agent-conversation-state-zdr-agreement"
+anchor = "perplexity-agent-conversation-state-zdr-stateful-not-supported"
 
 [[product.zdr.point]]
 text = "Same as top-level zdr: ZDR requires an agreement to enable"
 text_zh = "同顶层 zdr：ZDR 需协议开通"
+
+[[product.zdr.point]]
+text = "Under ZDR the stateful path is unavailable: the docs state that a request with `store: true` or `previous_response_id` returns HTTP 400 with a message that includes `not supported when zero data retention is enabled`, and instruct callers to omit `store` or set it to `false` and replay prior turns in `input`. The stateful configuration is recorded separately on the api-agent-stateful row."
+text_zh = "启用 ZDR 时不可使用有状态路径：文档写明 `store: true` 或 `previous_response_id` 的请求会返回 HTTP 400，消息包含 `not supported when zero data retention is enabled`，并要求省略 `store` 或设为 `false` 并在 `input` 中重放历史轮次。有状态配置单独记在 api-agent-stateful 档。"
+anchor = "perplexity-agent-conversation-state-zdr-stateful-not-supported"
 
 [[product.zdr.point]]
 text = "The rewritten privacy page states platform-wide that ZDR is not default: \"Zero Data Retention is not default: ZDR is available only to eligible customers through an account-level configuration under a written agreement with Perplexity\". The FAQ now says the same (\"Zero Data Retention (ZDR) is not the default\"), so the literal conflict previously recorded on the api-sonar-chat-completions row no longer exists."
@@ -168,8 +173,7 @@ text_zh = "但上游 Third-Party Providers 自身行为仍不在承诺范围。"
 
 [product.zdr]
 mark = "no"
-mode = "not_disclosed"
-anchor = "perplexity-agent-conversation-state-zdr-stateful-unconfirmed"
+anchor = "perplexity-agent-conversation-state-zdr-stateful-http-400"
 searched = [
   "https://docs.perplexity.ai/docs/agent-api/conversation-state",
   "https://docs.perplexity.ai/docs/resources/privacy-security",
@@ -179,13 +183,13 @@ searched = [
 ]
 
 [[product.zdr.point]]
-text = "Not a silence but an unresolved reservation: the docs tell account holders with a Zero Data Retention (ZDR) agreement to \"check with your account team before relying on stateful features\" — the vendor does not confirm that ZDR covers stateful features. The account-level ZDR agreement itself is recorded on the api row; what is unconfirmed is whether it reaches this configuration, hence mark = no with mode = not_disclosed rather than \"we could not find anything\"."
-text_zh = "官方有表述、但不是承诺：文档要求持 ZDR 协议的账户在依赖有状态功能前「check with your account team」，即未确认 ZDR 覆盖有状态功能。账户级 ZDR 协议本身记在 api 档，未确认的是它是否及于本配置——故记 mark = no + mode = not_disclosed，不是「我们没查到」。"
-anchor = "perplexity-agent-conversation-state-zdr-agreement"
+text = "Explicit limitation, not a silence: the docs state that if your organization uses Zero Data Retention (ZDR), a request with `store: true` or `previous_response_id` returns HTTP 400 with a message that includes `not supported when zero data retention is enabled`; callers must omit `store` or set it to `false` and replay prior turns in `input`. ZDR therefore does not support the stateful configuration, so the verdict is mark = no with the limitation disclosed rather than mode = not_disclosed."
+text_zh = "这是厂商明确写出的限制，不是沉默：文档写明启用零数据保留（ZDR）的组织发送 `store: true` 或 `previous_response_id` 会返回 HTTP 400，消息包含 `not supported when zero data retention is enabled`；须省略 `store` 或设为 `false` 并在 `input` 中重放历史轮次。故 ZDR 不支持本有状态配置，结论记 mark = no，且限制已披露、不再记 mode = not_disclosed。"
+anchor = "perplexity-agent-conversation-state-zdr-stateful-not-supported"
 
 [[product.zdr.point]]
-text = "The rewritten privacy-security page now says ZDR can be enabled for an Agent API account (\"Where ZDR is enabled for an Agent API account, only models whose providers support ZDR may be used\"), but it does not say the arrangement covers server-side conversation state. The conversation-state page still requires checking with the account team before relying on stateful features, so the stateful configuration remains unconfirmed."
-text_zh = "改版后的 privacy-security 页已写明 Agent API 账户可开通 ZDR（「Where ZDR is enabled for an Agent API account, only models whose providers support ZDR may be used」），但没有说该安排覆盖服务端会话状态。conversation-state 页仍要求依赖有状态功能前向客户团队确认，故本配置仍未确认。"
+text = "The rewritten privacy-security page says ZDR can be enabled for an Agent API account (\"Where ZDR is enabled for an Agent API account, only models whose providers support ZDR may be used\"), and the conversation-state page now expressly rejects stateful requests under ZDR (HTTP 400 `not supported when zero data retention is enabled`). The stateful configuration therefore cannot use ZDR."
+text_zh = "改版后的 privacy-security 页已写明 Agent API 账户可开通 ZDR（「Where ZDR is enabled for an Agent API account, only models whose providers support ZDR may be used」），而 conversation-state 页现在明确拒绝 ZDR 下的有状态请求（HTTP 400 `not supported when zero data retention is enabled`）。故本有状态配置无法使用 ZDR。"
 anchor = "perplexity-agent-privacy-security-agent-zdr-model-limit"
 
 [[product.zdr.point]]
@@ -336,8 +340,8 @@ searched = [
 ]
 
 [[product.processing_region.point]]
-text = "Undisclosed. The platform-level FAQ sentence \"Our compute is hosted via Amazon Web Services in North America\" was removed in the 2026-10-31 snapshot, and no other source cited by this provider states a processing location for this tier. Region is now recorded as unknown on every tier; that does not make the tiers interchangeable — on zdr, Sonar has an account-level ZDR path while the Agent API stateful configuration remains unconfirmed; on retention, both this row and the stateful row record no stated period. Uncertainty: the removed sentence came from the FAQ (developer_data layer); the contract layer (API ToS and DPA) states no processing location, and DPA §11 commits only to a transfer compliance mechanism (EU SCCs / UK Addendum, data importer obligations) without naming any country or region."
-text_zh = "未披露。平台级 FAQ 句「Our compute is hosted via Amazon Web Services in North America」已在 2026-10-31 快照中删除，本 provider 引用的其他来源也没有给出本档的处理地。现在各档 region 都记未披露；但这不表示各档可以互换——zdr 维 Sonar 有账户级协议路径而 Agent API 有状态配置仍未确认；retention 维本行与有状态行都记未给期限。不确定性：被删的句子出自 FAQ（developer_data 层）；合同层(API ToS 与 DPA)没有给出处理地，DPA §11 只规定传输合规机制(EU SCCs / UK Addendum、data importer 义务)，未给出任何国家或地区。"
+text = "Undisclosed. The platform-level FAQ sentence \"Our compute is hosted via Amazon Web Services in North America\" was removed in the 2026-10-31 snapshot, and no other source cited by this provider states a processing location for this tier. Region is now recorded as unknown on every tier; that does not make the tiers interchangeable — on zdr, Sonar has an account-level ZDR path while the Agent API stateful configuration is excluded (stateful requests return HTTP 400 under ZDR); on retention, both this row and the stateful row record no stated period. Uncertainty: the removed sentence came from the FAQ (developer_data layer); the contract layer (API ToS and DPA) states no processing location, and DPA §11 commits only to a transfer compliance mechanism (EU SCCs / UK Addendum, data importer obligations) without naming any country or region."
+text_zh = "未披露。平台级 FAQ 句「Our compute is hosted via Amazon Web Services in North America」已在 2026-10-31 快照中删除，本 provider 引用的其他来源也没有给出本档的处理地。现在各档 region 都记未披露；但这不表示各档可以互换——zdr 维 Sonar 有账户级协议路径而 Agent API 有状态配置被排除（ZDR 下会拒绝有状态请求）；retention 维本行与有状态行都记未给期限。不确定性：被删的句子出自 FAQ（developer_data 层）；合同层(API ToS 与 DPA)没有给出处理地，DPA §11 只规定传输合规机制(EU SCCs / UK Addendum、data importer 义务)，未给出任何国家或地区。"
 
 [[product.processing_region.point]]
 text = "The Trust Center subprocessor list (https://trust.perplexity.ai/subprocessors, incorporated by DPA Annex 2) marks each vendor US, but that column is the vendor company's location, not Perplexity's processing location, so it is not a basis for a region code."
@@ -495,25 +499,19 @@ source_id = "5c4ae0551fc85104"
 topics = ["retention", "zdr"]
 
 [anchor.selector]
-prefix = """
- at a completed prior response and send only the new turn.
-
-"""
-exact = "The Agent API persists response and conversation state server-side so responses can be retrieved (`store`) or continued (`previous_response_id`). Setting `store: false` only hides a response from retrieval — it does not disable persistence, and the response can still be used as a continuation source"
-suffix = ". If your account has a Zero Data Retention (ZDR) agreement "
+prefix = ""
+exact = "The Agent API persists response and conversation state server-side so responses can be retrieved (`store`) or continued (`previous_response_id`). Setting `store: false` only hides a response from retrieval. It does not disable persistence, and the response can still be used as a continuation source"
+suffix = ""
 
 [[anchor]]
-id = "perplexity-agent-conversation-state-zdr-agreement"
+id = "perplexity-agent-conversation-state-zdr-stateful-not-supported"
 source_id = "5c4ae0551fc85104"
 topics = ["zdr"]
 
 [anchor.selector]
-prefix = "nd the response can still be used as a continuation source. "
-exact = "If your account has a Zero Data Retention (ZDR) agreement with Perplexity, check with your account team before relying on stateful features"
-suffix = """
- — contact [api@perplexity.ai](mailto:api@perplexity.ai).
-
-1"""
+prefix = ""
+exact = "If your organization uses Zero Data Retention (ZDR), a request with `store: true` or `previous_response_id` returns HTTP 400 with a message that includes `not supported when zero data retention is enabled`. Omit `store` or set it to `false`, and replay prior turns in `input`"
+suffix = ""
 
 [[anchor]]
 id = "perplexity-agent-privacy-security-no-training"
@@ -655,19 +653,20 @@ prefix = ""
 exact = "On a continuous basis, for the duration of the term of the Agreement and any post-termination retention period as set out in the Agreement"
 suffix = ""
 
-# 这一条只取保留句本身。「Zero Data Retention」字样留在同句的整句锚点
-# (perplexity-agent-conversation-state-zdr-agreement)里，由 point 引用——
-# lint:verdicts 会把「mark=no 却引一句写着 Zero Data Retention 的原文」判成方向存疑，
-# 而同 devin-zdr-paid-plan 的记法一样，mark=no 的主锚点应当是那句限定语本身。
+# 这一条只取限定语本身（不含「Zero Data Retention」字样）。「Zero Data Retention」
+# 留在整句锚点 (perplexity-agent-conversation-state-zdr-stateful-not-supported) 里，
+# 由 point 和 api 档引用——lint:verdicts 会把「mark=no 却引一句写着 Zero Data Retention
+# 的原文」判成方向存疑，而同 devin-zdr-paid-plan 的记法一样，mark=no 的主锚点应当是
+# 那句限定语本身。
 [[anchor]]
-id = "perplexity-agent-conversation-state-zdr-stateful-unconfirmed"
+id = "perplexity-agent-conversation-state-zdr-stateful-http-400"
 source_id = "5c4ae0551fc85104"
 topics = ["zdr"]
 
 [anchor.selector]
-prefix = ""
-exact = "check with your account team before relying on stateful features"
-suffix = ""
+prefix = "If your organization uses Zero Data Retention (ZDR), "
+exact = "a request with `store: true` or `previous_response_id` returns HTTP 400 with a message that includes not supported"
+suffix = " when zero data retention is enabled`. Omit `store` or set it to `false`, and replay prior turns in `input`."
 
 [[anchor]]
 id = "perplexity-agent-privacy-security-embeddings-zdr-exception"
