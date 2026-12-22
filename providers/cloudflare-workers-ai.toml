@@ -46,7 +46,7 @@ note = "EU Data Act Addendum（面向欧盟客户；/legal/terms/ 描述为「re
 url = "https://www.cloudflare.com/service-specific-terms-developer-platform/"
 channel = "contract"
 tier = "core"
-note = "Service-Specific Terms → Developer Platform（页面标注 Last updated September 28, 2026），含独立小节「Cloudflare Workers AI; AI Gateway」。该页开头声明「supplement the applicable master agreement(s) located at https://www.cloudflare.com/legal/terms/」，即同时补充自服务档与 ESA 档；本家 training 维度的合同层权威。同一小节既写「Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools」，又写「Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services」；另明文规定 AI Gateway 上跑在第三方基础设施的第三方产品不适用 Cloudflare DPA。**抓取通道注意**：r.jina.ai 对 www.cloudflare.com 的本页抓取不稳定——缓存里存的是广告追踪像素壳（Title: https://match.adsrvr.org/track/cmf/...、正文「A 1x1 image, likely be a tacker probe」）。实测 2026-09-22 四种 URL 形式各两次：带尾斜杠两次均返回壳、无尾斜杠与 /zh-cn/ 各首次返回完整正文（30294B/30431B）后次即被同一坏缓存覆盖、/en-gb/ 两次均壳。页面 HTML（435KB）本身逐字完整，故这是 r.jina.ai 侧问题，不是条款消失；不得据此改结论。抓取层已能识别该壳（classify → render_error），坏 baseline 是闸门上线前写入的。"
+note = "Service-Specific Terms → Developer Platform（页面标注 Last updated December 14, 2026），含独立小节「Cloudflare Workers AI; AI Gateway」。该页开头声明「supplement the applicable master agreement(s) located at https://www.cloudflare.com/legal/terms/」，即同时补充自服务档与 ESA 档。2026-12-14 修订重写了该小节：删去旧 §1「Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.」与旧 §9「Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services」，不再含合同层不训练条款；新 §4 区分 Cloudflare Models（属 Services，不是 Third-Party Products）与其他 Third-Party Products，新 §8.1 规定在 Cloudflare 或其代运营基础设施上处理的 AI Platform Customer Content（含 Workers AI 的 Cloudflare-hosted 模型）适用 DPA，新 §8.2 规定发往第三方基础设施 provider 的处理不适用 DPA（BYOK 与 Unified Billing 另述），新 §8.3 把 Workers AI 输入输出的处理与保留指向 Workers AI data usage 文档并称该文档可由 Cloudflare 不时更新。**抓取通道注意**：r.jina.ai 对 www.cloudflare.com 的本页抓取不稳定——缓存里存的是广告追踪像素壳（Title: https://match.adsrvr.org/track/cmf/...、正文「A 1x1 image, likely be a tacker probe」）。实测 2026-09-22 四种 URL 形式各两次：带尾斜杠两次均返回壳、无尾斜杠与 /zh-cn/ 各首次返回完整正文（30294B/30431B）后次即被同一坏缓存覆盖、/en-gb/ 两次均壳。页面 HTML（435KB）本身逐字完整，故这是 r.jina.ai 侧问题，不是条款消失；不得据此改结论。抓取层已能识别该壳（classify → render_error），坏 baseline 是闸门上线前写入的。"
 
 [[source]]
 url = "https://www.cloudflare.com/terms/"
@@ -62,8 +62,8 @@ plan_level = "any"
 
 [product.training]
 mark = "yes"
-mode = "by_contract"
-anchor = "sst-dp-no-training-generative-ai"
+mode = "default"
+anchor = "wai-data-usage-training-consent"
 
 [[product.training.point]]
 text = "Boundary clause — Feedback is licensed separately from Customer Data. Self-Serve §9: \"You hereby grant Cloudflare a non-exclusive, royalty-free, worldwide, transferable, irrevocable, sublicensable, and perpetual license to use or incorporate into the Services any suggestions, enhancement requests, recommendations, corrections, or other feedback (“Feedback”) you provide to Cloudflare relating to the Services.\" Feedback is something the customer chooses to send and is not part of Customer Data (ESA §1.7: Customer Data = Customer Account Information + Customer Content + Customer Logs), so it does not change mark=yes. Nor may it be turned into a mark=no: the clause concerns the customer's own suggestions, not the use of Customer Content to train models."
@@ -71,12 +71,19 @@ text_zh = "边界条款——Feedback 与 Customer Data 分开授权。Self-Serv
 anchor = "ss-terms-feedback-license"
 
 [[product.training.point]]
-text = "Contract level (strongest): the \"Cloudflare Workers AI; AI Gateway\" subsection of the Developer Platform Service-Specific Terms says \"Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.\" — a consent-gated statement (it can be agreed otherwise), not an absolute prohibition. The docs point the same way in different words: \"would not do so unless we received your explicit consent\" (explicit consent required, and covering (2) improve any Cloudflare or third-party services as well)"
-text_zh = "合同层（最强）：Developer Platform Service-Specific Terms 的「Cloudflare Workers AI; AI Gateway」小节写「Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.」——同意门控式表述（可另行约定），不是绝对禁止。docs 侧同旨但措辞不同：「would not do so unless we received your explicit consent」（需明示同意，且同时覆盖 (2) improve any Cloudflare or third-party services）"
+text = "Contract status after the December 14, 2026 revision: the \"Cloudflare Workers AI; AI Gateway\" subsection of the Developer Platform Service-Specific Terms no longer contains the former sentence \"Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.\" The new §8.3 instead says \"Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time.\" — a pointer to the Workers AI documentation, not itself a training prohibition. The explicit no-training commitment remaining in official first-party text is the Workers AI Data usage documentation (developer_data): \"Cloudflare does not use your Customer Content to (1) train any AI models made available on Workers AI or (2) improve any Cloudflare or third-party services, and would not do so unless we received your explicit consent.\" It is consent-gated, not absolute, and covers both training and service improvement. Because the prohibition is now in developer documentation rather than the contract, mode is default (not by_contract); mark remains yes."
+text_zh = "2026 年 12 月 14 日修订后的合同状态：Developer Platform Service-Specific Terms 的「Cloudflare Workers AI; AI Gateway」小节已不含原句「Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.」。新 §8.3 改为「Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time.」——只是指向 Workers AI 文档，本身不是训练禁令。目前仍留在官方第一方正文中的明确不训练承诺在 Workers AI Data usage 文档（developer_data）：「Cloudflare does not use your Customer Content to (1) train any AI models made available on Workers AI or (2) improve any Cloudflare or third-party services, and would not do so unless we received your explicit consent.」——同意门控式表述，不是绝对禁止，且同时覆盖训练与服务改进。因禁令现在位于开发者文档而非合同，mode 记为 default（不再是 by_contract）；mark 维持 yes。"
+anchor = "sst-dp-ai-platform-workers-ai-retention-pointer"
 
 [[product.training.point]]
-text = "The Trust Hub puts it as \"without customer consent\". Clauses in tension are recorded alongside and not reconciled: (a) the same subsection's \"Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services\" — \"improve the Services\" is literally inconsistent with the docs' \"not used to improve any Cloudflare or third-party services\" (the rewritten clause now carries the same \"Unless otherwise agreed\" gate as the training sentence in §1, while the \"improve the Services\" wording that creates the tension is unchanged)"
-text_zh = "Trust Hub 用「without customer consent」。反向张力条款并列记录（不调和）：(a) 同一小节的「Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services」——「improve the Services」与 docs 的「不用于改进 Cloudflare 或第三方服务」在字面上不一致（改写后的该句与 §1 训练句一样带「Unless otherwise agreed」门控，造成张力的「improve the Services」措辞未变）"
+text = "Scope of Customer Content: revised §2 provides that images, text, and other data provided as inputs to the AI Platform and outputs received from it \"constitute Customer Content, and you retain all applicable intellectual property and other proprietary rights in them\"; Outputs may not be unique. This matches the Workers AI Data usage documentation, which counts inputs, outputs, embeddings, and training data as Customer Content."
+text_zh = "Customer Content 范围：修订后 §2 规定，提供给 AI Platform 作为输入的图像、文本及其他数据与从 AI Platform 收到的输出「constitute Customer Content, and you retain all applicable intellectual property and other proprietary rights in them」；Outputs 可能不唯一。这与 Workers AI Data usage 文档一致，该文档把输入、输出、embeddings 与 training data 都列为 Customer Content。"
+anchor = "sst-dp-inputs-outputs-customer-content"
+
+[[product.training.point]]
+text = "The Trust Hub puts it as \"without customer consent\". The old §9 tension clause \"Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services\" was deleted in the December 14, 2026 revision. Its replacement §3 permits \"operational usage data (such as model identifiers, token counts, latency, and error codes), and aggregated and/or de-identified statistics, to operate, secure, bill for, and improve the AI Platform\", and permits Cloudflare and model providers to \"use automated tools to scan Inputs and Outputs for fraud, abuse, security threats, and violations of the Agreement and any other applicable terms\". On its face this narrows the old broad \"provide and improve the Services\" wording and does not authorize training on Customer Content; the docs' no-training/improvement commitment remains the governing statement for Customer Content. Because \"aggregated and/or de-identified statistics\" could be derived from Customer Content, the clauses are recorded side by side and not reconciled."
+text_zh = "Trust Hub 用「without customer consent」。旧 §9 的张力条款「Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services」在 2026-12-14 修订中删除。其替代条款 §3 允许把「operational usage data (such as model identifiers, token counts, latency, and error codes), and aggregated and/or de-identified statistics」用于「operate, secure, bill for, and improve the AI Platform」，并允许 Cloudflare 与模型提供方「use automated tools to scan Inputs and Outputs for fraud, abuse, security threats, and violations of the Agreement and any other applicable terms」。字面上它收窄了旧的「provide and improve the Services」宽泛措辞，也未授权用 Customer Content 训练；对 Customer Content 而言，docs 的不训练/不改进承诺仍是更严格的表述。由于「aggregated and/or de-identified statistics」可能源自 Customer Content，两条并列记录、不作调和。"
+anchor = "sst-dp-ai-platform-operational-data"
 
 [[product.training.point]]
 text = "(b) Self-Serve §2.5.5 and ESA §5.4 allow Network Data (data derived from server, network and traffic data, not customer content) to be used for \"developing and improving its Services\", while ESA §5.3 states that no rights in Customer Data are transferred"
@@ -135,8 +142,9 @@ text = "The unified catalog now lists 250 models — 70 Cloudflare-hosted (the W
 text_zh = "统一模型目录现列 250 条——70 条 Cloudflare-hosted（即 Workers AI 目录）、180 条 Third-party（经 AI Gateway 接入的外部 provider）；相较 242 条的上一版新增的 8 条均为 Third-party（claude-haiku-5.5、nano-banana-2.1、muse-spark-1.1/1.2/1.3、muse-wonder-1.0、starlight-fast-2、starlight-precise-2-6），无 Cloudflare-hosted 新增，新增条目未渲染 ZDR 徽章。该页 markdown 不再逐条输出类别之外的徽章名，多余徽章折叠为「+N」计数（hh1-i2v 渲染为「- Third-party」+「- +1」），故更早一版按标签统计的读法（226 条中带「Zero data retention」标签的 90 条全为 Third-party、65 条 Cloudflare-hosted 无一带该标签）已无法从本快照复算，此处仅作历史对照材料保留。跨条目依赖：AI Gateway 的 ZDR 说明把 ZDR 限定为「Unified Billing requests that use Cloudflare-managed credentials」，并称它「does not apply to BYOK or other AI Gateway requests」；关于哪些模型支持 ZDR，现行页不再点名 provider，而是说「Refer to the model catalog to check whether a model supports Zero Data Retention (ZDR).」本快照中的目录页没有可复算的模型级 ZDR 表述（多余徽章折叠为「+N」），故本台账不对 Workers AI 请求经 AI Gateway / Unified Billing 是否取得 ZDR 作任何方向的断言。"
 
 [[product.zdr.point]]
-text = "Also \"ZDR does not control AI Gateway logging\": logging has to be switched off separately. Observations pointing the other way (not equivalent to a ZDR commitment): data-usage's \"may be stored ... if you specifically use a storage service\" and the prompt caching description of cached input tensors indicate that the default inference path does not write content to disk, but those are descriptions of conditions and uses."
-text_zh = "另「ZDR does not control AI Gateway logging」，日志要单独关。反向观察（不等于 ZDR 承诺）：data-usage 的「may be stored ... if you specifically use a storage service」与 prompt caching 的输入张量缓存说明，说明默认推理路径不落盘正文，但那是条件/用途描述。"
+text = "Also \"ZDR does not control AI Gateway logging\": logging has to be switched off separately. The December 14, 2026 Service-Specific Terms §8.3 says \"Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents\" and \"AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents.\" That is a configuration control, not a ZDR commitment. Observations pointing the other way (not equivalent to a ZDR commitment): data-usage's \"may be stored ... if you specifically use a storage service\" and the prompt caching description of cached input tensors indicate that the default inference path does not write content to disk, but those are descriptions of conditions and uses."
+text_zh = "另「ZDR does not control AI Gateway logging」，日志要单独关。2026-12-14 的 Service-Specific Terms §8.3 写「Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents」，并写「AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents」——这是配置控制，不是 ZDR 承诺。反向观察（不等于 ZDR 承诺）：data-usage 的「may be stored ... if you specifically use a storage service」与 prompt caching 的输入张量缓存说明，说明默认推理路径不落盘正文，但那是条件/用途描述。"
+anchor = "sst-dp-ai-platform-selected-feature-retention"
 
 [[product.zdr.point]]
 text = "The catalog entry once bound here is a third-party model's tag (\"Alibaba's HappyHorse 1.0 … - Third-party - Zero data retention\"): it describes another provider's posture, not Workers AI's, so it is not a statement on this dimension and stays unbound. The current snapshot no longer contains that wording at all (the catalog page collapses extra badges into \"+N\"), so the anchor was removed rather than rebound to different text; the contrast it recorded is kept in the point above."
@@ -155,6 +163,16 @@ anchor = "dpa-retention-annex1"
 [[product.retention.point]]
 text = "Conclusion: there is no request-level (input/output) retention commitment and the vendor gives no uniform period, hence duration_kind=unspecified. Recorded item by item (with object and context): (1) docs: Customer Content \"may be stored by Cloudflare if you specifically use a storage service (e.g., R2, KV, DO, Vectorize)\" — the condition is that the customer uses a storage service, not a retention period on the inference path"
 text_zh = "结论：不存在请求级（输入/输出）保留期承诺，官方也未给出统一期限，故 duration_kind=unspecified。逐条并列（含对象与语境）：(1) docs：Customer Content「may be stored by Cloudflare if you specifically use a storage service (e.g., R2, KV, DO, Vectorize)」——条件是客户自己用存储服务，不是推理路径的保留期"
+
+[[product.retention.point]]
+text = "(1a) Revised Service-Specific Terms → Cloudflare Workers AI; AI Gateway §8.3 (December 14, 2026): \"Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time.\" The contract thus points Workers AI input/output processing and retention to the Workers AI data usage documentation; that documentation gives no retention period and says Customer Content \"may be stored by Cloudflare if you specifically use a storage service\". Basis remains undisclosed."
+text_zh = "(1a) 修订后的 Service-Specific Terms → Cloudflare Workers AI; AI Gateway §8.3（2026-12-14）：「Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time.」合同把 Workers AI 输入输出的处理与保留指向该 data usage 文档；该文档未给保留期限，只说「may be stored by Cloudflare if you specifically use a storage service」。basis 维持 undisclosed。"
+anchor = "sst-dp-ai-platform-workers-ai-retention-pointer"
+
+[[product.retention.point]]
+text = "(1b) Same §8.3: \"Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents.\" It adds that \"AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents.\" Object = feature-selected storage (AI Gateway logs/caching) and log payloads; context = customer configuration; no default or maximum period is stated, so basis remains undisclosed."
+text_zh = "(1b) 同一 §8.3：「Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents.」并补充「AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents.」对象=按所选功能存储的内容（AI Gateway 日志/缓存）与日志载荷；语境=客户配置；未给默认或最长期限，basis 维持 undisclosed。"
+anchor = "sst-dp-ai-platform-selected-feature-retention"
 
 [[product.retention.point]]
 text = "(2) Prompt caching: on by default for some models, storing the input tensors computed in the prefill stage, with no duration or eviction rule disclosed (object = a derived cache of the input tensors)"
@@ -203,8 +221,8 @@ text_zh = "(8) 对象=网络流量与相关日志，性质=Cloudflare 的监控/
 anchor = "ss-terms-monitor-traffic"
 
 [[product.retention.point]]
-text = "(9) Privacy policy §11 gives only retention criteria (consumer_privacy, not authoritative for this tier). What can therefore be said about retention is: request content is not persisted by default (it is stored only where a storage product is used); log-type data has a 7-day default (not applying to every product); and there are two distinct 30-day retrieval windows — one for content uploaded to the Developer Platform (whose product list excludes Workers AI) and one for EU Data Act customers (Customer's Data). Clauses are split by object and context, and none of them gives a general number of days for input and output content."
-text_zh = "(9) 隐私政策 §11 只给保留标准（consumer_privacy，非本档权威）。因此 retention 的可用表述是：默认不持久存储请求正文（仅在使用存储类产品时才会存储）；日志类数据有 7 天默认（不适用于每个产品）；另有两个适用范围不同的 30 日取回窗口——上传到 Developer Platform 的内容（其产品清单不含 Workers AI）与欧盟 Data Act 客户的 Customer's Data。条款分对象、分语境，没有任何一条给出输入输出正文的通用保留天数。"
+text = "(9) Privacy policy §11 gives only retention criteria (consumer_privacy, not authoritative for this tier). What can therefore be said about retention is: request content is not persisted by default (it is stored only where a storage product is used); log-type data has a 7-day default (not applying to every product); the revised Service-Specific Terms §8.3 points Workers AI Inputs/Outputs processing and retention to the Workers AI data usage documentation (which gives no period) and permits configuring AI Gateway logging/caching and disabling logging or payload capture; and there are two distinct 30-day retrieval windows — one for content uploaded to the Developer Platform (whose product list excludes Workers AI) and one for EU Data Act customers (Customer's Data). Clauses are split by object and context, and none of them gives a general number of days for input and output content."
+text_zh = "(9) 隐私政策 §11 只给保留标准（consumer_privacy，非本档权威）。因此 retention 的可用表述是：默认不持久存储请求正文（仅在使用存储类产品时才会存储）；日志类数据有 7 天默认（不适用于每个产品）；修订后的 Service-Specific Terms §8.3 把 Workers AI 输入输出的处理与保留指向 Workers AI data usage 文档（该文档未给期限），并允许配置 AI Gateway 日志/缓存及按文档关闭日志或载荷捕获；另有两个适用范围不同的 30 日取回窗口——上传到 Developer Platform 的内容（其产品清单不含 Workers AI）与欧盟 Data Act 客户的 Customer's Data。条款分对象、分语境，没有任何一条给出输入输出正文的通用保留天数。"
 
 [product.processing_region]
 mark = "unknown"
@@ -267,16 +285,28 @@ text = "The contract makes Cloudflare the processor. DPA §2.3: \"the Customer i
 text_zh = "合同层明确为受托处理方（processor）。DPA §2.3：「the Customer is the Controller (or a Processor processing Personal Data on behalf of a third-party Controller), and Cloudflare is a Processor (or sub-Processor, as applicable)」"
 
 [[product.role.point]]
-text = "The DPA opens by limiting itself to cases \"where Cloudflare processes Personal Data as a Processor ... on behalf of Customer to provide the Services\", and the definition of Services in §1.1(o) includes \"any software, software development kits and application programming interfaces (APIs)\", which covers Workers AI. Self-Serve §6.1 and ESA §5.3 say the same (the latter: \"To the extent that Cloudflare processes Customer Data ... that includes Personal Data, Cloudflare will handle such Personal Data in compliance with the DPA\"). The privacy policy reinforces it: Cloudflare designates itself data controller only for information it collects itself, and immediately afterwards designates itself data processor for \"content provided by Customers and End Users through the Services that transits, or in some cases, is stored on, the Cloudflare network\". Two layers of exception are recorded alongside: (a) the Service-Specific Terms classify \"machine learning models and search services made available by Cloudflare\" as Third-Party Products \"whether or not you have entered an agreement with the third-party provider\", so the licence and use terms run between the customer and the model or search service provider, with Cloudflare neither controlling nor indemnifying"
-text_zh = "DPA 开篇限定其适用于「where Cloudflare processes Personal Data as a Processor ... on behalf of Customer to provide the Services」，而 §1.1(o) 的 Services 定义含「any software, software development kits and application programming interfaces (APIs)」，覆盖 Workers AI。Self-Serve §6.1 与 ESA §5.3 同旨（后者：To the extent that Cloudflare processes Customer Data ... that includes Personal Data, Cloudflare will handle such Personal Data in compliance with the DPA）。隐私政策补强：Cloudflare 只对自行收集的信息自认 data controller，紧接着自认对「content provided by Customers and End Users through the Services that transits, or in some cases, is stored on, the Cloudflare network」为 data processor。同时并列记录两层例外：(a) Service-Specific Terms 把「machine learning models and search services made available by Cloudflare」定性为 Third-Party Products，并明定「whether or not you have entered an agreement with the third-party provider」（无论客户是否与该第三方 provider 另行签约），许可与使用条款发生在客户与模型或搜索服务提供方之间，Cloudflare 不控制、不赔偿"
+text = "The DPA opens by limiting itself to cases \"where Cloudflare processes Personal Data as a Processor ... on behalf of Customer to provide the Services\", and the definition of Services in §1.1(o) includes \"any software, software development kits and application programming interfaces (APIs)\", which covers Workers AI. Self-Serve §6.1 and ESA §5.3 say the same (the latter: \"To the extent that Cloudflare processes Customer Data ... that includes Personal Data, Cloudflare will handle such Personal Data in compliance with the DPA\"). The privacy policy reinforces it: Cloudflare designates itself data controller only for information it collects itself, and immediately afterwards designates itself data processor for \"content provided by Customers and End Users through the Services that transits, or in some cases, is stored on, the Cloudflare network\". The revised Service-Specific Terms §8.1 now says explicitly: \"Customer Content processed by the AI Platform on infrastructure operated by or on behalf of Cloudflare is subject to the Data Processing Addendum. This includes processing of Inputs and Outputs using Cloudflare-hosted models on Workers AI, and AI Gateway features such as logging, routing, and analytics.\" That confirms the processor role for Workers AI hosted processing."
+text_zh = "DPA 开篇限定其适用于「where Cloudflare processes Personal Data as a Processor ... on behalf of Customer to provide the Services」，而 §1.1(o) 的 Services 定义含「any software, software development kits and application programming interfaces (APIs)」，覆盖 Workers AI。Self-Serve §6.1 与 ESA §5.3 同旨（后者：To the extent that Cloudflare processes Customer Data ... that includes Personal Data, Cloudflare will handle such Personal Data in compliance with the DPA）。隐私政策补强：Cloudflare 只对自行收集的信息自认 data controller，紧接着自认对「content provided by Customers and End Users through the Services that transits, or in some cases, is stored on, the Cloudflare network」为 data processor。修订后的 Service-Specific Terms §8.1 进一步明定：「Customer Content processed by the AI Platform on infrastructure operated by or on behalf of Cloudflare is subject to the Data Processing Addendum. This includes processing of Inputs and Outputs using Cloudflare-hosted models on Workers AI, and AI Gateway features such as logging, routing, and analytics.」这确认了 Workers AI 托管处理适用 DPA、Cloudflare 为 processor。"
+anchor = "sst-dp-ai-platform-dpa-applies"
 
 [[product.role.point]]
-text = "(b) The same page states plainly that for third-party products running on third-party infrastructure through AI Gateway \"the Cloudflare Data Processing Addendum and Information Security Exhibit do not apply\", and that this is treated as the customer instructing Cloudflare to send Customer Data to them — that third-party model hop is not covered by the DPA (it belongs to the cloudflare-ai-gateway entry). For the Workers AI hosted models (70 of them, including those marked Partner) no clause about handing data to the model's originator was found, so this tier is recorded as processor"
-text_zh = "(b) 同一页明文：AI Gateway 上跑在第三方基础设施的第三方产品，「the Cloudflare Data Processing Addendum and Information Security Exhibit do not apply」，且视为客户指示 Cloudflare 向其发送 Customer Data——第三方模型那一跳不受 DPA 保护（属 cloudflare-ai-gateway 条目范围）。对 Workers AI 托管模型（70 个，含标 Partner 者）未发现「数据转交模型原厂」的条款，故本档判 processor"
+text = "Exception layer (a): the revised Service-Specific Terms §4 distinguishes Cloudflare Models from Third-Party Products: \"Other than Cloudflare Models, the machine learning models and search services made available through the AI Platform constitute Third-Party Products, whether they run on Cloudflare’s or a third party’s infrastructure and whether or not you have entered into an agreement with the third-party provider.\" For non-Cloudflare Models this affects licensing and liability (Cloudflare does not control and has no liability for Third-Party Products, including their training, behavior, security, or Outputs), not Cloudflare's role as processor for Customer Content processed on Cloudflare-operated infrastructure (§8.1)."
+text_zh = "例外层 (a)：修订后的 Service-Specific Terms §4 区分 Cloudflare Models 与 Third-Party Products：「Other than Cloudflare Models, the machine learning models and search services made available through the AI Platform constitute Third-Party Products, whether they run on Cloudflare’s or a third party’s infrastructure and whether or not you have entered into an agreement with the third-party provider.」对非 Cloudflare Models 而言，这影响许可与责任划分（Cloudflare 不控制并对 Third-Party Products 的 training、behavior、security 或 Outputs 不承担责任），不改变 Cloudflare 对在 Cloudflare 运营基础设施上处理的 Customer Content 的 processor 地位（§8.1）。"
+anchor = "sst-dp-models-are-third-party-products"
 
 [[product.role.point]]
-text = "\"Models are Third-Party Products\" affects licensing and the allocation of liability; it does not change Cloudflare's position as data processor."
-text_zh = "「models 是 Third-Party Products」影响的是许可与责任划分，不改变 Cloudflare 作为数据处理受托方的地位。"
+text = "The Cloudflare Models carve-out: \"Models developed, trained, or fine-tuned by or for Cloudflare and identified as Cloudflare models in the developer documents (“Cloudflare Models”) are part of the Services and are not Third-Party Products.\" This removes Cloudflare Models from the Third-Party Products classification; where a Cloudflare Model is based on a third-party model, the underlying model's license terms still apply."
+text_zh = "Cloudflare Models 例外：「Models developed, trained, or fine-tuned by or for Cloudflare and identified as Cloudflare models in the developer documents (“Cloudflare Models”) are part of the Services and are not Third-Party Products.」这把 Cloudflare Models 排除出 Third-Party Products 分类；若 Cloudflare Model 基于第三方模型，仍适用底层模型的许可条款。"
+anchor = "sst-dp-ai-platform-cloudflare-models"
+
+[[product.role.point]]
+text = "Exception layer (b): for third-party infrastructure, revised §8.2 says \"Certain models and features run on third-party infrastructure, as described in the developer documents. When a request is sent to such a third-party provider, you direct Cloudflare to send the relevant Customer Content to that provider, and the Cloudflare Data Processing Addendum and, if applicable, the Information Security Exhibit do not apply to the provider’s processing.\" It further provides that with BYOK the provider processes Customer Content under its terms with the customer, and with Cloudflare-managed Unified Billing the provider processes under the provider terms identified in the developer documents. That third-party model hop is not covered by the DPA (it belongs to the cloudflare-ai-gateway entry); Workers AI hosted processing on Cloudflare-operated infrastructure remains covered under §8.1, so this tier is recorded as processor."
+text_zh = "例外层 (b)：对第三方基础设施，修订后的 §8.2 写「Certain models and features run on third-party infrastructure, as described in the developer documents. When a request is sent to such a third-party provider, you direct Cloudflare to send the relevant Customer Content to that provider, and the Cloudflare Data Processing Addendum and, if applicable, the Information Security Exhibit do not apply to the provider’s processing.」并规定：BYOK 下由 provider 按客户与其之间的条款处理 Customer Content；Cloudflare-managed Unified Billing 下按 developer documents 指明的 provider 条款处理。该第三方模型跳不受 DPA 覆盖（属 cloudflare-ai-gateway 条目范围）；Workers AI 在 Cloudflare 运营基础设施上的托管处理仍受 §8.1 覆盖，故本档判 processor。"
+anchor = "sst-dp-aig-dpa-not-apply"
+
+[[product.role.point]]
+text = "\"Third-Party Products\" classification affects licensing and the allocation of liability (and now excludes Cloudflare Models); it does not change Cloudflare's position as data processor for Customer Content processed on Cloudflare-operated infrastructure."
+text_zh = "「Third-Party Products」分类影响许可与责任划分（现排除了 Cloudflare Models）；不改变 Cloudflare 对在 Cloudflare 运营基础设施上处理的 Customer Content 作为数据处理受托方的地位。"
 
 [[product]]
 id = "enterprise"
@@ -286,8 +316,8 @@ plan_level = "enterprise"
 
 [product.training]
 mark = "yes"
-mode = "by_contract"
-anchor = "sst-dp-no-training-generative-ai"
+mode = "default"
+anchor = "wai-data-usage-training-consent"
 
 [[product.training.point]]
 text = "Boundary clause — Feedback is licensed separately from Customer Data. ESA §6.3: \"If Customer chooses to provide feedback, suggestions, or recommendations for improvement to the Services (“Feedback”), Cloudflare may use Feedback without restrictions and without obligations to Customer.\" Feedback is something the customer chooses to send and is not part of Customer Data (§1.7: Customer Data = Customer Account Information + Customer Content + Customer Logs), so it does not change mark=yes. Nor may it be turned into a mark=no: the clause concerns the customer's own suggestions, not the use of Customer Content to train models."
@@ -295,12 +325,19 @@ text_zh = "边界条款——Feedback 与 Customer Data 分开授权。ESA §6.3
 anchor = "ent-terms-6-3-feedback"
 
 [[product.training.point]]
-text = "Contract level (strongest): the \"Cloudflare Workers AI; AI Gateway\" subsection of the Developer Platform Service-Specific Terms says \"Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.\" — a consent-gated statement (it can be agreed otherwise), not an absolute prohibition. The docs point the same way in different words: \"would not do so unless we received your explicit consent\" (explicit consent required, and covering (2) improve any Cloudflare or third-party services as well)"
-text_zh = "合同层（最强）：Developer Platform Service-Specific Terms 的「Cloudflare Workers AI; AI Gateway」小节写「Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.」——同意门控式表述（可另行约定），不是绝对禁止。docs 侧同旨但措辞不同：「would not do so unless we received your explicit consent」（需明示同意，且同时覆盖 (2) improve any Cloudflare or third-party services）"
+text = "Contract status after the December 14, 2026 revision: the \"Cloudflare Workers AI; AI Gateway\" subsection of the Developer Platform Service-Specific Terms no longer contains the former sentence \"Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.\" The new §8.3 instead says \"Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time.\" — a pointer to the Workers AI documentation, not itself a training prohibition. The explicit no-training commitment remaining in official first-party text is the Workers AI Data usage documentation (developer_data): \"Cloudflare does not use your Customer Content to (1) train any AI models made available on Workers AI or (2) improve any Cloudflare or third-party services, and would not do so unless we received your explicit consent.\" It is consent-gated, not absolute, and covers both training and service improvement. Because the prohibition is now in developer documentation rather than the contract, mode is default (not by_contract); mark remains yes."
+text_zh = "2026 年 12 月 14 日修订后的合同状态：Developer Platform Service-Specific Terms 的「Cloudflare Workers AI; AI Gateway」小节已不含原句「Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools.」。新 §8.3 改为「Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time.」——只是指向 Workers AI 文档，本身不是训练禁令。目前仍留在官方第一方正文中的明确不训练承诺在 Workers AI Data usage 文档（developer_data）：「Cloudflare does not use your Customer Content to (1) train any AI models made available on Workers AI or (2) improve any Cloudflare or third-party services, and would not do so unless we received your explicit consent.」——同意门控式表述，不是绝对禁止，且同时覆盖训练与服务改进。因禁令现在位于开发者文档而非合同，mode 记为 default（不再是 by_contract）；mark 维持 yes。"
+anchor = "sst-dp-ai-platform-workers-ai-retention-pointer"
 
 [[product.training.point]]
-text = "The Trust Hub puts it as \"without customer consent\". Clauses in tension are recorded alongside and not reconciled: (a) the same subsection's \"Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services\" — \"improve the Services\" is literally inconsistent with the docs' \"not used to improve any Cloudflare or third-party services\" (the rewritten clause now carries the same \"Unless otherwise agreed\" gate as the training sentence in §1, while the \"improve the Services\" wording that creates the tension is unchanged)"
-text_zh = "Trust Hub 用「without customer consent」。反向张力条款并列记录（不调和）：(a) 同一小节的「Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services」——「improve the Services」与 docs 的「不用于改进 Cloudflare 或第三方服务」在字面上不一致（改写后的该句与 §1 训练句一样带「Unless otherwise agreed」门控，造成张力的「improve the Services」措辞未变）"
+text = "Scope of Customer Content: revised §2 provides that images, text, and other data provided as inputs to the AI Platform and outputs received from it \"constitute Customer Content, and you retain all applicable intellectual property and other proprietary rights in them\"; Outputs may not be unique. This matches the Workers AI Data usage documentation, which counts inputs, outputs, embeddings, and training data as Customer Content."
+text_zh = "Customer Content 范围：修订后 §2 规定，提供给 AI Platform 作为输入的图像、文本及其他数据与从 AI Platform 收到的输出「constitute Customer Content, and you retain all applicable intellectual property and other proprietary rights in them」；Outputs 可能不唯一。这与 Workers AI Data usage 文档一致，该文档把输入、输出、embeddings 与 training data 都列为 Customer Content。"
+anchor = "sst-dp-inputs-outputs-customer-content"
+
+[[product.training.point]]
+text = "The Trust Hub puts it as \"without customer consent\". The old §9 tension clause \"Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services\" was deleted in the December 14, 2026 revision. Its replacement §3 permits \"operational usage data (such as model identifiers, token counts, latency, and error codes), and aggregated and/or de-identified statistics, to operate, secure, bill for, and improve the AI Platform\", and permits Cloudflare and model providers to \"use automated tools to scan Inputs and Outputs for fraud, abuse, security threats, and violations of the Agreement and any other applicable terms\". On its face this narrows the old broad \"provide and improve the Services\" wording and does not authorize training on Customer Content; the docs' no-training/improvement commitment remains the governing statement for Customer Content. Because \"aggregated and/or de-identified statistics\" could be derived from Customer Content, the clauses are recorded side by side and not reconciled."
+text_zh = "Trust Hub 用「without customer consent」。旧 §9 的张力条款「Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services」在 2026-12-14 修订中删除。其替代条款 §3 允许把「operational usage data (such as model identifiers, token counts, latency, and error codes), and aggregated and/or de-identified statistics」用于「operate, secure, bill for, and improve the AI Platform」，并允许 Cloudflare 与模型提供方「use automated tools to scan Inputs and Outputs for fraud, abuse, security threats, and violations of the Agreement and any other applicable terms」。字面上它收窄了旧的「provide and improve the Services」宽泛措辞，也未授权用 Customer Content 训练；对 Customer Content 而言，docs 的不训练/不改进承诺仍是更严格的表述。由于「aggregated and/or de-identified statistics」可能源自 Customer Content，两条并列记录、不作调和。"
+anchor = "sst-dp-ai-platform-operational-data"
 
 [[product.training.point]]
 text = "(b) Self-Serve §2.5.5 and ESA §5.4 allow Network Data (data derived from server, network and traffic data, not customer content) to be used for \"developing and improving its Services\", while ESA §5.3 states that no rights in Customer Data are transferred"
@@ -359,8 +396,9 @@ text = "The unified catalog now lists 250 models — 70 Cloudflare-hosted (the W
 text_zh = "统一模型目录现列 250 条——70 条 Cloudflare-hosted（即 Workers AI 目录）、180 条 Third-party（经 AI Gateway 接入的外部 provider）；相较 242 条的上一版新增的 8 条均为 Third-party（claude-haiku-5.5、nano-banana-2.1、muse-spark-1.1/1.2/1.3、muse-wonder-1.0、starlight-fast-2、starlight-precise-2-6），无 Cloudflare-hosted 新增，新增条目未渲染 ZDR 徽章。该页 markdown 不再逐条输出类别之外的徽章名，多余徽章折叠为「+N」计数（hh1-i2v 渲染为「- Third-party」+「- +1」），故更早一版按标签统计的读法（226 条中带「Zero data retention」标签的 90 条全为 Third-party、65 条 Cloudflare-hosted 无一带该标签）已无法从本快照复算，此处仅作历史对照材料保留。跨条目依赖：AI Gateway 的 ZDR 说明把 ZDR 限定为「Unified Billing requests that use Cloudflare-managed credentials」，并称它「does not apply to BYOK or other AI Gateway requests」；关于哪些模型支持 ZDR，现行页不再点名 provider，而是说「Refer to the model catalog to check whether a model supports Zero Data Retention (ZDR).」本快照中的目录页没有可复算的模型级 ZDR 表述（多余徽章折叠为「+N」），故本台账不对 Workers AI 请求经 AI Gateway / Unified Billing 是否取得 ZDR 作任何方向的断言。"
 
 [[product.zdr.point]]
-text = "Also \"ZDR does not control AI Gateway logging\": logging has to be switched off separately. Observations pointing the other way (not equivalent to a ZDR commitment): data-usage's \"may be stored ... if you specifically use a storage service\" and the prompt caching description of cached input tensors indicate that the default inference path does not write content to disk, but those are descriptions of conditions and uses."
-text_zh = "另「ZDR does not control AI Gateway logging」，日志要单独关。反向观察（不等于 ZDR 承诺）：data-usage 的「may be stored ... if you specifically use a storage service」与 prompt caching 的输入张量缓存说明，说明默认推理路径不落盘正文，但那是条件/用途描述。"
+text = "Also \"ZDR does not control AI Gateway logging\": logging has to be switched off separately. The December 14, 2026 Service-Specific Terms §8.3 says \"Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents\" and \"AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents.\" That is a configuration control, not a ZDR commitment. Observations pointing the other way (not equivalent to a ZDR commitment): data-usage's \"may be stored ... if you specifically use a storage service\" and the prompt caching description of cached input tensors indicate that the default inference path does not write content to disk, but those are descriptions of conditions and uses."
+text_zh = "另「ZDR does not control AI Gateway logging」，日志要单独关。2026-12-14 的 Service-Specific Terms §8.3 写「Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents」，并写「AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents」——这是配置控制，不是 ZDR 承诺。反向观察（不等于 ZDR 承诺）：data-usage 的「may be stored ... if you specifically use a storage service」与 prompt caching 的输入张量缓存说明，说明默认推理路径不落盘正文，但那是条件/用途描述。"
+anchor = "sst-dp-ai-platform-selected-feature-retention"
 
 [[product.zdr.point]]
 text = "The catalog entry once bound here is a third-party model's tag (\"Alibaba's HappyHorse 1.0 … - Third-party - Zero data retention\"): it describes another provider's posture, not Workers AI's, so it is not a statement on this dimension and stays unbound. The current snapshot no longer contains that wording at all (the catalog page collapses extra badges into \"+N\"), so the anchor was removed rather than rebound to different text; the contrast it recorded is kept in the point above."
@@ -383,6 +421,16 @@ text_zh = "企业档（ESA）与自服务档的差异条款都在 ESA 里：§5.
 [[product.retention.point]]
 text = "§11.5: for up to 72 hours after termination Cloudflare will still use reasonable efforts to make Customer Logs available"
 text_zh = "§11.5 终止后最多 72 小时内仍尽力提供 Customer Logs"
+
+[[product.retention.point]]
+text = "Revised Service-Specific Terms → Cloudflare Workers AI; AI Gateway §8.3 (December 14, 2026): \"Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time.\" The contract thus points Workers AI input/output processing and retention to the Workers AI data usage documentation; that documentation gives no retention period and says Customer Content \"may be stored by Cloudflare if you specifically use a storage service\". Basis remains undisclosed."
+text_zh = "修订后的 Service-Specific Terms → Cloudflare Workers AI; AI Gateway §8.3（2026-12-14）：「Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time.」合同把 Workers AI 输入输出的处理与保留指向该 data usage 文档；该文档未给保留期限，只说「may be stored by Cloudflare if you specifically use a storage service」。basis 维持 undisclosed。"
+anchor = "sst-dp-ai-platform-workers-ai-retention-pointer"
+
+[[product.retention.point]]
+text = "Same §8.3: \"Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents.\" It adds that \"AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents.\" Object = feature-selected storage (AI Gateway logs/caching) and log payloads; context = customer configuration; no default or maximum period is stated, so basis remains undisclosed."
+text_zh = "同一 §8.3：「Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents.」并补充「AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents.」对象=按所选功能存储的内容（AI Gateway 日志/缓存）与日志载荷；语境=客户配置；未给默认或最长期限，basis 维持 undisclosed。"
+anchor = "sst-dp-ai-platform-selected-feature-retention"
 
 [[product.retention.point]]
 text = "Residual-copy exception at the confidentiality layer (§11.4): on top of the duty to return or destroy Confidential Information upon termination, \"the Receiving Party may retain any Confidential Information that cannot feasibly be returned or destroyed, and a copy of any Confidential Information required for compliance with its internal record keeping requirements or automatic archival activities\", with Section 8 continuing to apply to such retained Confidential Information until it is deleted or returned. Object = Confidential Information (a mutual confidentiality clause; §5.2 ties customer data to Cloudflare's confidentiality obligations under Section 8), context = after expiry or termination. It gives no period for input and output content, so basis stays undisclosed."
@@ -472,46 +520,28 @@ text = "The contract makes Cloudflare the processor. DPA §2.3: \"the Customer i
 text_zh = "合同层明确为受托处理方（processor）。DPA §2.3：「the Customer is the Controller (or a Processor processing Personal Data on behalf of a third-party Controller), and Cloudflare is a Processor (or sub-Processor, as applicable)」"
 
 [[product.role.point]]
-text = "The DPA opens by limiting itself to cases \"where Cloudflare processes Personal Data as a Processor ... on behalf of Customer to provide the Services\", and the definition of Services in §1.1(o) includes \"any software, software development kits and application programming interfaces (APIs)\", which covers Workers AI. Self-Serve §6.1 and ESA §5.3 say the same (the latter: \"To the extent that Cloudflare processes Customer Data ... that includes Personal Data, Cloudflare will handle such Personal Data in compliance with the DPA\"). The privacy policy reinforces it: Cloudflare designates itself data controller only for information it collects itself, and immediately afterwards designates itself data processor for \"content provided by Customers and End Users through the Services that transits, or in some cases, is stored on, the Cloudflare network\". Two layers of exception are recorded alongside: (a) the Service-Specific Terms classify \"machine learning models and search services made available by Cloudflare\" as Third-Party Products \"whether or not you have entered an agreement with the third-party provider\", so the licence and use terms run between the customer and the model or search service provider, with Cloudflare neither controlling nor indemnifying"
-text_zh = "DPA 开篇限定其适用于「where Cloudflare processes Personal Data as a Processor ... on behalf of Customer to provide the Services」，而 §1.1(o) 的 Services 定义含「any software, software development kits and application programming interfaces (APIs)」，覆盖 Workers AI。Self-Serve §6.1 与 ESA §5.3 同旨（后者：To the extent that Cloudflare processes Customer Data ... that includes Personal Data, Cloudflare will handle such Personal Data in compliance with the DPA）。隐私政策补强：Cloudflare 只对自行收集的信息自认 data controller，紧接着自认对「content provided by Customers and End Users through the Services that transits, or in some cases, is stored on, the Cloudflare network」为 data processor。同时并列记录两层例外：(a) Service-Specific Terms 把「machine learning models and search services made available by Cloudflare」定性为 Third-Party Products，并明定「whether or not you have entered an agreement with the third-party provider」（无论客户是否与该第三方 provider 另行签约），许可与使用条款发生在客户与模型或搜索服务提供方之间，Cloudflare 不控制、不赔偿"
+text = "The DPA opens by limiting itself to cases \"where Cloudflare processes Personal Data as a Processor ... on behalf of Customer to provide the Services\", and the definition of Services in §1.1(o) includes \"any software, software development kits and application programming interfaces (APIs)\", which covers Workers AI. Self-Serve §6.1 and ESA §5.3 say the same (the latter: \"To the extent that Cloudflare processes Customer Data ... that includes Personal Data, Cloudflare will handle such Personal Data in compliance with the DPA\"). The privacy policy reinforces it: Cloudflare designates itself data controller only for information it collects itself, and immediately afterwards designates itself data processor for \"content provided by Customers and End Users through the Services that transits, or in some cases, is stored on, the Cloudflare network\". The revised Service-Specific Terms §8.1 now says explicitly: \"Customer Content processed by the AI Platform on infrastructure operated by or on behalf of Cloudflare is subject to the Data Processing Addendum. This includes processing of Inputs and Outputs using Cloudflare-hosted models on Workers AI, and AI Gateway features such as logging, routing, and analytics.\" That confirms the processor role for Workers AI hosted processing."
+text_zh = "DPA 开篇限定其适用于「where Cloudflare processes Personal Data as a Processor ... on behalf of Customer to provide the Services」，而 §1.1(o) 的 Services 定义含「any software, software development kits and application programming interfaces (APIs)」，覆盖 Workers AI。Self-Serve §6.1 与 ESA §5.3 同旨（后者：To the extent that Cloudflare processes Customer Data ... that includes Personal Data, Cloudflare will handle such Personal Data in compliance with the DPA）。隐私政策补强：Cloudflare 只对自行收集的信息自认 data controller，紧接着自认对「content provided by Customers and End Users through the Services that transits, or in some cases, is stored on, the Cloudflare network」为 data processor。修订后的 Service-Specific Terms §8.1 进一步明定：「Customer Content processed by the AI Platform on infrastructure operated by or on behalf of Cloudflare is subject to the Data Processing Addendum. This includes processing of Inputs and Outputs using Cloudflare-hosted models on Workers AI, and AI Gateway features such as logging, routing, and analytics.」这确认了 Workers AI 托管处理适用 DPA、Cloudflare 为 processor。"
+anchor = "sst-dp-ai-platform-dpa-applies"
 
 [[product.role.point]]
-text = "(b) The same page states plainly that for third-party products running on third-party infrastructure through AI Gateway \"the Cloudflare Data Processing Addendum and Information Security Exhibit do not apply\", and that this is treated as the customer instructing Cloudflare to send Customer Data to them — that third-party model hop is not covered by the DPA (it belongs to the cloudflare-ai-gateway entry). For the Workers AI hosted models (70 of them, including those marked Partner) no clause about handing data to the model's originator was found, so this tier is recorded as processor"
-text_zh = "(b) 同一页明文：AI Gateway 上跑在第三方基础设施的第三方产品，「the Cloudflare Data Processing Addendum and Information Security Exhibit do not apply」，且视为客户指示 Cloudflare 向其发送 Customer Data——第三方模型那一跳不受 DPA 保护（属 cloudflare-ai-gateway 条目范围）。对 Workers AI 托管模型（70 个，含标 Partner 者）未发现「数据转交模型原厂」的条款，故本档判 processor"
+text = "Exception layer (a): the revised Service-Specific Terms §4 distinguishes Cloudflare Models from Third-Party Products: \"Other than Cloudflare Models, the machine learning models and search services made available through the AI Platform constitute Third-Party Products, whether they run on Cloudflare’s or a third party’s infrastructure and whether or not you have entered into an agreement with the third-party provider.\" For non-Cloudflare Models this affects licensing and liability (Cloudflare does not control and has no liability for Third-Party Products, including their training, behavior, security, or Outputs), not Cloudflare's role as processor for Customer Content processed on Cloudflare-operated infrastructure (§8.1)."
+text_zh = "例外层 (a)：修订后的 Service-Specific Terms §4 区分 Cloudflare Models 与 Third-Party Products：「Other than Cloudflare Models, the machine learning models and search services made available through the AI Platform constitute Third-Party Products, whether they run on Cloudflare’s or a third party’s infrastructure and whether or not you have entered into an agreement with the third-party provider.」对非 Cloudflare Models 而言，这影响许可与责任划分（Cloudflare 不控制并对 Third-Party Products 的 training、behavior、security 或 Outputs 不承担责任），不改变 Cloudflare 对在 Cloudflare 运营基础设施上处理的 Customer Content 的 processor 地位（§8.1）。"
+anchor = "sst-dp-models-are-third-party-products"
 
 [[product.role.point]]
-text = "\"Models are Third-Party Products\" affects licensing and the allocation of liability; it does not change Cloudflare's position as data processor."
-text_zh = "「models 是 Third-Party Products」影响的是许可与责任划分，不改变 Cloudflare 作为数据处理受托方的地位。"
+text = "The Cloudflare Models carve-out: \"Models developed, trained, or fine-tuned by or for Cloudflare and identified as Cloudflare models in the developer documents (“Cloudflare Models”) are part of the Services and are not Third-Party Products.\" This removes Cloudflare Models from the Third-Party Products classification; where a Cloudflare Model is based on a third-party model, the underlying model's license terms still apply."
+text_zh = "Cloudflare Models 例外：「Models developed, trained, or fine-tuned by or for Cloudflare and identified as Cloudflare models in the developer documents (“Cloudflare Models”) are part of the Services and are not Third-Party Products.」这把 Cloudflare Models 排除出 Third-Party Products 分类；若 Cloudflare Model 基于第三方模型，仍适用底层模型的许可条款。"
+anchor = "sst-dp-ai-platform-cloudflare-models"
 
-[[anchor]]
-id = "sst-dp-no-training-generative-ai"
-source_id = "c2e8b762df089842"
-topics = ["training"]
+[[product.role.point]]
+text = "Exception layer (b): for third-party infrastructure, revised §8.2 says \"Certain models and features run on third-party infrastructure, as described in the developer documents. When a request is sent to such a third-party provider, you direct Cloudflare to send the relevant Customer Content to that provider, and the Cloudflare Data Processing Addendum and, if applicable, the Information Security Exhibit do not apply to the provider’s processing.\" It further provides that with BYOK the provider processes Customer Content under its terms with the customer, and with Cloudflare-managed Unified Billing the provider processes under the provider terms identified in the developer documents. That third-party model hop is not covered by the DPA (it belongs to the cloudflare-ai-gateway entry); Workers AI hosted processing on Cloudflare-operated infrastructure remains covered under §8.1, so this tier is recorded as processor."
+text_zh = "例外层 (b)：对第三方基础设施，修订后的 §8.2 写「Certain models and features run on third-party infrastructure, as described in the developer documents. When a request is sent to such a third-party provider, you direct Cloudflare to send the relevant Customer Content to that provider, and the Cloudflare Data Processing Addendum and, if applicable, the Information Security Exhibit do not apply to the provider’s processing.」并规定：BYOK 下由 provider 按客户与其之间的条款处理 Customer Content；Cloudflare-managed Unified Billing 下按 developer documents 指明的 provider 条款处理。该第三方模型跳不受 DPA 覆盖（属 cloudflare-ai-gateway 条目范围）；Workers AI 在 Cloudflare 运营基础设施上的托管处理仍受 §8.1 覆盖，故本档判 processor。"
+anchor = "sst-dp-aig-dpa-not-apply"
 
-[anchor.selector]
-prefix = "etary rights in Inputs and Outputs to or from the Services."
-exact = "Unless otherwise agreed, Cloudflare does not use any Customer Content to train generative AI tools."
-suffix = "Certain uses of Workers AI may enable the Services to take"
-
-[[anchor]]
-id = "sst-dp-provide-and-improve"
-source_id = "c2e8b762df089842"
-topics = ["retention", "training"]
-
-[anchor.selector]
-prefix = "eloper documentation and any applicable third-party terms."
-exact = "Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services"
-suffix = "and affirms that, as between Cloudflare and you, you retain intellectual property rights in"
-
-[[anchor]]
-id = "sst-dp-provide-only"
-source_id = "c2e8b762df089842"
-topics = ["training"]
-
-[anchor.selector]
-prefix = "eloper documentation and any applicable third-party terms."
-exact = "Cloudflare does not reference or use any Customer Content except as needed to provide the Services"
-suffix = "and affirms that you retain intellectual property rights in"
+[[product.role.point]]
+text = "\"Third-Party Products\" classification affects licensing and the allocation of liability (and now excludes Cloudflare Models); it does not change Cloudflare's position as data processor for Customer Content processed on Cloudflare-operated infrastructure."
+text_zh = "「Third-Party Products」分类影响许可与责任划分（现排除了 Cloudflare Models）；不改变 Cloudflare 对在 Cloudflare 运营基础设施上处理的 Customer Content 作为数据处理受托方的地位。"
 
 [[anchor]]
 id = "sst-dp-inputs-outputs-customer-content"
@@ -519,9 +549,15 @@ source_id = "c2e8b762df089842"
 topics = ["training"]
 
 [anchor.selector]
-prefix = "eceived from the Services based on your Input (“ Outputs ”)"
-exact = "constitute Customer Content and you retain all applicable intellectual property or other proprietary rights in Inputs and Outputs to or from the Services."
-suffix = "Unless otherwise agreed, Cloudflare does not use any Custom"
+exact = "images, text, and other data that you provide as inputs to the AI Platform (“Inputs”) and outputs that you receive from the AI Platform based on your Inputs (“Outputs”) constitute Customer Content, and you retain all applicable intellectual property and other proprietary rights in them"
+
+[[anchor]]
+id = "sst-dp-ai-platform-operational-data"
+source_id = "c2e8b762df089842"
+topics = ["training", "retention"]
+
+[anchor.selector]
+exact = "Cloudflare may use operational usage data (such as model identifiers, token counts, latency, and error codes), and aggregated and/or de-identified statistics, to operate, secure, bill for, and improve the AI Platform. Cloudflare and model providers may use automated tools to scan Inputs and Outputs for fraud, abuse, security threats, and violations of the Agreement and any other applicable terms, and may refuse requests on that basis."
 
 [[anchor]]
 id = "sst-dp-models-are-third-party-products"
@@ -529,9 +565,15 @@ source_id = "c2e8b762df089842"
 topics = ["role"]
 
 [anchor.selector]
-prefix = "necessary to perform such Actions or produce such Outputs."
-exact = "Machine learning models and search services made available by Cloudflare in connection with the Services constitute Third-Party Products (as defined in the Agreement) whether or not you have entered an agreement with the third-party provider"
-suffix = "Your use thereof may be subject to additional terms between you and the model or search service provider"
+exact = "Other than Cloudflare Models, the machine learning models and search services made available through the AI Platform constitute Third-Party Products, whether they run on Cloudflare’s or a third party’s infrastructure and whether or not you have entered into an agreement with the third-party provider"
+
+[[anchor]]
+id = "sst-dp-ai-platform-cloudflare-models"
+source_id = "c2e8b762df089842"
+topics = ["role"]
+
+[anchor.selector]
+exact = "Models developed, trained, or fine-tuned by or for Cloudflare and identified as Cloudflare models in the developer documents (“Cloudflare Models”) are part of the Services and are not Third-Party Products."
 
 [[anchor]]
 id = "sst-dp-aig-dpa-not-apply"
@@ -539,9 +581,31 @@ source_id = "c2e8b762df089842"
 topics = ["role", "zdr"]
 
 [anchor.selector]
-prefix = "y Product provider in order to provide the Service and (ii)"
-exact = "understand and agree that the Cloudflare Data Processing Addendum and Information Security Exhibit do not apply to your use of such Third-Party Products accessed via AI Gateway"
-suffix = ". Please refer to each Third-Party Product providers’ releva"
+exact = "When a request is sent to such a third-party provider, you direct Cloudflare to send the relevant Customer Content to that provider, and the Cloudflare Data Processing Addendum and, if applicable, the Information Security Exhibit do not apply to the provider’s processing."
+
+[[anchor]]
+id = "sst-dp-ai-platform-dpa-applies"
+source_id = "c2e8b762df089842"
+topics = ["role", "retention"]
+
+[anchor.selector]
+exact = "Customer Content processed by the AI Platform on infrastructure operated by or on behalf of Cloudflare is subject to the Data Processing Addendum. This includes processing of Inputs and Outputs using Cloudflare-hosted models on Workers AI, and AI Gateway features such as logging, routing, and analytics."
+
+[[anchor]]
+id = "sst-dp-ai-platform-workers-ai-retention-pointer"
+source_id = "c2e8b762df089842"
+topics = ["retention"]
+
+[anchor.selector]
+exact = "Processing and retention of Inputs and Outputs associated with Workers AI is described in the Workers AI data usage documentation, which Cloudflare may update from time to time."
+
+[[anchor]]
+id = "sst-dp-ai-platform-selected-feature-retention"
+source_id = "c2e8b762df089842"
+topics = ["retention", "zdr"]
+
+[anchor.selector]
+exact = "Customer Content stored by features you select, such as AI Gateway logging or caching, is retained according to your configuration and the developer documents. Third-party providers retain Customer Content under their own terms. AI Gateway logs may capture complete Inputs and Outputs, and you may disable logging or payload capture as described in the developer documents."
 
 [[anchor]]
 id = "sst-dp-30-days-uploaded-content"
