@@ -3,6 +3,10 @@
 > Fetch the complete documentation index at: /docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 Skip to main content
+Assistant
+Responses are generated using AI and may contain mistakes.
+Suggestions
+How do I use the best free models in OpenRouter?How do I get started using decision models like Jev?
 OpenRouter | Documentation home page
 Search...
 ⌘KAsk Assistant⌘I
@@ -18,9 +22,9 @@ Cookbook
 Overview
 # Frequently Asked Questions
 Copy pageCopy page
-Common questions about OpenRouter
+Answers on OpenRouter credits, pricing and fees, free model rate limits, payment methods including crypto, refunds, data privacy and account deletion.
 Copy pageCopy page
-Getting started
+## Getting started
 Why should I use OpenRouter?
 OpenRouter provides a unified API to access all the major LLM models on the market. It also allows users to aggregate their billing in one place and keep track of all of their usage using our analytics.OpenRouter passes through the pricing of the underlying providers, while pooling their uptime, so you get the same pricing you’d get from the provider directly, with a unified API and fallbacks so that you get much better uptime.Learn more in our Quickstart guide.
 How do I get started with OpenRouter?
@@ -29,12 +33,12 @@ How do I get support?
 The best way to get technical support is to join our Discord and ask the community in the #help forum.For billing and account management questions, please contact us at support@openrouter.ai.
 How do I get billed for my usage on OpenRouter?
 For each model we have the pricing displayed per million tokens. There is usually a different price for prompt and completion tokens. There are also models that charge per request, for images and for reasoning tokens. All of these details will be visible on the models page.When you make a request to OpenRouter, we receive the total number of tokens processed by the provider. We then calculate the corresponding cost and deduct it from your credits. You can review your complete usage history in the Activity tab.We pass through the pricing of the underlying providers; there is no markup on inference pricing (however we do charge a fee when purchasing credits).
-Pricing and fees
+## Pricing and fees
 What are the fees for using OpenRouter?
-OpenRouter charges a fee when you purchase credits. We pass through the pricing of the underlying model providers without any markup, so you pay the same rate as you would directly with the provider.Crypto payments are charged a fee of .
+On PayGo Standard, OpenRouter charges a 5.5% ($0.80 minimum) fee on card credit purchases and a 5% fee on crypto credit purchases (no minimum fee on crypto). We pass through the pricing of the underlying model providers without any markup, so you pay the same rate as you would directly with the provider.Purchase fees are added on top of the credit amount you buy rather than deducted from your credits. For example, on PayGo Standard, purchasing $5 in credits adds $5.00 to your credit balance and charges $5.80 by card (without invoicing and before any applicable taxes) or $5.25 by crypto.When you buy credits with crypto through Coinbase on the Credits page, the minimum purchase is $5. There’s no minimum fee on crypto purchases. That means we calculate the fee as a percentage of the amount you buy.
 Is there a fee for using my own provider keys (BYOK)?
 Yes. BYOK has a plan-dependent free allowance measured by list-price inference cost, not request count. Pay-as-you-go includes $25,000 per month with no BYOK fee, while Enterprise allowances are custom. Usage above the allowance has a fee of 5% of what the same model and provider would normally cost on OpenRouter. This fee is deducted from your OpenRouter credits. This allows you to manage your rate limits and costs directly with the provider while still using OpenRouter’s unified interface. See the pricing page for details.Learn more about BYOK.
-Models and providers
+## Models and providers
 What LLM models does OpenRouter support?
 OpenRouter provides access to a wide variety of LLM models, including frontier models from major AI labs. For a complete list of models you can visit the models browser or fetch the list through the models api.
 How frequently are new models added?
@@ -44,17 +48,17 @@ Variants are suffixes that can be added to the model slug to change its behavior
 1. `:free` - A free version of the model with its own rate limits. Learn more.
 2. `:batch` - The batch-priced version of the model used by the Batch API.
 Routing variants work on every model and change how the request is routed. They are not listed in the models api, and the model’s metadata is the base model’s.
-1. `:nitro` - Providers will be sorted by throughput rather than the default sort, optimizing for faster response times. Learn more.
-2. `:floor` - Providers will be sorted by price rather than the default sort, prioritizing the most cost-effective options. Learn more.
+1. `:nitro` - Prioritizes the highest-throughput endpoints, optimizing for faster response times. Learn more.
+2. `:floor` - Prioritizes the least expensive endpoints. Learn more.
 3. `:exacto` - Providers will be sorted using quality-first signals tuned for tool-calling reliability. Learn more.
 4. `:online` (deprecated) - All requests will run a query to extract web results that are attached to the prompt. Use the `openrouter:web_search` server tool instead. Learn more.
 I am an inference provider, how can I get listed on OpenRouter?
-You can read our requirements at the Providers page. If you would like to contact us, the best place to reach us is over email.
+You can read our requirements at the Providers page. If you would like to contact us, the best place to reach us is over email. Listed providers can report accounts that abuse their endpoints through the abuse reports API.
 What is the expected latency/response time for different models?
 For each model on OpenRouter we show the latency (time to first token) and the token throughput for all providers. You can use this to estimate how long requests will take. If you would like to optimize for throughput you can use the `:nitro` variant to route to the fastest provider.
 How does model fallback work if a provider is unavailable?
 If a provider returns an error OpenRouter will automatically fall back to the next provider. This happens transparently to the user and allows production apps to be much more resilient. OpenRouter has a lot of options to configure the provider routing behavior. The full documentation can be found here.
-API technical specifications
+## API technical specifications
 What authentication methods are supported?
 OpenRouter uses three authentication methods:
 1. Cookie-based authentication for the web interface and chatroom
@@ -62,7 +66,7 @@ OpenRouter uses three authentication methods:
 3. Management API keys for programmatically managing API keys through the key management endpoints
 Learn more about API authentication.
 How are rate limits calculated?
-For free models, rate limits are determined by the credits that you have purchased. If you have purchased at least credits, your free model rate limit will be requests per day. Otherwise, you will be rate limited to free model API requests per day.You can learn more about how rate limits work for paid accounts in our rate limits documentation.
+For free models, rate limits are determined by the credits that you have purchased. If you have purchased at least 10 credits, your free model rate limit will be 1000 requests per day. Otherwise, you will be rate limited to 50 free model API requests per day.You can learn more about how rate limits work for paid accounts in our rate limits documentation.
 What API endpoints are available?
 OpenRouter implements the OpenAI API specification for the /responses, /chat/completions, and /completions endpoints, allowing you to use any model with the same request/response format. Additional endpoints like /api/v1/models are also available. See our API documentation for detailed specifications.
 What are the supported formats?
@@ -71,7 +75,7 @@ How does streaming work?
 Streaming uses server-sent events (SSE) for real-time token delivery. Set `stream: true` in your request to enable streaming responses.Learn more about streaming.
 What SDK support is available?
 OpenRouter is a drop-in replacement for OpenAI. Therefore, any SDKs that support OpenAI by default also support OpenRouter. Check out our OpenAI SDK docs for more details.See all supported frameworks and integrations.
-Privacy and data logging
+## Privacy and data logging
 Please see our Terms of Service and Privacy Policy.
 What data is logged during API use?
 We log basic request metadata (timestamps, model used, token counts). Prompt and completion are not logged by default. We do zero logging of your prompts/completions, even if an error occurs, unless you opt-in to logging them.We have an opt-in setting that lets users opt-in to log their prompts and completions in exchange for a 1% discount on usage costs.Learn more about data collection.
@@ -83,7 +87,7 @@ What are ZDR, Safety Retention, and Retention and Training?
 They’re the three data policy tiers OpenRouter uses for endpoints. ZDR means no routine storage of prompts or responses after processing, apart from a CSAM exception. Safety Retention means OpenRouter or a provider may retain prompts and responses from any request, only to prevent abuse; it’s not used for training. Retention and Training means data may be stored and used for training under the provider’s policy.When you enforce ZDR, you can choose **ZDR only** or **Allow Safety Retention** in your privacy settings or guardrails. Learn more.
 Does OpenRouter support EU data residency?
 Yes, for prompts and completions. Requests to `eu.openrouter.ai` are decrypted in the EU and routed only to shared provider endpoints in Europe (the EU/EEA, the UK, and Switzerland). BYOK requests go to your own deployment’s region. Account and billing data may be stored or processed in the US. DPA Exhibit A covers API payloads when elected in writing.Business is self-serve, with no contract, and the DPA includes SCCs. See EU in-region routing on Business for the live EU model list and the full data boundary.
-Credit and billing systems
+## Credit and billing systems
 What purchase options exist?
 OpenRouter uses a credit system where the base currency is US dollars. All of the pricing on our site and API is denoted in dollars. Users can top up their balance manually or set up auto top up so that the balance is replenished when it gets below the set threshold.
 Do credits expire?
@@ -95,14 +99,16 @@ Refunds for unused Credits may be requested within twenty-four (24) hours from t
 How to monitor credit usage?
 The Activity page allows users to view their historic usage and filter the usage by model, provider and api key.We also provide a credits api that has live information about the balance and remaining credits for the account.
 What free tier options exist?
-All new users receive a small free allowance to test out OpenRouter. There are many free models available on OpenRouter. These models have low rate limits ( requests per day total) and are usually not suitable for production use. If you have purchased at least credits, the free models will be limited to requests per day.You can also use the Free Models Router (`openrouter/free`) to automatically select a free model for your requests.
+All new users receive a small free allowance to test out OpenRouter. There are many free models available on OpenRouter. These models have low rate limits (50 requests per day total) and are usually not suitable for production use. If you have purchased at least 10 credits, the free models will be limited to 1000 requests per day.You can also use the Free Models Router (`openrouter/free`) to automatically select a free model for your requests.
 How do volume discounts work?
 OpenRouter does not currently offer volume discounts, but you can reach out to us over email if you think you have an exceptional use case.
 What payment methods are accepted?
-We accept all major credit cards, AliPay and cryptocurrency payments in USDC. We are working on integrating PayPal soon, if there are any payment methods that you would like us to support please reach out on Discord.
+We accept all major credit cards, AliPay, and cryptocurrency payments in USDC. AliPay is available on the checkout page for accounts whose billing country is the United States, China, Hong Kong, Japan, Singapore, or Taiwan, when **Send me invoices** is off. If you haven’t saved a billing address yet, checkout uses the country you’re buying from instead. AliPay isn’t offered for invoiced purchases or in other countries. We are working on integrating PayPal soon, if there are any payment methods that you would like us to support please reach out on Discord.
+How do I remove or replace a saved card?
+To see your saved cards, go to Settings > Credits, click **Add Credits**, and turn on **Send me invoices**. If you’re asked for a billing address, save it first. Each saved card shows its brand, last four digits, and expiry date. To remove a card, click its trash icon (**Remove payment method**). To use a new card, click **+** (**Add payment method**), add it, then click it to select it. If you remove your selected card, your first backup card becomes the selected one. If you have no backup, no card is selected.You can turn **Send me invoices** off again afterward. The invoice fee applies only to purchases made while it’s on, including any auto top-up that runs in that time. Auto top-up needs a payment method that supports offline charging. If you can’t remove a card yourself, contact Support.
 How does OpenRouter make money?
 We charge a small fee when purchasing credits. We never mark-up the pricing of the underlying providers, and you’ll always pay the same as the provider’s listed price.
-Account management
+## Account management
 How can I delete my account?
 Go to the Settings page and click Manage Account. In the modal that opens, select the Security tab. You’ll find an option there to delete your account.Note that unused credits will be lost and cannot be reclaimed if you delete and later recreate your account.
 How does team access work?
@@ -115,7 +121,3 @@ How can I file a bug report or change request for OpenRouter?
 You can file bug reports or change requests by posting in our Discord.
 Was this page helpful?
 YesNo
-Assistant
-Responses are generated using AI and may contain mistakes.
-Suggestions
-How do I get started using decision models like Jev?
