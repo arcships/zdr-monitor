@@ -182,6 +182,11 @@ text = "Hard limit on this tier: prompt and response logging for abuse monitorin
 text_zh = "本档的硬限制：滥用监控的提示词与响应日志没有可自助关闭的动作——同页对该项没有给出任何可执行步骤，而是要求需要保证级零保留或企业数据处理协议的工作负载改用 Vertex AI。客户能自己控制的是特性级留存（Grounding with Google Search/Maps、Interactions API、Live API、File API、显式上下文缓存）。"
 anchor = "zdr-prompt-logging-paid-only"
 
+[[product.zdr.point]]
+text = "Implicit caching caveat (Gemini 4 models): the same page says projects with an approved zero data retention exception are opted out of durable storage and remain on in-memory (RAM-only) caching, and that starting January 12, 2027 Gemini stores a keyed hash of each cached prompt prefix for up to 48 hours to apply cache discounts, which the page says can't be used to recover prompt content. The new hash sentence does not say whether ZDR-approved projects are excluded from that storage; because the hash cannot recover prompt content and the durable-storage opt-out remains, the tier's zero-retention verdict and opt-in mode are unchanged."
+text_zh = "隐式缓存限制（Gemini 4 模型）：同页写明已获批零数据保留例外的项目会被排除在持久存储之外、继续使用内存（仅 RAM）缓存；并自 2027-01-12 起，为应用缓存折扣，Gemini 会保存每个缓存提示词前缀的带密钥哈希最多 48 小时，页面明确该哈希无法用于恢复提示词内容。新增的哈希条款未说明已获批 ZDR 的项目是否也被排除在该存储之外；由于哈希无法恢复提示词内容且退出持久存储的安排仍在，本档零保留结论与 opt_in 模式不变。"
+anchor = "zdr-implicit-cache-hash-48h"
+
 [product.retention]
 days = 55
 object = "mixed"
@@ -192,6 +197,11 @@ anchor = "retention-abuse-logs-55-days"
 text = "The 55 days is the abuse-monitoring log's fixed (outer) period and is not evidence that inputs and outputs are used for improvement: that log is used solely for policy enforcement and is not used to train or fine-tune any AI/ML models other than those used for policy enforcement. It covers the prompts, contextual information and output Google keeps to detect and prevent violations of the Prohibited Use Policy."
 text_zh = "55 天是滥用监控日志的固定（上限）期限，不能读成「输入输出会被用于改进」：该日志仅用于政策执行，不用于训练或微调除政策执行以外的任何 AI/ML 模型。它覆盖 Google 为检测和阻止违反 Prohibited Use Policy 而保留的提示词、上下文信息与输出。"
 anchor = "retention-abuse-logs-purpose"
+
+[[product.retention.point]]
+text = "Additional retention path (Gemini 4 implicit caching, effective January 12, 2027): the ZDR page states Gemini stores a keyed hash of each cached prompt prefix for up to 48 hours to apply cache discounts, and that the hash can't be used to recover prompt content. This is a fixed 48-hour period for derived cache data, separate from the 55-day abuse-monitoring log recorded in days/object/basis; it does not change those fields."
+text_zh = "新增留存路径（Gemini 4 隐式缓存，2027-01-12 生效）：ZDR 专页写明，为应用缓存折扣，Gemini 会保存每个缓存提示词前缀的带密钥哈希最多 48 小时，且该哈希无法用于恢复提示词内容。这是派生缓存数据的固定 48 小时期限，与 days/object/basis 所记的 55 天滥用监控日志分开，不改变这些字段。"
+anchor = "zdr-implicit-cache-hash-48h"
 
 [product.processing_region]
 codes = ["global"]
@@ -498,6 +508,15 @@ topics = ["zdr", "retention"]
 [anchor.selector]
 prefix = "Prompt logging for abuse monitoring: As outlined in the Gemini API Additional Terms of Service,"
 exact = "for Paid Services, Google logs prompts and responses for a limited period of time solely for detecting violations of the Prohibited Use Policy. If your workload requires guaranteed zero data retention or enterprise data processing agreements, use Vertex AI"
+suffix = ""
+
+[[anchor]]
+id = "zdr-implicit-cache-hash-48h"
+source_id = "a5b5280b5b62735f"
+topics = ["zdr", "retention"]
+[anchor.selector]
+prefix = ""
+exact = "Projects with an approved zero data retention exception are opted out of durable storage and remain on in-memory (RAM-only) caching. Starting January 12, 2027, to apply cache discounts, Gemini stores a keyed hash of each cached prompt prefix for up to 48 hours. The hash can't be used to recover prompt content."
 suffix = ""
 
 [[anchor]]
