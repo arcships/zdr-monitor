@@ -1,0 +1,8 @@
+provider = "qiniu-ai"
+dimensions = ["retention", "zdr"]
+direction = "clarified"
+observed_at = "2026-12-19"
+source_id = "bba5a1025b1c5672"
+summary_zh = "请求日志下载接口文档从 v2 迁移到 v4（`/v2/stat/export_log*` → `/v4/stat/export_log*`，旧版目前仍兼容并将逐步停止）。日志保留句『日志保留周期约为 30 天（以实际配置为准），请及时下载所需数据。』逐字未变；响应字段表则由旧的 `api_key`（已脱敏，string）改为 `api_key_id`（integer，v4 不返回 `api_key` 字段），新增 `stream`、`client_ip`、`user_agent`、`client_disconnected`、`client_disconnected_duration_ms`，并把 `bo_usage_cost` 改名为 `usage_fee`；v4 不再返回总数，也不填充 `ttft`。字段仍为调用元数据，不含 prompt/response 正文。qiniu-ai 按量 API 档的 retention 结论字段不变（basis=until_termination、object=mixed），zdr 结论字段不变（mark=yes、mode=default）；同步更新 zdr 与 retention 说明中的日志字段清单，既有锚点仍可唯一定位。"
+summary_en = "The request-log download API doc moved from v2 to v4 (`/v2/stat/export_log*` → `/v4/stat/export_log*`; the old versions remain compatible for now and will be phased out). The retention sentence '日志保留周期约为 30 天（以实际配置为准），请及时下载所需数据。' is unchanged word for word. In the response field table, the masked string `api_key` is replaced by integer `api_key_id` (v4 does not return an `api_key` field), `stream`, `client_ip`, `user_agent`, `client_disconnected` and `client_disconnected_duration_ms` are added, and `bo_usage_cost` is renamed to `usage_fee`; v4 no longer returns a total count and does not populate `ttft`. The fields remain call metadata with no prompt/response body. No verdict field changes for the qiniu-ai API tier: retention remains basis=until_termination / object=mixed and zdr remains mark=yes / mode=default. The log-field lists in the zdr and retention notes are updated; existing anchors still resolve uniquely."
+issue = "https://github.com/arcships/zdr-monitor/issues/1763"
