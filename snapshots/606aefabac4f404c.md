@@ -110,7 +110,7 @@ How does OpenRouter make money?
 We charge a small fee when purchasing credits. We never mark-up the pricing of the underlying providers, and you’ll always pay the same as the provider’s listed price.
 ## Account management
 How can I delete my account?
-Go to the Settings page and click Manage Account. In the modal that opens, select the Security tab. You’ll find an option there to delete your account.Note that unused credits will be lost and cannot be reclaimed if you delete and later recreate your account.
+To delete your account, go to Settings and click **Manage** on the **User** row. In the window that opens, select the **Security** tab and delete your account.Unused credits are lost when you delete your account, and we can’t restore them.After you delete your account, you can sign up again with the same email address. That account starts without the credits, API keys, or activity history of the deleted account.
 How does team access work?
 Organization management information can be found in our organization management documentation.
 What analytics are available?
