@@ -1,68 +1,65 @@
 <!-- https://ampcode.com/docs/pricing -->
 Search docs... ⌘K
-Sign In
+Sign In Start
 Copy Page
 # Pricing
 Choose a monthly tier for the best value, or pay for what you use at standard rates.
-You can also link your ChatGPT subscription for more GPT-6/GPT-5.6 usage.
+You can also link your ChatGPT subscription for more GPT-6/GPT-5.6 usage, and link your Claude subscription to use it for Claude models in Amp.
 ## Amp Tiers
 Paid tiers include agent usage, orb usage, and every Amp product feature. Included usage resets at the end of each monthly billing period and does not roll over.
 Hobby
 Free
-All product features, and:
-Pay-as-you-go for orbs
-Or use your own runners for free
+The full Amp experience:
 Use tokens from anywhere
-Use your ChatGPT sub & other subs
-Bring your own keys (BYOK)
-No Amp token fees or limits
+Use your ChatGPT, Claude & other subs
+Use your own providers (BYOK)
+Use Amp credits
+Pay-as-you-go for Amp-hosted orbs
+Unlimited self-hosted orbs & runners, free
+Orbs, Puck, Portals, Spaces, Boxes, Mac Satellites, and more
 Public/private repositories
 Sign Up
 Individual
 $20∕mo.
-MegawattGigawatt
-All product features, and:
-45,000 minutes of orbin' time
+Megawatt 20Megawatt 50 50Megawatt 100 100Gigawatt
+Everything in Hobby, plus:
 Use tokens from anywhere
-Use your ChatGPT sub & other subs
-Bring your own keys (BYOK)
-No Amp token fees or limits
-Unlimited public/private repositories
-Use your own domains for portals
-Free orbin' time sticker pack
+Use your ChatGPT, Claude & other subs
+Use your own providers (BYOK)
+Use Amp credits
+$20 of Amp credits each month
+45,000 orb minutes each month
+Unlimited repositories
+Your own domains for Portals
 Get Megawatt
 Teams
 No extra charge
-For teams of any size:
-Members can be on different tiers: Hobby, Megawatt, or Gigawatt
-Team thread sharing, multiplayer, and permissions
-Shared portals, plugins, and skills
-User management, controls, and analytics
-Shared billing and pooled credits
-SAML/OIDC SSO
-Use your own domains for portals
+Each member's tier, plus:
 Use tokens from anywhere
-Use your ChatGPT sub & other subs
-Bring your own keys (BYOK)
-No Amp token fees or limits
-Shared BYOK & model routing
+Use your ChatGPT, Claude & other subs
+Use your own providers (BYOK)
+Use Amp credits
+Mix individual plans
+SAML/OIDC SSO
+Service accounts
+Multiplayer and sharing across your workspace
+Shared billing and admin controls
+Standard Terms of Service
 Create a Workspace
 Enterprise
 Custom
-All Individual and Teams features, and:
-Pooled credits only, no paid user seats
-SCIM user directory sync
-Spend limits and reporting
-Audit logs and network/MCP access controls
-IP allowlisting and regional endpoints
-Higher resource quotas and rate limits
-Priority support, invoicing, and custom terms
-Forward-Deployed Engineering help available
+All Teams features, plus:
+SCIM, audit logs, and SIEM integration
+Network, MCP, and IP controls
+Priority support and FDE access
+Custom rates for orbs and inference
+MSA, DPA, and custom terms available
 Contact Us
+You can compare all paid tiers on the pricing page or in billing settings. Megawatt 50 ($50/month) includes 2.5 times Megawatt’s agent and orb usage. Megawatt 100 ($100/month) includes 5 times as much as Megawatt. Gigawatt ($200/month) includes $200 of agent usage and 1,000 hours of a1.xxlarge orbs.
 ## How Usage Is Charged
 If you use all of the agent usage included with your tier, you can add paid credits and keep working. Amp charges those credits for the actual model and tool usage in each thread. For individuals and non-enterprise workspaces, Amp does not add a markup to providers’ API prices. Paid credits require no paid tier or commitment. Non-model tools such as web search also consume paid credits.
 For example, if a thread uses $2 of Anthropic API usage and $0.50 of OpenAI API usage, Amp deducts $2.50 from your credits.
-Orbs use a separate usage allowance. Amp bills orb usage by the minute and pauses an orb 5 minutes after the agent stops working or 20 minutes after you last interacted with it, whichever comes later. A paused orb costs nothing. See When an Orb Pauses for what counts as work and what keeps an orb running. You can choose any orb size. Larger orbs use the allowance faster, and smaller orbs use it more slowly.
+Orbs use a separate usage allowance. Amp bills orb usage by the minute and pauses an orb 5 minutes after the agent stops working or 20 minutes after you last interacted with it, whichever comes later. A paused orb costs nothing. See When an Orb Pauses for what counts as work and what keeps an orb running. You can choose any orb size. Larger orbs use the allowance faster, and smaller orbs use it more slowly. Mac satellites and boxes use the same allowance at their own prices.
 You can buy credits and check your balance in user settings, in workspace settings, or by running `amp usage`. Purchased credits expire twelve months after purchase. Workspace members share paid workspace credits.
 ## Enterprise
 Enterprise uses custom pricing. It also adds controls and support:
